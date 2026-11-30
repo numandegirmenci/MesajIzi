@@ -27,11 +27,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.clearsms"
+        applicationId = "app.mesajizi"
         minSdk = 23
         targetSdk = 35
         versionCode = 76
-        versionName = "0.26.0"
+        versionName = "0.1-preview"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
