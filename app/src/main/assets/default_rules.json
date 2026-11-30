@@ -1,5 +1,5 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "rules": [
     {
       "id": "generic-scam-01",
@@ -9905,6 +9905,245 @@
       },
       "contributed_by": "mzaeemkhan",
       "created_at": "2026-10-25T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-paid",
+      "name": "Fatura ödemesi gerçekleşti",
+      "priority": 330,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:fatura|bor[çcÇC]|[öoÖO]deme)[^\\n]{0,100}?(?:[öoÖO]denmi[şsŞS]tir|[öoÖO]dendi|tahsil\\s+edilmi[şsŞS]tir|[öoÖO]demeniz\\s+(?:al[ıiİI]nm[ıiİI][şsŞS]t[ıiİI]r|ger[çcÇC]ekle[şsŞS]mi[şsŞS]tir)|[öoÖO]deme\\s+al[ıiİI]nd[ıiİI])"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Ödeme gerçekleşti"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-failed",
+      "name": "Ödeme başarısız veya alınamadı",
+      "priority": 335,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:[öoÖO]deme(?:niz)?|tahsilat)[^\\n]{0,100}?(?:ba[şsŞS]ar[ıiİI]s[ıiİI]z|ger[çcÇC]ekle[şsŞS]tirilemedi|al[ıiİI]namad[ıiİI]|reddedildi)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Ödeme başarısız"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-power",
+      "name": "Güç aşımı",
+      "priority": 320,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:g[üuÜU][çcÇC]\\s+a[şsŞS][ıiİI]m[ıiİI]|s[öoÖO]zle[şsŞS]me\\s+g[üuÜU]c[üuÜU][^\\n]{0,100}?a[şsŞS][ıiİI]l)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Güç aşımı"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-legal",
+      "name": "Yasal takip uyarısı",
+      "priority": 320,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:yasal\\s+tak[İIıi]p|[İIıi]cra\\s+tak[İIıi]b[İIıi]|[İIıi]htarname)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Yasal takip"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-disconnection",
+      "name": "Kesinti veya kesme bildirimi",
+      "priority": 310,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:elektr[İIıi]k|su|do[ğgĞG]algaz|enerj[İIıi])[^\\n]{0,100}?(?:kes[İIıi]nt[İIıi]|kes[İIıi]lecek|kes[İIıi]lm[İIıi][şsŞS])"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Kesinti bildirimi"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-bill-account",
+      "name": "Abonelik faturası, tutar ve tarih",
+      "priority": 300,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:abone(?:l[İIıi]k)?|tesisat|s[öoÖO]zle[şsŞS]me(?:\\s+hesap)?|m[üuÜU][şsŞS]teri)\\s*(?:numaras[ıiİI]|no\\.?)\\s*[:#]?\\s*(\\d{4,20})[^\\n]{0,100}?(?:fatura(?:n[ıiİI]z|n[ıiİI]n)?|bor[çcÇC](?:\\s+tutar[ıiİI])?|[öoÖO]denecek\\s+tutar)[^\\n]{0,100}?(\\d{1,3}(?:\\.\\d{3}){1,5}(?:,\\d{1,2})?|\\d{1,12}(?:[,.]\\d{1,2})?)\\s*(?:TL\\b|TRY\\b|₺)[^\\n]{0,100}?(?:son\\s+[öoÖO]deme(?:\\s+tarihi)?|[öoÖO]deme\\s+son\\s+tarihi|vade\\s+tarihi|S[ÖOöo]T)\\s*[:]?\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill",
+        "extract": {
+          "subscription_number": "$1",
+          "total_due": "$2",
+          "due_date": "$3"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-bill-amount-date",
+      "name": "Fatura tutarı ve son ödeme tarihi",
+      "priority": 295,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:fatura(?:n[ıiİI]z|n[ıiİI]n)?|bor[çcÇC](?:\\s+tutar[ıiİI])?|[öoÖO]denecek\\s+tutar)[^\\n]{0,100}?(\\d{1,3}(?:\\.\\d{3}){1,5}(?:,\\d{1,2})?|\\d{1,12}(?:[,.]\\d{1,2})?)\\s*(?:TL\\b|TRY\\b|₺)[^\\n]{0,100}?(?:son\\s+[öoÖO]deme(?:\\s+tarihi)?|[öoÖO]deme\\s+son\\s+tarihi|vade\\s+tarihi|S[ÖOöo]T)\\s*[:]?\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill",
+        "extract": {
+          "total_due": "$1",
+          "due_date": "$2"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-bill-date-amount",
+      "name": "Son ödeme tarihi ve fatura tutarı",
+      "priority": 294,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:son\\s+[öoÖO]deme(?:\\s+tarihi)?|[öoÖO]deme\\s+son\\s+tarihi|vade\\s+tarihi|S[ÖOöo]T)\\s*[:]?\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})[^\\n]{0,100}?(?:fatura(?:n[ıiİI]z|n[ıiİI]n)?|bor[çcÇC](?:\\s+tutar[ıiİI])?|[öoÖO]denecek\\s+tutar)[^\\n]{0,100}?(\\d{1,3}(?:\\.\\d{3}){1,5}(?:,\\d{1,2})?|\\d{1,12}(?:[,.]\\d{1,2})?)\\s*(?:TL\\b|TRY\\b|₺)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill",
+        "extract": {
+          "due_date": "$1",
+          "total_due": "$2"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-bill-date",
+      "name": "Son ödeme tarihi",
+      "priority": 280,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:son\\s+[öoÖO]deme(?:\\s+tarihi)?|[öoÖO]deme\\s+son\\s+tarihi|vade\\s+tarihi|S[ÖOöo]T)\\s*[:]?\\s*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill",
+        "extract": {
+          "due_date": "$1"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-bill-amount",
+      "name": "Fatura tutarı",
+      "priority": 275,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:fatura(?:n[ıiİI]z|n[ıiİI]n)?|bor[çcÇC](?:\\s+tutar[ıiİI])?|[öoÖO]denecek\\s+tutar)[^\\n]{0,100}?(\\d{1,3}(?:\\.\\d{3}){1,5}(?:,\\d{1,2})?|\\d{1,12}(?:[,.]\\d{1,2})?)\\s*(?:TL\\b|TRY\\b|₺)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill",
+        "extract": {
+          "total_due": "$1"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-deposit",
+      "name": "Güvence bedeli bildirimi",
+      "priority": 285,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)g[üuÜU]vence\\s+bedel[İIıi][^\\n]{0,100}?(\\d{1,3}(?:\\.\\d{3}){1,5}(?:,\\d{1,2})?|\\d{1,12}(?:[,.]\\d{1,2})?)\\s*(?:TL\\b|TRY\\b|₺)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "amount": "$1",
+          "label": "Güvence bedeli"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-meter",
+      "name": "Sayaç okuma bildirimi",
+      "priority": 260,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)saya[çcÇC]\\s+(?:okuma|endeks)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Sayaç okuma"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-account",
+      "name": "Abonelik bilgisi",
+      "priority": 150,
+      "match": {
+        "sender_pattern": "(?i)(?:ENERJ[İIıi]SA|DEPSA[ŞSşs]|D[İIıi]CLE|MEPA[ŞSşs]|MEDA[ŞSşs]|GDZ|GED[İIıi]Z|AYDEM|AKEDA[ŞSşs]|SEDA[ŞSşs]|SEPA[ŞSşs]|CK\\s*BOGAZICI|BO[ĞGğg]AZ[İIıi][ÇCçc][İIıi]|BEDA[ŞSşs]|AYEDA[ŞSşs]|TREPA[ŞSşs]|TOROSLAR|BA[ŞSşs]KENT|ULUDA[ĞGğg]|YEPA[ŞSşs]|ÇORUH|CORUH|F[İIıi]RAT|VANG[ÖOöo]L[ÜUüu]|ARAS|[İIıi]ZSU|[İIıi]SK[İIıi]|[İIıi]SU|ASK[İIıi]|BUSK[İIıi]|MESK[İIıi]|ASAT|ESK[İIıi]|KOSK[İIıi]|SASK[İIıi]|TESK[İIıi]|[İIıi]GDA[ŞSşs]|[İIıi]ZGAZ|BA[ŞSşs]KENTGAZ|AKSA|ENERYA|PALGAZ|TURKCELL|VODAFONE|T[ÜUüu]RK\\s*TELEKOM|TTNET|TURKNET|SUPERONLINE|T[ÜUüu]RKSAT)",
+        "body_pattern": "(?i)(?:abone(?:l[İIıi]k)?|tesisat|s[öoÖO]zle[şsŞS]me(?:\\s+hesap)?|m[üuÜU][şsŞS]teri)\\s*(?:numaras[ıiİI]|no\\.?)\\s*[:#]?\\s*(\\d{4,20})"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "subscription_number": "$1"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-11-30T00:00:00Z"
     }
   ]
 }
