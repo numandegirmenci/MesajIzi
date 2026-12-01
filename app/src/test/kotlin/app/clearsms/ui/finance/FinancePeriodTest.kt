@@ -38,5 +38,10 @@ class FinancePeriodTest {
         year: Int,
         month: Int,
         day: Int,
-    ): Long = LocalDate.of(year, month, day).atStartOfDay(zone).toInstant().toEpochMilli()
+    ): Long =
+        LocalDate
+            .of(year, month, day)
+            .atStartOfDay(zone)
+            .toInstant()
+            .toEpochMilli()
 }

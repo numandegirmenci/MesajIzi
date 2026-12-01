@@ -188,6 +188,12 @@ interface SettingsRepository {
 
     suspend fun setDefaultFinanceFilter(value: FinanceTab)
 
+    /** Recurring finance period start day; 1 is the calendar month. */
+    val financeCycleDay: Flow<Int>
+        get() = flowOf(1)
+
+    suspend fun setFinanceCycleDay(value: Int) = Unit
+
     /**
      * Manual currency override for amount parsing (issue #65): the ISO 4217
      * code every amount is read in when the message itself names no
@@ -198,12 +204,6 @@ interface SettingsRepository {
      * applies to messages sorted AFTER it changes; "Sort messages again"
      * re-derives the rest. Never rewrites a stored amount by itself.
      */
-    /** Recurring finance period start day; 1 is the calendar month. */
-    val financeCycleDay: Flow<Int>
-        get() = flowOf(1)
-
-    suspend fun setFinanceCycleDay(value: Int) = Unit
-
     val financeCurrency: Flow<String?>
 
     suspend fun setFinanceCurrency(value: String?)
