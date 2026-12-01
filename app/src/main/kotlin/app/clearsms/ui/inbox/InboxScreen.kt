@@ -89,6 +89,7 @@ import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import app.clearsms.R
+import app.clearsms.domain.categorizer.MessageInsightClassifier
 import app.clearsms.domain.model.Category
 import app.clearsms.domain.model.InboxPill
 import app.clearsms.domain.model.SwipeAction
@@ -98,9 +99,9 @@ import app.clearsms.ui.common.DeleteConfirmationText
 import app.clearsms.ui.common.UndoUiEvent
 import app.clearsms.ui.components.AvatarDefaults
 import app.clearsms.ui.components.CategoryBadge
-import app.clearsms.ui.components.MessageInsightBadge
 import app.clearsms.ui.components.DeleteConfirmationDialog
 import app.clearsms.ui.components.EmptyState
+import app.clearsms.ui.components.MessageInsightBadge
 import app.clearsms.ui.components.MessageTextDirection
 import app.clearsms.ui.components.MutedIndicator
 import app.clearsms.ui.components.MutedIndicatorIcon
@@ -1001,7 +1002,7 @@ private fun InboxRow(
                         if (message.isOutgoing) {
                             null
                         } else {
-                            app.clearsms.domain.categorizer.MessageInsightClassifier.classify(
+                            MessageInsightClassifier.classify(
                                 message.category,
                                 message.subCategory,
                                 message.body,

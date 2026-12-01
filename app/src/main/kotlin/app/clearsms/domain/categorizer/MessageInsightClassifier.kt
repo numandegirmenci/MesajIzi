@@ -34,33 +34,96 @@ object MessageInsightClassifier {
 
     private val marks = Regex("\\p{M}+")
     private val spaces = Regex("\\s+")
-    private val rejected = Regex(
-        """\b(?:basvurunuz|talebiniz|muracaatiniz|tesis kabul basvurunuz)\b.{0,100}\b(?:reddedil|olumsuz|eksik evrak)""",
-    )
-    private val action = Regex(
-        """\b(?:guc asim|anlasma guc.{0,100}(?:astig|asil|uzerinde)|gecikmis borc|yasal takip|icra takibi|odeme basarisiz|odemeniz gerceklesmedi|borc.{0,100}(?:kesilece|kesilmis|kesme ihbar)|eksik evrak|isleminizi tamamlamaniz gerekmektedir)""",
-    )
-    private val securityHigh = Regex(
-        """\b(?:supheli islem|yetkisiz islem|izniniz disinda|bilginiz disinda|hesabiniz bloke|kartiniz bloke|sim kart degisikligi|sim kart degisimi)""",
-    )
-    private val securityNotice = Regex(
-        """\b(?:adiniza kayitli hatlar|hatlarinizi.{0,100}tanima|guvenlik uyarisi|dolandiricilik konusunda|sifrenizi kimseyle paylasmayin)""",
-    )
-    private val due = Regex(
-        """\b(?:son odeme tarih|son odeme gun|odemeniz gereken|odenmesi gereken|faturanin son odeme|vadesi gelen|faturaniz duzenlenmis|faturaniz olusturulmus|vergi borcunuz)""",
-    )
-    private val restored = Regex(
-        """\b(?:enerji saglanmistir|enerji verilmistir|ariza giderilmistir|kesinti sona ermistir|planlanan calisma tamamlanmis)""",
-    )
-    private val outage = Regex(
-        """\b(?:elektrik kesinti|su kesinti|planli kesinti|planli calisma|planlanan calisma|enerji verilmesi|enerji verilemeyecektir|ariza nedeniyle|bolgedeki ariza)""",
-    )
-    private val survey = Regex(
-        """\b(?:memnuniyet anket|anketimize|anketimizi|ankete katil|hizmet standartlarimizi gelistirmek|goruslerinizi onemsiyoruz|memnuniyetinizi olcmek)""",
-    )
-    private val information = Regex(
-        """\b(?:basvurunuz onaylanmis|talebiniz tamamlanmis|odemeniz alinmis|odemeniz gerceklesmis|guvence bedeli iadesi|aboneliginiz sonlandirilmis)""",
-    )
+    private val rejected =
+        Regex(
+            """\b(?:basvurunuz|talebiniz|muracaatiniz)\b.{0,100}\b(?:reddedil|olumsuz|eksik evrak)""",
+        )
+    private val action =
+        intentPattern(
+            """guc asim""",
+            """anlasma guc.{0,100}(?:astig|asil|uzerinde)""",
+            """gecikmis borc""",
+            """yasal takip""",
+            """icra takibi""",
+            """odeme basarisiz""",
+            """odemeniz gerceklesmedi""",
+            """borc.{0,100}(?:kesilece|kesilmis|kesme ihbar)""",
+            """eksik evrak""",
+            """isleminizi tamamlamaniz gerekmektedir""",
+        )
+    private val securityHigh =
+        intentPattern(
+            """supheli islem""",
+            """yetkisiz islem""",
+            """izniniz disinda""",
+            """bilginiz disinda""",
+            """hesabiniz bloke""",
+            """kartiniz bloke""",
+            """sim kart degisikligi""",
+            """sim kart degisimi""",
+        )
+    private val securityNotice =
+        intentPattern(
+            """adiniza kayitli hatlar""",
+            """hatlarinizi.{0,100}tanima""",
+            """guvenlik uyarisi""",
+            """dolandiricilik konusunda""",
+            """sifrenizi kimseyle paylasmayin""",
+        )
+    private val due =
+        intentPattern(
+            """son odeme tarih""",
+            """son odeme gun""",
+            """odemeniz gereken""",
+            """odenmesi gereken""",
+            """faturanin son odeme""",
+            """vadesi gelen""",
+            """faturaniz duzenlenmis""",
+            """faturaniz olusturulmus""",
+            """vergi borcunuz""",
+        )
+    private val restored =
+        intentPattern(
+            """enerji saglanmistir""",
+            """enerji verilmistir""",
+            """ariza giderilmistir""",
+            """kesinti sona ermistir""",
+            """planlanan calisma tamamlanmis""",
+        )
+    private val outage =
+        intentPattern(
+            """elektrik kesinti""",
+            """su kesinti""",
+            """planli kesinti""",
+            """planli calisma""",
+            """planlanan calisma""",
+            """enerji verilmesi""",
+            """enerji verilemeyecektir""",
+            """ariza nedeniyle""",
+            """bolgedeki ariza""",
+        )
+    private val survey =
+        intentPattern(
+            """memnuniyet anket""",
+            """anketimize""",
+            """anketimizi""",
+            """ankete katil""",
+            """hizmet standartlarimizi gelistirmek""",
+            """goruslerinizi onemsiyoruz""",
+            """memnuniyetinizi olcmek""",
+        )
+    private val information =
+        intentPattern(
+            """basvurunuz onaylanmis""",
+            """talebiniz tamamlanmis""",
+            """odemeniz alinmis""",
+            """odemeniz gerceklesmis""",
+            """guvence bedeli iadesi""",
+            """aboneliginiz sonlandirilmis""",
+        )
+
+    private fun intentPattern(vararg alternatives: String): Regex =
+        Regex(alternatives.joinToString(separator = "|", prefix = """\b(?:""", postfix = ")"))
 
     private fun normalized(body: String): String =
         Normalizer.normalize(

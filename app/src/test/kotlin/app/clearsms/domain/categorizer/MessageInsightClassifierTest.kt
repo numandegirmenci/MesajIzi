@@ -17,7 +17,11 @@ class MessageInsightClassifierTest {
                 Triple("Şüpheli işlem tespit edildi.", InsightKind.SECURITY, InsightPriority.HIGH),
                 Triple("Adınıza kayıtlı hatları tanımadığınız kişilere vermeyiniz.", InsightKind.SECURITY, InsightPriority.NORMAL),
                 Triple("15.12.2026 son ödeme tarihli faturanız.", InsightKind.PAYMENT, InsightPriority.NORMAL),
-                Triple("Bölgedeki arıza için 2 saat içerisinde enerji verilmesi öngörülmektedir.", InsightKind.OUTAGE, InsightPriority.NORMAL),
+                Triple(
+                    "Bölgedeki arıza için 2 saat içerisinde enerji verilmesi öngörülmektedir.",
+                    InsightKind.OUTAGE,
+                    InsightPriority.NORMAL,
+                ),
                 Triple("PLANLI ELEKTRIK KESINTISI", InsightKind.OUTAGE, InsightPriority.NORMAL),
                 Triple("Planlanan çalışma tamamlanmış ve enerji sağlanmıştır.", InsightKind.INFORMATION, InsightPriority.LOW),
                 Triple("Hizmet standartlarımızı geliştirmek adına görüşlerinizi önemsiyoruz.", InsightKind.SURVEY, InsightPriority.LOW),
