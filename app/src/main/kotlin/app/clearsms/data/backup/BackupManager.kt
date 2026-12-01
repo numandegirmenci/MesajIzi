@@ -9,6 +9,8 @@ import app.clearsms.diagnostics.Diag
 import app.clearsms.diagnostics.DiagField.Companion.count
 import app.clearsms.diagnostics.DiagField.Companion.flag
 import app.clearsms.domain.model.Category
+import app.clearsms.domain.parser.CurrencyContext
+import app.clearsms.domain.parser.CurrencyDetector
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
@@ -131,7 +133,12 @@ class BackupManager(
             document.rules
                 .filter { it.source == RuleSources.USER }
                 .map { it.toUserEntity() }
-        val reminders = document.reminders.map { it.toEntity(issues) }
+        val messageBodies = messages.associate { it.id to it.body }
+        val reminders =
+            document.reminders.map { backup ->
+                val currency = CurrencyDetector.detect(messageBodies[backup.rawSmsId].orEmpty(), CurrencyContext("TRY"))
+                backup.copy(currency = backup.currency ?: currency).toEntity(issues)
+            }
         val pins = document.pins.map { it.toEntity() }
 
         database.withTransaction {

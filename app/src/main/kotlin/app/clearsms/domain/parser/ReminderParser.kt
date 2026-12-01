@@ -76,8 +76,9 @@ class ReminderParser(
         val dueDate = findAnchoredDueDate(body, anchor)
         if (dueDate == null && !isGeneratedBillNotice(body)) return null
         val type = typeClassifier.classify(sender, body) ?: return null
-        val minDue = firstAmount(body, MIN_DUE_PATTERNS)
-        val totalDue = resolveTotalAgainstMin(body, firstAmount(body, TOTAL_DUE_PATTERNS), minDue)
+        val currency = CurrencyDetector.detect(body, CurrencyContext.INDIA)
+        val minDue = firstAmount(body, MIN_DUE_PATTERNS, currency)
+        val totalDue = resolveTotalAgainstMin(body, firstAmount(body, TOTAL_DUE_PATTERNS, currency), minDue, currency)
         // An undated notice without an amount obligates nothing concrete.
         if (dueDate == null && totalDue == null) return null
         return ParsedReminder(
@@ -88,6 +89,7 @@ class ReminderParser(
             accountLast4 = ACCOUNT_REGEX.find(body)?.groupValues?.get(1),
             bankName = SenderNameResolver.bankNameFor(sender, body),
             label = extractLabel(body),
+            currency = currency,
         )
     }
 
@@ -324,13 +326,14 @@ class ReminderParser(
     private fun firstAmount(
         body: String,
         patterns: List<Regex>,
+        currency: String,
     ): Double? =
         patterns.firstNotNullOfOrNull { pattern ->
             pattern
                 .find(body)
                 ?.groupValues
                 ?.get(1)
-                ?.toAmount()
+                ?.let { AmountParser.parse(it, currency) }
         }
 
     /**
@@ -345,12 +348,13 @@ class ReminderParser(
         body: String,
         total: Double?,
         min: Double?,
+        currency: String,
     ): Double? {
         if (total == null || min == null || total >= min) return total
         return TOTAL_DUE_PATTERNS
             .asSequence()
             .flatMap { it.findAll(body) }
-            .mapNotNull { it.groupValues[1].toAmount() }
+            .mapNotNull { AmountParser.parse(it.groupValues[1], currency) }
             .firstOrNull { it >= min }
     }
 
@@ -366,8 +370,6 @@ class ReminderParser(
         }
 
     private fun normalizeYear(year: Int): Int = if (year < 100) 2000 + year else year
-
-    private fun String.toAmount(): Double? = replace(",", "").toDoubleOrNull()
 
     private companion object {
         val TURKISH_MONTHS =

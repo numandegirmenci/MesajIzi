@@ -1,5 +1,6 @@
 package app.clearsms.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -32,4 +33,7 @@ data class ReminderEntity(
      * window - see [app.clearsms.data.repository.ReminderBucketing].
      */
     val dismissedAt: Long? = null,
+    /** ISO 4217 denomination of this reminder; not a converted amount. */
+    @ColumnInfo(defaultValue = "TRY")
+    val currency: String = "TRY",
 )

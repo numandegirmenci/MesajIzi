@@ -56,7 +56,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.clearsms.R
 import app.clearsms.data.db.ReminderEntity
-import app.clearsms.domain.model.CurrencyCatalog
 import app.clearsms.domain.model.MoneyFormat
 import app.clearsms.domain.model.ReminderType
 import app.clearsms.ui.common.rememberDisplayLocale
@@ -147,6 +146,16 @@ fun AlertsScreen(
             if (state.pills.showsRow) {
                 item(key = "chips") {
                     AlertsPillRow(state = state, onSelect = viewModel::setFilter)
+                }
+            }
+            if (state.upcoming.isEmpty() && state.past.isEmpty()) {
+                item(key = "empty_filter") {
+                    EmptyState(
+                        icon = Icons.Outlined.NotificationsNone,
+                        title = stringResource(R.string.alerts_empty_title),
+                        subtitle = stringResource(R.string.alerts_empty_subtitle),
+                        modifier = Modifier.padding(24.dp),
+                    )
                 }
             }
             items(state.upcoming, key = { "up_${it.id}" }) { reminder ->
@@ -385,8 +394,7 @@ private fun ReminderCard(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalAlignment = Alignment.Bottom,
                     ) {
-                        // Bill figures come from the rupee-anchored reminder
-                        // grammar ("Total due Rs ..."), so they render as rupees.
+                        // Use the denomination stored with the originating SMS.
                         reminder.totalDue?.let {
                             Column {
                                 Text(
@@ -395,7 +403,7 @@ private fun ReminderCard(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 Text(
-                                    text = MoneyFormat.format(it, CurrencyCatalog.INR_CODE),
+                                    text = MoneyFormat.format(it, reminder.currency),
                                     style = MaterialTheme.typography.headlineSmall,
                                     fontWeight = FontWeight.SemiBold,
                                 )
@@ -409,7 +417,7 @@ private fun ReminderCard(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 Text(
-                                    text = MoneyFormat.format(it, CurrencyCatalog.INR_CODE),
+                                    text = MoneyFormat.format(it, reminder.currency),
                                     style = MaterialTheme.typography.titleMedium,
                                 )
                             }

@@ -12,4 +12,5 @@ data class ParsedReminder(
     val bankName: String? = null,
     /** Short human description of what the reminder is for (<=40 chars). */
     val label: String? = null,
+    val currency: String = CurrencyCatalog.INR_CODE,
 )

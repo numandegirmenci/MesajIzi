@@ -10,6 +10,8 @@ import app.clearsms.data.repository.TransactionDeduplication
 import app.clearsms.domain.categorizer.MessageCategorizer
 import app.clearsms.domain.model.MerchantCategory
 import app.clearsms.domain.model.TransactionType
+import app.clearsms.domain.parser.CurrencyContext
+import app.clearsms.domain.parser.CurrencyDetector
 import app.clearsms.domain.parser.DeliveryParser
 import app.clearsms.domain.parser.ReminderParser
 import app.clearsms.domain.parser.SenderNameResolver
@@ -29,7 +31,7 @@ import java.time.ZoneId
         ThreadPinEntity::class,
         AttachmentEntity::class,
     ],
-    version = 24,
+    version = 25,
     exportSchema = true,
     autoMigrations = [
         // v1 -> v2: adds the (threadId, timestamp) index for paged queries.
@@ -151,6 +153,7 @@ import java.time.ZoneId
         // providers number rows independently. Pure addition: existing rows
         // get NULL, which the unique index exempts.
         AutoMigration(from = 23, to = 24),
+        AutoMigration(from = 24, to = 25, spec = ClearSmsDatabase.BackfillReminderCurrency::class),
     ],
 )
 @TypeConverters(Converters::class)
@@ -170,6 +173,24 @@ abstract class ClearSmsDatabase : RoomDatabase() {
     abstract fun threadPinDao(): ThreadPinDao
 
     abstract fun attachmentDao(): AttachmentDao
+
+    /** Recover the denomination from original SMS without changing stored amounts or reminder state. */
+    class BackfillReminderCurrency : AutoMigrationSpec {
+        override fun onPostMigrate(db: SupportSQLiteDatabase) {
+            val currencies = mutableListOf<Pair<Long, String>>()
+            db
+                .query("SELECT reminders.id, messages.body FROM reminders LEFT JOIN messages ON messages.id = reminders.rawSmsId")
+                .use { cursor ->
+                    while (cursor.moveToNext()) {
+                        val body = if (cursor.isNull(1)) "" else cursor.getString(1)
+                        currencies += cursor.getLong(0) to CurrencyDetector.detect(body, CurrencyContext("TRY"))
+                    }
+                }
+            for ((id, currency) in currencies) {
+                db.execSQL("UPDATE reminders SET currency = ? WHERE id = ?", arrayOf<Any>(currency, id))
+            }
+        }
+    }
 
     /**
      * The auto migration creates the empty `messages_fts` virtual table;

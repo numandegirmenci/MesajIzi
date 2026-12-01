@@ -1536,10 +1536,11 @@ class MessageRepositoryImpl(
             }?.takeIf {
                 it.dueDate != null || (it.totalDue != null && reminderParser.isGeneratedBillNotice(evalBody))
             }?.let { rem ->
+                val currency = transactionParser.currencyOf(evalBody)
                 if (isTurkishUtility && subscription != null) {
-                    rem.copy(bankName = sender, label = "Abonelik $subscription")
+                    rem.copy(bankName = sender, label = "Abonelik $subscription", currency = currency)
                 } else {
-                    rem
+                    rem.copy(currency = currency)
                 }
             }
 
@@ -1598,6 +1599,8 @@ class MessageRepositoryImpl(
         // otherwise a raw rule capture ("XX6894- RD Installment-Jul 2026")
         // would land in extractedDataJson and resurface in the UI.
         transaction?.let { tx ->
+            merged["amount"] = tx.amount.toString()
+            if (tx.currency != CurrencyCatalog.INR_CODE) merged["currency"] = tx.currency
             tx.merchantName?.let { merged["merchant"] = it } ?: merged.remove("merchant")
         }
         // ...and the reminder fields: the reminder object above already
@@ -1607,6 +1610,7 @@ class MessageRepositoryImpl(
         // the parsed notification and the conversation card render - in
         // lockstep with the Alerts row, and normalizes the due date to ISO.
         reminder?.let { rem ->
+            merged["currency"] = rem.currency
             rem.totalDue?.let { merged["total_due"] = it.toString() } ?: merged.remove("total_due")
             rem.minDue?.let { merged["min_due"] = it.toString() } ?: merged.remove("min_due")
             rem.dueDate?.let { merged["due_date"] = it.toString() }
@@ -1783,6 +1787,7 @@ class MessageRepositoryImpl(
                     rawSmsId = messageId,
                     createdAt = timestampMs,
                     dismissedAt = preservedDismissedAt,
+                    currency = reminder.currency,
                 ),
             )
         }

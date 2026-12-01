@@ -116,6 +116,8 @@ data class ReminderBackup(
     val createdAt: Long,
     /** Dismissal marker; restoring a backup must not resurrect dismissed alerts. */
     val dismissedAt: Long? = null,
+    val currency: String? = null,
+    val label: String? = null,
 )
 
 @Serializable
@@ -273,7 +275,7 @@ internal fun RuleBackup.toUserEntity() =
     )
 
 internal fun ReminderEntity.toBackup() =
-    ReminderBackup(id, type.name, dueDate, totalDue, minDue, accountLast4, bankName, rawSmsId, createdAt, dismissedAt)
+    ReminderBackup(id, type.name, dueDate, totalDue, minDue, accountLast4, bankName, rawSmsId, createdAt, dismissedAt, currency, label)
 
 internal fun ThreadPinEntity.toBackup() = PinBackup(normalizedSender, pinnedAt)
 
@@ -291,4 +293,6 @@ internal fun ReminderBackup.toEntity(issues: RestoreIssues) =
         rawSmsId = rawSmsId,
         createdAt = createdAt,
         dismissedAt = dismissedAt,
+        currency = currency ?: "TRY",
+        label = label,
     )
