@@ -26,7 +26,7 @@ data class MonthTotals(
     /**
      * ISO code every figure above is in: the month's DOMINANT currency (the
      * one with the most counted rows; the most recent row breaks a tie), so
-     * the card speaks the user's home currency. INR when the month is empty.
+     * the card speaks the user's home currency. TRY when the month is empty.
      */
     val currency: String = CurrencyCatalog.INR_CODE,
     /**
@@ -115,12 +115,10 @@ object MonthSummary {
 
     /**
      * The currency the month is summarised in: the one most of the counted
-     * rows are in, the most recent row's currency on a tie, INR for an
-     * empty month (the app's historic default - and what every pre-v23 row
-     * is marked).
+     * rows are in, the most recent row's currency on a tie, TRY for an empty month in this Turkish adaptation.
      */
     fun dominantCurrency(transactions: List<TransactionEntity>): String {
-        if (transactions.isEmpty()) return CurrencyCatalog.INR_CODE
+        if (transactions.isEmpty()) return "TRY"
         val newestByCurrency = transactions.groupBy { it.currency }.mapValues { (_, rows) -> rows.maxOf { it.timestamp } }
         return transactions
             .groupingBy { it.currency }

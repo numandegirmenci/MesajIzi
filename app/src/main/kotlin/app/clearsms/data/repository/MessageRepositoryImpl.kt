@@ -1599,7 +1599,7 @@ class MessageRepositoryImpl(
         // otherwise a raw rule capture ("XX6894- RD Installment-Jul 2026")
         // would land in extractedDataJson and resurface in the UI.
         transaction?.let { tx ->
-            merged["amount"] = tx.amount.toString()
+            if (tx.currency == "TRY") merged["amount"] = tx.amount.toString()
             if (tx.currency != CurrencyCatalog.INR_CODE) merged["currency"] = tx.currency
             tx.merchantName?.let { merged["merchant"] = it } ?: merged.remove("merchant")
         }
@@ -1609,6 +1609,10 @@ class MessageRepositoryImpl(
         // (totalDue >= minDue). Re-stamping keeps extractedDataJson - what
         // the parsed notification and the conversation card render - in
         // lockstep with the Alerts row, and normalizes the due date to ISO.
+        if (result.matchedRuleId?.startsWith("tr-") == true && transaction == null) {
+            val currency = transactionParser.currencyOf(evalBody)
+            if (currency != CurrencyCatalog.INR_CODE) merged["currency"] = currency
+        }
         reminder?.let { rem ->
             merged["currency"] = rem.currency
             rem.totalDue?.let { merged["total_due"] = it.toString() } ?: merged.remove("total_due")

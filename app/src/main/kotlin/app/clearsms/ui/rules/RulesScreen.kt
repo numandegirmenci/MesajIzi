@@ -169,7 +169,14 @@ fun RulesScreen(
     ) { padding ->
         var query by rememberSaveable { mutableStateOf("") }
         val shownUserRules = filterRules(state.userRules, query)
-        val shownBuiltinRules = filterRules(state.builtinRules, query)
+        var showInternational by rememberSaveable { mutableStateOf(false) }
+        val visibleBuiltin =
+            if (showInternational || query.isNotBlank()) {
+                state.builtinRules
+            } else {
+                state.builtinRules.filter { it.id.startsWith("tr-") }
+            }
+        val shownBuiltinRules = filterRules(visibleBuiltin, query)
         if (state.loaded && state.builtinRules.isEmpty() && state.userRules.isEmpty()) {
             EmptyState(
                 icon = Icons.AutoMirrored.Outlined.Rule,
@@ -203,6 +210,12 @@ fun RulesScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
             )
+            TextButton(
+                onClick = { showInternational = !showInternational },
+                modifier = Modifier.padding(horizontal = 16.dp),
+            ) {
+                Text(stringResource(if (showInternational) R.string.rules_show_turkish else R.string.rules_show_all))
+            }
             if (state.unreadable > 0) {
                 // Legacy parked entries that no longer decode: say so rather
                 // than pretend they do not exist (they are skipped, never

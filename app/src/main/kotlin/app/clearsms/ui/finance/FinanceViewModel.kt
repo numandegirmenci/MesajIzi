@@ -8,7 +8,6 @@ import app.clearsms.data.prefs.SettingsRepository
 import app.clearsms.data.repository.FinanceRepository
 import app.clearsms.di.IoDispatcher
 import app.clearsms.domain.model.AccountType
-import app.clearsms.domain.model.CurrencyCatalog
 import app.clearsms.domain.model.FinanceTab
 import app.clearsms.ui.navigation.PillConfig
 import app.clearsms.ui.navigation.activePill
@@ -48,7 +47,7 @@ data class FinanceUiState(
     val monthExcludedCount: Int = 0,
     val monthExcludedTotal: Double = 0.0,
     /** ISO code every month figure is in (the month's dominant currency). */
-    val monthCurrency: String = CurrencyCatalog.INR_CODE,
+    val monthCurrency: String = "TRY",
     /** Counted rows in other currencies - reported beside the total, never summed into it. */
     val monthOtherCurrencyCount: Int = 0,
     val bankAccounts: List<AccountEntity> = emptyList(),

@@ -1,5 +1,5 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "rules": [
     {
       "id": "generic-scam-01",
@@ -10869,6 +10869,36 @@
       "action": {
         "category": "promotional",
         "sub_category": "offer"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-broadcast-civic",
+      "name": "Toplu anma, kutlama ve etkinlik duyuruları",
+      "priority": 115,
+      "match": {
+        "sender_pattern": "(?i)^\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._&-]{1,30}$",
+        "body_pattern": "(?i)(?:[cCçÇ]anl[iIİı]\\s{1,8}yay[iIİı]n|[cCçÇ][uUüÜ]mh[uUüÜ]r[iIİı]yet|atat[uUüÜ]rk|[oOöÖ][gGğĞ]retmenler\\s{1,8}[gGğĞ][uUüÜ]n|kand[iIİı]l|bayram|[cCçÇ][uUüÜ]ma(?:n[iIİı]z|m[iIİı]z)|m[uUüÜ]barek|ba[sSşŞ][sSşŞ]a[gGğĞ]l[iIİı][gGğĞ][iIİı]|vefat\\s{1,8}[iIİı]lan[iIİı]|[cCçÇ]enaze\\s{1,8}namaz[iIİı]|k[iIİı]tap\\s{1,8}[gGğĞ][uUüÜ]nler[iIİı]|k[oOöÖ]n[sSşŞ]er|fe[sSşŞ]t[iIİı]val|[sSşŞ][oOöÖ]yle[sSşŞ][iIİı]|hem[sSşŞ]ehr[iIİı]ler[iIİı]m[iIİı]z)[\\s\\S]{0,950}?\\bB[0-9]{3}\\s{0,8}$"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "general"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-broadcast-institution",
+      "name": "Kurumsal başvuru ve işlem bildirimleri",
+      "priority": 116,
+      "match": {
+        "sender_pattern": "(?i)^\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._&-]{1,30}$",
+        "body_pattern": "(?i)(?:ba[sSşŞ]v[uUüÜ]r[uUüÜ]n[uUüÜ]z|r[uUüÜ]h[sSşŞ]at\\s{1,8}ba[sSşŞ]v[uUüÜ]r|evrak\\s{1,8}ek[sSşŞ][iIİı]k|randev[uUüÜ]n[uUüÜ]z|bel[gGğĞ]en[iIİı]z\\s{1,8}haz[iIİı]r|tahakk[uUüÜ]k\\s{1,8}ett[iIİı]r[iIİı]l|ver[gGğĞ][iIİı]\\s{1,8}b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z)[\\s\\S]{0,950}?\\bB[0-9]{3}\\s{0,8}$"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
       },
       "contributed_by": "numandegirmenci",
       "created_at": "2026-12-01T00:00:00Z"
