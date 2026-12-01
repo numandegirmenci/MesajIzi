@@ -3,6 +3,7 @@ package app.clearsms.receiver
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import app.clearsms.data.prefs.DeviceCurrency
 import app.clearsms.di.ApplicationScope
 import app.clearsms.notification.ReminderNotifier
 import dagger.hilt.android.AndroidEntryPoint
@@ -41,6 +42,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                     bankName = intent.getStringExtra(EXTRA_BANK_NAME),
                     accountLast4 = intent.getStringExtra(EXTRA_ACCOUNT_LAST4),
                     totalDue = totalDue.takeUnless { it.isNaN() },
+                    currency = intent.getStringExtra(EXTRA_CURRENCY) ?: DeviceCurrency.detect(context),
                 )
             } finally {
                 pendingResult.finish()
@@ -54,5 +56,6 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         const val EXTRA_BANK_NAME = "bank_name"
         const val EXTRA_ACCOUNT_LAST4 = "account_last4"
         const val EXTRA_TOTAL_DUE = "total_due"
+        const val EXTRA_CURRENCY = "currency"
     }
 }

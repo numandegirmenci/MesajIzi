@@ -7,6 +7,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.net.toUri
 import app.clearsms.R
+import app.clearsms.data.prefs.DeviceCurrency
+import app.clearsms.domain.model.MoneyFormat
 import app.clearsms.domain.model.StartDestination
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -31,6 +33,7 @@ class ReminderNotifier
             bankName: String?,
             accountLast4: String?,
             totalDue: Double?,
+            currency: String = DeviceCurrency.detect(context),
         ) {
             if (!sectionGate.allows(StartDestination.ALERTS)) return
             Channels.ensureCreated(context)
@@ -42,7 +45,7 @@ class ReminderNotifier
                 ).joinToString(" ")
             val text =
                 if (totalDue != null) {
-                    context.getString(R.string.bill_due_text_amount, source, totalDue)
+                    context.getString(R.string.bill_due_text, source) + " · " + MoneyFormat.format(totalDue, currency)
                 } else {
                     context.getString(R.string.bill_due_text, source)
                 }

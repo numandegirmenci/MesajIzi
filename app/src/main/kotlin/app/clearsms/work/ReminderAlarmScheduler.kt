@@ -93,6 +93,7 @@ class ReminderAlarmScheduler
                     .putExtra(ReminderAlarmReceiver.EXTRA_BANK_NAME, reminder.bankName)
                     .putExtra(ReminderAlarmReceiver.EXTRA_ACCOUNT_LAST4, reminder.accountLast4)
                     .putExtra(ReminderAlarmReceiver.EXTRA_TOTAL_DUE, reminder.totalDue ?: Double.NaN)
+                    .putExtra(ReminderAlarmReceiver.EXTRA_CURRENCY, reminder.currency)
             return PendingIntent.getBroadcast(
                 context,
                 reminder.id.toInt(),

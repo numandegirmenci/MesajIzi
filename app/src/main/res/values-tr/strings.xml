@@ -385,4 +385,6 @@
     <string name="settings_inbox_visible_pills_summary_some">%2$d kategoriden %1$d tanesi gösteriliyor</string>
     <string name="settings_inbox_visible_pills_summary_none">Kategori satırı gizli</string>
     <string name="settings_inbox_visible_pills_hint">Gizlemek istediğiniz kategorinin işaretini kaldırın. Okunmamış mesaj filtresi çalışmaya devam eder.</string>
+    <string name="alerts_filter_deposit">Mevduat</string>
+    <string name="alerts_type_deposit">Mevduat</string>
 </resources>

@@ -1,7 +1,6 @@
 package app.clearsms.data.prefs
 
 import android.content.Context
-import app.clearsms.domain.model.CurrencyCatalog
 import app.clearsms.sms.SenderRegion
 import java.util.Currency
 import java.util.Locale
@@ -11,8 +10,8 @@ import java.util.Locale
  * message names no currency (see
  * [app.clearsms.domain.parser.CurrencyDetector]). The SIM's country decides
  * first (the bank texting the user is in the SIM's market), then the device
- * locale; a device that can say neither keeps the app's historic rupee
- * default. Read once per process, like [SenderRegion]: a SIM swap is a
+ * locale; a device that can say neither uses Turkish lira as the local
+ * fallback. Read once per process, like [SenderRegion]: a SIM swap is a
  * restart-level event and the Settings override exists for everything else.
  */
 object DeviceCurrency {
@@ -25,7 +24,7 @@ object DeviceCurrency {
     ): String =
         currencyOfRegion(simRegion)
             ?: currencyOfRegion(locale.country.takeIf { it.isNotBlank() })
-            ?: CurrencyCatalog.INR_CODE
+            ?: "TRY"
 
     /** ISO 4217 code of an ISO 3166 region, or null for an unknown / currency-less region. */
     fun currencyOfRegion(region: String?): String? {

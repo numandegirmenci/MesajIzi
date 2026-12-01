@@ -200,7 +200,7 @@ Mesaj İzi'nin öncelikli dili Türkçedir. Türkçe çeviri geliştirme aşamas
 | Hintçe | `hi` | 823 / 823 | 100% |
 | Lehçe | `pl` | 823 / 823 | 100% |
 | Rusça | `ru` | 823 / 823 | 100% |
-| Türkçe | `tr` | 385 / 823 | 46% |
+| Türkçe | `tr` | 387 / 823 | 47% |
 
 Kapsam, İngilizce kaynaklardaki 823 çevrilebilir öğeden kaçının çevirisinin bulunduğunu gösterir (çoğullar bir kez sayılır); çeviri kalitesini ölçmez. Güncellemek için `python3 scripts/translation_status.py` çalıştırın.
 <!-- translation-status:end -->
