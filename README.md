@@ -60,7 +60,7 @@ Türkçe kurallar; BEDAŞ, ASAT, BASKİ, KOSKİ, MASKİ, MEPAŞ, DEDAŞ, GDZ Ele
 
 Türk lirası tutarlarının farklı yazımları (`323.20 TL`, `1.234,50 TL`) ve noktalı tarihler (`15.12.2026`) için ayrıştırma geliştirilmiştir. Bugün ve yarın ifadeleri, mesajın kendi tarihine göre değerlendirilir. Farklı aboneliklere ait faturaların birbirine karışmasını önlemek amacıyla abonelik numarası bazlı ayrım eklenmiştir.
 
-Bu özellikler önizleme aşamasındadır. Her kurumun bütün SMS biçimlerinin tanındığı veya tüm hatırlatmaların hatasız oluşturulduğu garanti edilmez.
+v0.4 ile doğrulama kodlarında iki nokta, belediye vergi bildirimlerinde Türkçe ay adları ve mağaza kampanyaları için tanıma kapsamı genişletildi. Bu özellikler önizleme aşamasındadır. Her kurumun bütün SMS biçimlerinin tanındığı veya tüm hatırlatmaların hatasız oluşturulduğu garanti edilmez.
 
 ## Temel özellikler
 
@@ -200,7 +200,7 @@ Mesaj İzi'nin öncelikli dili Türkçedir. Türkçe çeviri geliştirme aşamas
 | Hintçe | `hi` | 823 / 823 | 100% |
 | Lehçe | `pl` | 823 / 823 | 100% |
 | Rusça | `ru` | 823 / 823 | 100% |
-| Türkçe | `tr` | 367 / 823 | 44% |
+| Türkçe | `tr` | 385 / 823 | 46% |
 
 Kapsam, İngilizce kaynaklardaki 823 çevrilebilir öğeden kaçının çevirisinin bulunduğunu gösterir (çoğullar bir kez sayılır); çeviri kalitesini ölçmez. Güncellemek için `python3 scripts/translation_status.py` çalıştırın.
 <!-- translation-status:end -->

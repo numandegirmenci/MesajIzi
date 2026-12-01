@@ -367,4 +367,22 @@
     <string name="shortcut_compose_short">Yeni mesaj</string>
     <string name="shortcut_compose_long">Yeni mesaj oluştur</string>
     <string name="shortcut_compose_disabled">Mesaj oluşturulamıyor</string>
+    <string name="date_today">Bugün</string>
+    <string name="date_yesterday">Dün</string>
+    <string name="inbox_contacts_permission">Rehberinizdeki kişilerin adlarını görmek için rehber erişimine izin verin</string>
+    <string name="search_min_length_hint">Aramak için en az %1$d karakter yazın</string>
+    <string name="search_sender_match">Gönderen eşleşmesi · %1$s</string>
+    <string name="settings_sort_done_count">Gelen kutusu düzenlendi - %1$d mesaj yeniden sınıflandırıldı</string>
+    <string name="rules_search_hint">Kurallarda ara</string>
+    <string name="rules_search_clear">Kural aramasını temizle</string>
+    <string name="settings_search_hint">Ayarlarda ara</string>
+    <string name="settings_search_close">Aramayı kapat</string>
+    <string name="inbox_default_sms_banner">Mesaj İzi varsayılan SMS uygulamanız değil. Yeni mesajlar burada görünmez.</string>
+    <string name="rule_saved_needs_resort_title">Kural kaydedildi</string>
+    <string name="rule_saved_show_me">Ayarlara git</string>
+    <string name="rule_saved_needs_resort_body">Bu kural mesaj metnine göre çalışır. Eski mesajlara uygulamak için Ayarlar bölümünden mesajları yeniden sınıflandırın. Yeni mesajlarda hemen kullanılır.</string>
+    <string name="settings_inbox_visible_pills_summary_all">%1$d kategorinin tamamı gösteriliyor</string>
+    <string name="settings_inbox_visible_pills_summary_some">%2$d kategoriden %1$d tanesi gösteriliyor</string>
+    <string name="settings_inbox_visible_pills_summary_none">Kategori satırı gizli</string>
+    <string name="settings_inbox_visible_pills_hint">Gizlemek istediğiniz kategorinin işaretini kaldırın. Okunmamış mesaj filtresi çalışmaya devam eder.</string>
 </resources>
