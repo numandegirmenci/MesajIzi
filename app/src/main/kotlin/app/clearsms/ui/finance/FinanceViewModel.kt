@@ -186,10 +186,10 @@ class FinanceViewModel
                 ) { transactions, accounts, limit, day, override ->
                     buildState(transactions, accounts, limit, day, override)
                 }.onEach { state ->
-                        // The requested page arrived (or the list is exhausted) - clear the pending flag.
-                        val satisfied = state.latestTransactions.size >= txLimit.value || !state.hasMoreTransactions
-                        if (satisfied) loadingMore.value = false
-                    },
+                    // The requested page arrived (or the list is exhausted) - clear the pending flag.
+                    val satisfied = state.latestTransactions.size >= txLimit.value || !state.hasMoreTransactions
+                    if (satisfied) loadingMore.value = false
+                },
                 loadingMore,
                 settingsRepository.showRichAvatars,
                 settingsRepository.showBalance,

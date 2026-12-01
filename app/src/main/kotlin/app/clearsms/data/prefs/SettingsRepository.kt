@@ -199,7 +199,8 @@ interface SettingsRepository {
      * re-derives the rest. Never rewrites a stored amount by itself.
      */
     /** Recurring finance period start day; 1 is the calendar month. */
-    val financeCycleDay: Flow<Int> get() = flowOf(1)
+    val financeCycleDay: Flow<Int>
+        get() = flowOf(1)
 
     suspend fun setFinanceCycleDay(value: Int) = Unit
 

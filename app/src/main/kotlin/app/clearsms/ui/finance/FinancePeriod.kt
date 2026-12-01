@@ -11,7 +11,10 @@ data class FinancePeriod(
     val endExclusive: LocalDate?,
 ) {
     init {
-        require((start == null && endExclusive == null) || (start != null && endExclusive != null && start < endExclusive))
+        require(
+            (start == null && endExclusive == null) ||
+                (start != null && endExclusive != null && start < endExclusive),
+        )
     }
 
     fun contains(

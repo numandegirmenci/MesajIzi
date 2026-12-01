@@ -34,6 +34,9 @@ class FinancePeriodTest {
         assertThat(FinancePeriod.ALL.contains(at(2020, 1, 1), zone)).isTrue()
     }
 
-    private fun at(year: Int, month: Int, day: Int): Long =
-        LocalDate.of(year, month, day).atStartOfDay(zone).toInstant().toEpochMilli()
+    private fun at(
+        year: Int,
+        month: Int,
+        day: Int,
+    ): Long = LocalDate.of(year, month, day).atStartOfDay(zone).toInstant().toEpochMilli()
 }
