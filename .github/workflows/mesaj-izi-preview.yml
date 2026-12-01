@@ -28,8 +28,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v6
-      - name: Assemble installable preview
-        run: ./gradlew assembleDebug
+      - name: Run quality checks and assemble installable preview
+        run: ./gradlew ktlintCheck lintDebug testDebugUnitTest assembleDebug
       - name: Verify and prepare APK
         run: |
           set -euo pipefail
@@ -44,4 +44,4 @@ jobs:
         run: |
           set -euo pipefail
           TAG="v0.6-preview-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$TAG" MesajIzi-v0.6-preview.apk --target "$GITHUB_SHA" --prerelease --title "Mesaj İzi v0.6 – Türkçe önizleme" --notes "Hatırlatmalarda para birimi düzeltmesi, Türk lirası biçimlendirmesi, eski kayıtların taşınması ve bildirim düzeltmeleri. Debug imzalı test APK'sı; kararlı sürüm değildir. Android işlevleri ve gerçek SMS ayrıştırma henüz doğrulanmadı. Debug anahtarı değişirse güncelleme yerine yeniden kurulum gerekebilir."
+          gh release create "$TAG" MesajIzi-v0.6-preview.apk --target "$GITHUB_SHA" --prerelease --title "Mesaj İzi v0.6 – Türkçe önizleme" --notes "Türkiye kuralları, Türkçe arayüz ve bildirimler, TL varsayılanı, toplu duyuru tanıma ve otomatik yeniden sınıflandırma. Debug imzalı test APK'sı; kararlı sürüm değildir. Android işlevleri ve gerçek SMS ayrıştırma henüz doğrulanmadı. Debug anahtarı değişirse güncelleme yerine yeniden kurulum gerekebilir."

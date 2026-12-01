@@ -8,6 +8,7 @@ import app.clearsms.domain.model.ExtractedValue
 import app.clearsms.domain.model.SubCategory
 import app.clearsms.domain.model.TransactionType
 import app.clearsms.domain.parser.AmountParser
+import app.clearsms.domain.parser.CurrencyDetector
 import app.clearsms.domain.parser.ReminderParser
 import app.clearsms.domain.parser.RuleGuards
 import app.clearsms.domain.parser.TransactionParser
@@ -174,7 +175,7 @@ class RuleEngine(
         val extract = rule.action.extract
         if (extract.isEmpty()) return emptyMap<String, String>() to emptyMap()
         // Resolved once per matched rule, lazily: most rules extract no amount.
-        val currency by lazy { CurrencyCatalog.of(currencyOf(body)) }
+        val currency by lazy { CurrencyCatalog.of(CurrencyDetector.forRule(body, rule.id) { currencyOf(body) }) }
         val raw = LinkedHashMap<String, String>(extract.size)
         val typed = LinkedHashMap<String, ExtractedValue>(extract.size)
         for ((key, template) in extract) {

@@ -78,7 +78,7 @@ class MixedCurrencyAggregationTest {
         assertThat(totals.currency).isEqualTo("INR")
         assertThat(totals.otherCurrencyCount).isEqualTo(0)
         assertThat(totals.net).isEqualTo(-50.0)
-        assertThat(MonthSummary.compute(emptyList(), noCards).currency).isEqualTo("INR")
+        assertThat(MonthSummary.compute(emptyList(), noCards).currency).isEqualTo("TRY")
     }
 
     @Test

@@ -3,7 +3,6 @@ package app.clearsms.ui.finance
 import app.clearsms.data.db.AccountEntity
 import app.clearsms.data.db.TransactionEntity
 import app.clearsms.domain.model.AccountType
-import app.clearsms.domain.model.CurrencyCatalog
 import app.clearsms.domain.model.MerchantCategory
 import app.clearsms.domain.model.TransactionType
 
@@ -28,7 +27,7 @@ data class MonthTotals(
      * one with the most counted rows; the most recent row breaks a tie), so
      * the card speaks the user's home currency. TRY when the month is empty.
      */
-    val currency: String = CurrencyCatalog.INR_CODE,
+    val currency: String = "TRY",
     /**
      * Counted rows in OTHER currencies, deliberately left out of every
      * figure above. Shown as a count so nothing is hidden silently, never

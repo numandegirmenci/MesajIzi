@@ -44,6 +44,7 @@ import app.clearsms.domain.model.merchant
 import app.clearsms.domain.model.sentTimestampOrNull
 import app.clearsms.domain.model.transactionType
 import app.clearsms.domain.parser.BalanceStatement
+import app.clearsms.domain.parser.CurrencyDetector
 import app.clearsms.domain.parser.DeliveryParser
 import app.clearsms.domain.parser.OtpParser
 import app.clearsms.domain.parser.ReminderParser
@@ -1490,7 +1491,7 @@ class MessageRepositoryImpl(
                 }
 
                 result.subCategory in TRANSACTION_DERIVING_SUBCATEGORIES -> {
-                    transactionFromExtracts(extracts, result.typed, result.subCategory, sender, evalBody)
+                    transactionFromExtracts(extracts, result.typed, result.subCategory, sender, evalBody, result.matchedRuleId)
                 }
 
                 else -> {
@@ -1536,7 +1537,7 @@ class MessageRepositoryImpl(
             }?.takeIf {
                 it.dueDate != null || (it.totalDue != null && reminderParser.isGeneratedBillNotice(evalBody))
             }?.let { rem ->
-                val currency = transactionParser.currencyOf(evalBody)
+                val currency = CurrencyDetector.forRule(evalBody, result.matchedRuleId) { transactionParser.currencyOf(evalBody) }
                 if (isTurkishUtility && subscription != null) {
                     rem.copy(bankName = sender, label = "Abonelik $subscription", currency = currency)
                 } else {
@@ -1610,7 +1611,7 @@ class MessageRepositoryImpl(
         // the parsed notification and the conversation card render - in
         // lockstep with the Alerts row, and normalizes the due date to ISO.
         if (result.matchedRuleId?.startsWith("tr-") == true && transaction == null) {
-            val currency = transactionParser.currencyOf(evalBody)
+            val currency = CurrencyDetector.forRule(evalBody, result.matchedRuleId) { transactionParser.currencyOf(evalBody) }
             if (currency != CurrencyCatalog.INR_CODE) merged["currency"] = currency
         }
         reminder?.let { rem ->
@@ -2267,6 +2268,7 @@ class MessageRepositoryImpl(
         subCategory: SubCategory?,
         sender: String,
         body: String,
+        ruleId: String?,
     ): ParsedTransaction? {
         val amount = typed.amount("amount") ?: return null
         val type = typed.transactionType("type") ?: return null
@@ -2274,7 +2276,7 @@ class MessageRepositoryImpl(
             amount = amount,
             // The currency the body names (or the device/override fallback) -
             // the same one the engine read the amount extract under.
-            currency = transactionParser.currencyOf(body),
+            currency = CurrencyDetector.forRule(body, ruleId) { transactionParser.currencyOf(body) },
             type = type,
             // A recharge / bill payment / top-up has no third-party merchant -
             // the biller IS the sender - so the title falls back to the resolved

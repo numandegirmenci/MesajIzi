@@ -117,6 +117,20 @@ object CurrencyDetector {
             Regex("(?<![A-Za-z])($codes)(?![A-Za-z])(?=\\s*\\d)|(?<=\\d)\\s*(?<![A-Za-z])($codes)(?![A-Za-z])")
         }
 
+    /** Local institution rules supply a home currency only when the message names none. */
+    fun forRule(
+        body: String,
+        ruleId: String?,
+        fallback: () -> String,
+    ): String =
+        if (ruleId != null &&
+            (ruleId.startsWith("tr-utility-") || ruleId.startsWith("tr-municipal-") || ruleId.startsWith("tr-bank-"))
+        ) {
+            detect(body, CurrencyContext("TRY"))
+        } else {
+            fallback()
+        }
+
     /** ISO code of the currency the amounts in [body] are written in. */
     fun detect(
         body: String,
