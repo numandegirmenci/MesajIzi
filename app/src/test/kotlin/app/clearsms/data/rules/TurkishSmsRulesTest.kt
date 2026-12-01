@@ -25,14 +25,51 @@ class TurkishSmsRulesTest {
     fun `Turkish provider messages match expected rules`() {
         val examples =
             listOf(
-                Triple("ASAT", "12345678 NOLU SOZLESMEYE AIT 15.12.2026 SON ODEME TARIHLI 323.20 TL FATURANIZ DUZENLENMISTIR.", "tr-utility-bill-date-before"),
-                Triple("SEPAŞENERJI", "15.12.2026 son ödeme tarihli tüketim bedeli 999,90 TL olup, 100,00 TL devlet desteği sonrasında ödenmesi gereken fatura tutarı 899,90 TL'dir.", "tr-utility-bill-subsidy"),
-                Triple("BEDAS", "1234567890 hizmet numarali aboneliginizin baglanti anlasma gucunu %22 oraninda astiginiz tespit edilmistir.", "tr-utility-power"),
-                Triple("YAPIKREDI", "4321 ile biten world gold kartinizla 01.12.2026 saat 12:10'de,ORNEK MAGAZA is yerinden 1.234,50 TL islem yapilmistir.", "tr-bank-card"),
-                Triple("IS BANKASI", "123456 IsCep telefon tanimi icin Mobil Onay Kodunuz. 01.12.2026.", "tr-otp-prefix"),
-                Triple("VODAFONE", "Tek kullanımlık şifreniz: 1234. Güvenliğiniz için şifrenizi paylaşmayınız.", "tr-otp-suffix"),
-                Triple("MEPAS", "1234567 nolu elektrik aboneliginize ait guvence bedeli borcunuzun son odeme tarihinin yarın oldugunu hatirlatiriz.", "tr-utility-bill-relative"),
-                Triple("DICLEELKTRK", "12345678 tesisat numaralı aboneliğiniz için planlanan çalışma tamamlanmış ve enerji sağlanmıştır.", "tr-utility-restored"),
+                Triple(
+                    "ASAT",
+                    "12345678 NOLU SOZLESMEYE AIT 15.12.2026 SON ODEME TARIHLI 323.20 TL FATURANIZ DUZENLENMISTIR.",
+                    "tr-utility-bill-date-before",
+                ),
+                Triple(
+                    "SEPAŞENERJI",
+                    "15.12.2026 son ödeme tarihli tüketim bedeli 999,90 TL olup, 100,00 TL devlet desteği sonrasında " +
+                    "ödenmesi gereken fatura tutarı 899,90 TL'dir.",
+                    "tr-utility-bill-subsidy",
+                ),
+                Triple(
+                    "BEDAS",
+                    "1234567890 hizmet numarali aboneliginizin baglanti anlasma gucunu %22 oraninda astiginiz tespit " +
+                    "edilmistir.",
+                    "tr-utility-power",
+                ),
+                Triple(
+                    "YAPIKREDI",
+                    "4321 ile biten world gold kartinizla 01.12.2026 saat 12:10'de,ORNEK MAGAZA is yerinden 1.234,50 " +
+                    "TL islem yapilmistir.",
+                    "tr-bank-card",
+                ),
+                Triple(
+                    "IS BANKASI",
+                    "123456 IsCep telefon tanimi icin Mobil Onay Kodunuz. 01.12.2026.",
+                    "tr-otp-prefix",
+                ),
+                Triple(
+                    "VODAFONE",
+                    "Tek kullanımlık şifreniz: 1234. Güvenliğiniz için şifrenizi paylaşmayınız.",
+                    "tr-otp-suffix",
+                ),
+                Triple(
+                    "MEPAS",
+                    "1234567 nolu elektrik aboneliginize ait guvence bedeli borcunuzun son odeme tarihinin yarın " +
+                    "oldugunu hatirlatiriz.",
+                    "tr-utility-bill-relative",
+                ),
+                Triple(
+                    "DICLEELKTRK",
+                    "12345678 tesisat numaralı aboneliğiniz için planlanan çalışma tamamlanmış ve enerji " +
+                    "sağlanmıştır.",
+                    "tr-utility-restored",
+                ),
             )
         for ((sender, body, id) in examples) {
             val result = engine.evaluate(document.rules, sender, body, LocalDate.of(2026, 12, 1))
