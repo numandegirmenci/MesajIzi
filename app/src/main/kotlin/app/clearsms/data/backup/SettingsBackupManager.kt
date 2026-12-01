@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import app.clearsms.data.db.RuleEntity
@@ -24,6 +25,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
 import java.io.InputStream
 import java.io.OutputStream
@@ -66,6 +68,19 @@ internal sealed class SettingsBackupEntry(
 
         override fun prepare(element: JsonElement): ((MutablePreferences) -> Unit)? {
             val value = (element as? JsonPrimitive)?.takeIf { !it.isString }?.booleanOrNull ?: return null
+            return { it[key] = value }
+        }
+    }
+
+    class IntEntry(
+        name: String,
+    ) : SettingsBackupEntry(name) {
+        private val key = intPreferencesKey(name)
+
+        override fun export(prefs: Preferences): JsonElement? = prefs[key]?.let(::JsonPrimitive)
+
+        override fun prepare(element: JsonElement): ((MutablePreferences) -> Unit)? {
+            val value = (element as? JsonPrimitive)?.takeIf { !it.isString }?.intOrNull ?: return null
             return { it[key] = value }
         }
     }
@@ -132,6 +147,7 @@ internal object SettingsBackupCatalog {
             SettingsBackupEntry.BooleanEntry("alerts_section_enabled"),
             SettingsBackupEntry.StringEntry("default_inbox_filter"),
             SettingsBackupEntry.StringEntry("default_finance_filter"),
+            SettingsBackupEntry.IntEntry("finance_cycle_day"),
             SettingsBackupEntry.StringEntry("finance_currency"),
             SettingsBackupEntry.BooleanEntry("transaction_notifications"),
             // Launcher shortcuts (issue #81): an ordinary preference. A

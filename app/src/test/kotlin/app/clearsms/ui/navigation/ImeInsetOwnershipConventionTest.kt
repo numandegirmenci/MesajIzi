@@ -90,6 +90,9 @@ class ImeInsetOwnershipConventionTest {
         // text-input file that is neither fails here until it is wired
         // through the shell (where the padding is automatic).
         val composerFiles = setOf("ui/components/MessageComposerBar.kt")
+        // FinancePeriodDialog is an AlertDialog in its own window, not a NavHost route.
+        // Its host must still be a screen managed by the shell.
+        val dialogHosts = mapOf("ui/finance/FinancePeriodDialog.kt" to "ui/finance/FinanceScreen.kt")
         val shell = source("ui/navigation/ClearSmsApp.kt")
         val fieldFiles =
             File(srcRoot, "ui")
@@ -102,7 +105,14 @@ class ImeInsetOwnershipConventionTest {
         for (path in fieldFiles) {
             if (path in composerFiles) continue
             val screenComposable = File(path).nameWithoutExtension
-            assertThat(shell).contains("$screenComposable(")
+            val host = dialogHosts[path]
+            if (host != null) {
+                assertThat(source(path)).contains("AlertDialog(")
+                assertThat(source(host)).contains("$screenComposable(")
+                assertThat(shell).contains("${File(host).nameWithoutExtension}(")
+            } else {
+                assertThat(shell).contains("$screenComposable(")
+            }
         }
     }
 }
