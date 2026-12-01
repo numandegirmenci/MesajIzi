@@ -9912,7 +9912,7 @@
       "priority": 520,
       "match": {
         "sender_pattern": "(?i)^(?:\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._-]{1,30}|[0-9]{4,6})$",
-        "body_pattern": "(?i)(?<!\\d)(\\d{4,8})(?!\\d)[\\s\\S]{0,120}?(?:m[oOöÖ]b[iIİı]l\\s+[oOöÖ]nay\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s+k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|tek\\s+k[uUüÜ]llan[iIİı]ml[iIİı]k\\s+[sSşŞ][iIİı]fre[sSşŞ][iIİı]|k[iIİı]ml[iIİı]k\\s+d[oOöÖ][gGğĞ]r[uUüÜ]lama|k[oOöÖ]d[uUüÜ]\\s+d[oOöÖ][gGğĞ]r[uUüÜ]lama)"
+        "body_pattern": "(?i)(?<![\\d./-])(\\d{4,8})(?!\\d|[./-]\\d)(?:\\s+(?:[A-Za-zÇĞİÖŞÜçğıöşü]{1,24})){0,8}\\s+(?:m[oOöÖ]b[iIİı]l\\s+[oOöÖ]nay\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s+k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|tek\\s+k[uUüÜ]llan[iIİı]ml[iIİı]k\\s+[sSşŞ][iIİı]fre[sSşŞ][iIİı]|k[oOöÖ]d[uUüÜ]\\s+d[oOöÖ][gGğĞ]r[uUüÜ]lama)"
       },
       "action": {
         "category": "otp",
@@ -9931,7 +9931,7 @@
       "priority": 519,
       "match": {
         "sender_pattern": "(?i)^(?:\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._-]{1,30}|[0-9]{4,6})$",
-        "body_pattern": "(?i)(?:[oOöÖ]nay\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|tek\\s+k[uUüÜ]llan[iIİı]ml[iIİı]k\\s+[sSşŞ][iIİı]fren[iIİı]z|[gGğĞ][uUüÜ]venl[iIİı]k\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|k[uUüÜ]llana[cCçÇ]a[gGğĞ][iIİı]n[iIİı]z\\s+k[oOöÖ]d|[sSşŞ][iIİı]fren[iIİı]z|[sSşŞ][iIİı]fre)\\s*[:=]?\\s*(\\d{4,8})(?!\\d)"
+        "body_pattern": "(?i)(?:[oOöÖ]nay\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|tek\\s+k[uUüÜ]llan[iIİı]ml[iIİı]k\\s+[sSşŞ][iIİı]fren[iIİı]z|[gGğĞ][uUüÜ]venl[iIİı]k\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|k[uUüÜ]llana[cCçÇ]a[gGğĞ][iIİı]n[iIİı]z\\s+k[oOöÖ]d|[sSşŞ][iIİı]fren[iIİı]z|[sSşŞ][iIİı]fre|k[iIİı]ml[iIİı]k\\s+d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s+ama[cCçÇ][iIİı]yla)\\s*[:=]?\\s*(\\d{4,8})(?!\\d|[./-]\\d)"
       },
       "action": {
         "category": "otp",
