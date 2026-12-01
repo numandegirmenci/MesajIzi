@@ -33,19 +33,19 @@ class TurkishSmsRulesTest {
                 Triple(
                     "SEPAŞENERJI",
                     "15.12.2026 son ödeme tarihli tüketim bedeli 999,90 TL olup, 100,00 TL devlet desteği sonrasında " +
-                    "ödenmesi gereken fatura tutarı 899,90 TL'dir.",
+                        "ödenmesi gereken fatura tutarı 899,90 TL'dir.",
                     "tr-utility-bill-subsidy",
                 ),
                 Triple(
                     "BEDAS",
                     "1234567890 hizmet numarali aboneliginizin baglanti anlasma gucunu %22 oraninda astiginiz tespit " +
-                    "edilmistir.",
+                        "edilmistir.",
                     "tr-utility-power",
                 ),
                 Triple(
                     "YAPIKREDI",
                     "4321 ile biten world gold kartinizla 01.12.2026 saat 12:10'de,ORNEK MAGAZA is yerinden 1.234,50 " +
-                    "TL islem yapilmistir.",
+                        "TL islem yapilmistir.",
                     "tr-bank-card",
                 ),
                 Triple(
@@ -61,13 +61,13 @@ class TurkishSmsRulesTest {
                 Triple(
                     "MEPAS",
                     "1234567 nolu elektrik aboneliginize ait guvence bedeli borcunuzun son odeme tarihinin yarın " +
-                    "oldugunu hatirlatiriz.",
+                        "oldugunu hatirlatiriz.",
                     "tr-utility-bill-relative",
                 ),
                 Triple(
                     "DICLEELKTRK",
                     "12345678 tesisat numaralı aboneliğiniz için planlanan çalışma tamamlanmış ve enerji " +
-                    "sağlanmıştır.",
+                        "sağlanmıştır.",
                     "tr-utility-restored",
                 ),
             )
