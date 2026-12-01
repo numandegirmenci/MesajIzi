@@ -161,6 +161,22 @@ class ReminderParser(
             "bugün", "bugun" -> return anchor
             "yarın", "yarin" -> return anchor.plusDays(1)
         }
+        val turkishDate =
+            text
+                .trim()
+                .lowercase(Locale.ROOT)
+                .replace('ı', 'i')
+                .replace('ş', 's')
+                .replace('ğ', 'g')
+                .replace('ü', 'u')
+                .replace('ö', 'o')
+                .replace('ç', 'c')
+                .replace("\u0307", "")
+        TURKISH_DATE_REGEX.matchEntire(turkishDate)?.let { match ->
+            val month = TURKISH_MONTHS.indexOf(match.groupValues[2]) + 1
+            val year = match.groupValues[3].toIntOrNull() ?: anchor.year
+            return buildDate(match.groupValues[1].toInt(), month, year)
+        }
         NUMERIC_DATE_REGEX.find(text)?.let { match ->
             val (day, month, year) = match.destructured
             return buildDate(day.toInt(), month.toInt(), year.toInt())
@@ -354,6 +370,11 @@ class ReminderParser(
     private fun String.toAmount(): Double? = replace(",", "").toDoubleOrNull()
 
     private companion object {
+        val TURKISH_MONTHS =
+            listOf("ocak", "subat", "mart", "nisan", "mayis", "haziran", "temmuz", "agustos", "eylul", "ekim", "kasim", "aralik")
+        val TURKISH_DATE_REGEX =
+            Regex("(\\d{1,2})\\s+(" + TURKISH_MONTHS.joinToString("|") + ")(?:\\s+(\\d{4}))?")
+
         const val MAX_LABEL_LENGTH = 40
 
         /**

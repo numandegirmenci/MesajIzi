@@ -30,8 +30,8 @@ android {
         applicationId = "app.mesajizi"
         minSdk = 23
         targetSdk = 35
-        versionCode = 78
-        versionName = "0.3-preview"
+        versionCode = 79
+        versionName = "0.4-preview"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

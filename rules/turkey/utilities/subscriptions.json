@@ -7,7 +7,7 @@
       "priority": 520,
       "match": {
         "sender_pattern": "(?i)^(?:\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._-]{1,30}|[0-9]{4,6})$",
-        "body_pattern": "(?i)(?<![\\d./-])(\\d{4,8})(?!\\d|[./-]\\d)(?:\\s+(?:[A-Za-zÇĞİÖŞÜçğıöşü]{1,24})){0,8}\\s+(?:m[oOöÖ]b[iIİı]l\\s+[oOöÖ]nay\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s+k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|tek\\s+k[uUüÜ]llan[iIİı]ml[iIİı]k\\s+[sSşŞ][iIİı]fre[sSşŞ][iIİı]|k[oOöÖ]d[uUüÜ]\\s+d[oOöÖ][gGğĞ]r[uUüÜ]lama)"
+        "body_pattern": "(?i)(?<![\\d./-])(\\d{4,8})(?!\\d|[./-]\\d)(?:\\s{1,12}(?:[A-Za-zÇĞİÖŞÜçğıöşü]{1,24})){0,8}\\s{1,12}(?:m[oOöÖ]b[iIİı]l\\s{1,12}[oOöÖ]nay\\s{1,12}k[oOöÖ]d[uUüÜ]n[uUüÜ]z|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|tek\\s{1,12}k[uUüÜ]llan[iIİı]ml[iIİı]k\\s{1,12}[sSşŞ][iIİı]fre[sSşŞ][iIİı]|k[oOöÖ]d[uUüÜ]\\s{1,12}d[oOöÖ][gGğĞ]r[uUüÜ]lama)"
       },
       "action": {
         "category": "otp",
@@ -23,10 +23,10 @@
     {
       "id": "tr-otp-suffix",
       "name": "Türkçe doğrulama kodu",
-      "priority": 519,
+      "priority": 531,
       "match": {
         "sender_pattern": "(?i)^(?:\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._-]{1,30}|[0-9]{4,6})$",
-        "body_pattern": "(?i)(?:[oOöÖ]nay\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|tek\\s+k[uUüÜ]llan[iIİı]ml[iIİı]k\\s+[sSşŞ][iIİı]fren[iIİı]z|[gGğĞ][uUüÜ]venl[iIİı]k\\s+k[oOöÖ]d[uUüÜ]n[uUüÜ]z|k[uUüÜ]llana[cCçÇ]a[gGğĞ][iIİı]n[iIİı]z\\s+k[oOöÖ]d|[sSşŞ][iIİı]fren[iIİı]z|[sSşŞ][iIİı]fre|k[iIİı]ml[iIİı]k\\s+d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s+ama[cCçÇ][iIİı]yla)\\s*[:=]?\\s*(\\d{4,8})(?!\\d|[./-]\\d)"
+        "body_pattern": "(?i)(?:[oOöÖ]nay\\s{1,12}k[oOöÖ]d[uUüÜ]n[uUüÜ]z|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s{1,12}k[oOöÖ]d[uUüÜ]n[uUüÜ]z|tek\\s{1,12}k[uUüÜ]llan[iIİı]ml[iIİı]k\\s{1,12}[sSşŞ][iIİı]fren[iIİı]z|[gGğĞ][uUüÜ]venl[iIİı]k\\s{1,12}k[oOöÖ]d[uUüÜ]n[uUüÜ]z|k[uUüÜ]llana[cCçÇ]a[gGğĞ][iIİı]n[iIİı]z\\s{1,12}k[oOöÖ]d|[sSşŞ][iIİı]fren[iIİı]z|[sSşŞ][iIİı]fre|k[iIİı]ml[iIİı]k\\s{1,12}d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s{1,12}ama[cCçÇ][iIİı]yla)\\s{0,12}[:=]?\\s{0,12}(\\d{4,8})(?!\\d|[./-]\\d)"
       },
       "action": {
         "category": "otp",
@@ -44,8 +44,8 @@
       "name": "Güç aşımı",
       "priority": 510,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:[gGğĞ][uUüÜ][cCçÇ]\\s+a[sSşŞ][iIİı]m|[gGğĞ][uUüÜ][cCçÇ]\\s+art[iIİı]r[iIİı]m[iIİı]|anla[sSşŞ]ma\\s+[gGğĞ][uUüÜ][cCçÇ](?:[uUüÜ]n[uUüÜ]z[uUüÜ]n|[uUüÜ]n[uUüÜ]|[uUüÜ]n[uUüÜ]z)[\\s\\S]{0,120}?(?:[uUüÜ]zer[iIİı]nde|a[sSşŞ]t[iIİı][gGğĞ][iIİı]n[iIİı]z|art[iIİı]rman[iIİı]z)|[sSşŞ][oOöÖ]zle[sSşŞ]me\\s+[gGğĞ][uUüÜ][cCçÇ][uUüÜ][\\s\\S]{0,120}?a[sSşŞ][iIİı]l|anla[sSşŞ]ma\\s+[gGğĞ][uUüÜ][cCçÇ][uUüÜ]\\s+[iIİı]hlal[iIİı]|[gGğĞ][uUüÜ][cCçÇ]\\s+art[iIİı][sSşŞ]\\s+taleb[iIİı])"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:[gGğĞ][uUüÜ][cCçÇ]\\s{1,12}a[sSşŞ][iIİı]m|[gGğĞ][uUüÜ][cCçÇ]\\s{1,12}art[iIİı]r[iIİı]m[iIİı]|anla[sSşŞ]ma\\s{1,12}[gGğĞ][uUüÜ][cCçÇ](?:[uUüÜ]n[uUüÜ]z[uUüÜ]n|[uUüÜ]n[uUüÜ]|[uUüÜ]n[uUüÜ]z)[\\s\\S]{0,120}?(?:[uUüÜ]zer[iIİı]nde|a[sSşŞ]t[iIİı][gGğĞ][iIİı]n[iIİı]z|art[iIİı]rman[iIİı]z)|[sSşŞ][oOöÖ]zle[sSşŞ]me\\s{1,12}[gGğĞ][uUüÜ][cCçÇ][uUüÜ][\\s\\S]{0,120}?a[sSşŞ][iIİı]l|anla[sSşŞ]ma\\s{1,12}[gGğĞ][uUüÜ][cCçÇ][uUüÜ]\\s{1,12}[iIİı]hlal[iIİı]|[gGğĞ][uUüÜ][cCçÇ]\\s{1,12}art[iIİı][sSşŞ]\\s{1,12}taleb[iIİı])"
       },
       "action": {
         "category": "important",
@@ -62,8 +62,8 @@
       "name": "Ödeme gerçekleşti",
       "priority": 505,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:fat[uUüÜ]ra|b[oOöÖ]r[cCçÇ])[\\s\\S]{0,120}?(?:[oOöÖ]denm[iIİı][sSşŞ]t[iIİı]r|[oOöÖ]dend[iIİı]|tah[sSşŞ][iIİı]l\\s+ed[iIİı]lm[iIİı][sSşŞ]t[iIİı]r)|(?:yap[iIİı]lan\\s+[oOöÖ]demen[iIİı]ze\\s+a[iIİı]t\\s+makb[uUüÜ]z|banka\\s+[oOöÖ]deme[sSşŞ][iIİı]\\s+[iIİı][cCçÇ][iIİı]n\\s+te[sSşŞ]ekk[uUüÜ]r|[oOöÖ]demen[iIİı]z\\s+(?:al[iIİı]nm[iIİı][sSşŞ]t[iIİı]r|[gGğĞ]er[cCçÇ]ekle[sSşŞ]m[iIİı][sSşŞ]t[iIİı]r)|[oOöÖ]deme\\s+al[iIİı]nd[iIİı])"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:fat[uUüÜ]ra|b[oOöÖ]r[cCçÇ])[\\s\\S]{0,120}?(?:[oOöÖ]denm[iIİı][sSşŞ]t[iIİı]r|[oOöÖ]dend[iIİı]|tah[sSşŞ][iIİı]l\\s{1,12}ed[iIİı]lm[iIİı][sSşŞ]t[iIİı]r)|(?:yap[iIİı]lan\\s{1,12}[oOöÖ]demen[iIİı]ze\\s{1,12}a[iIİı]t\\s{1,12}makb[uUüÜ]z|banka\\s{1,12}[oOöÖ]deme[sSşŞ][iIİı]\\s{1,12}[iIİı][cCçÇ][iIİı]n\\s{1,12}te[sSşŞ]ekk[uUüÜ]r|[oOöÖ]demen[iIİı]z\\s{1,12}(?:al[iIİı]nm[iIİı][sSşŞ]t[iIİı]r|[gGğĞ]er[cCçÇ]ekle[sSşŞ]m[iIİı][sSşŞ]t[iIİı]r)|[oOöÖ]deme\\s{1,12}al[iIİı]nd[iIİı])"
       },
       "action": {
         "category": "important",
@@ -80,8 +80,8 @@
       "name": "Güvence bedeli iadesi",
       "priority": 504,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)[gGğĞ][uUüÜ]ven[cCçÇ]e\\s+bedel[iIİı]\\s+[iIİı]ade"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)[gGğĞ][uUüÜ]ven[cCçÇ]e\\s{1,12}bedel[iIİı]\\s{1,12}[iIİı]ade"
       },
       "action": {
         "category": "important",
@@ -98,7 +98,7 @@
       "name": "Abonelik sonlandırma",
       "priority": 503,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
         "body_pattern": "(?i)(?:ab[oOöÖ]nel[iIİı][gGğĞ][iIİı]n[iIİı]z|[sSşŞ][oOöÖ]zle[sSşŞ]men[iIİı]z|ab[oOöÖ]nel[iIİı][gGğĞ][iIİı]n[iIİı]z[iIİı]n|[sSşŞ][oOöÖ]zle[sSşŞ]me)[\\s\\S]{0,120}?[sSşŞ][oOöÖ]nland[iIİı]r[iIİı]lm[iIİı][sSşŞ]t[iIİı]r"
       },
       "action": {
@@ -116,7 +116,7 @@
       "name": "Ödeme başarısız",
       "priority": 502,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
         "body_pattern": "(?i)(?:[oOöÖ]deme(?:n[iIİı]z)?|tah[sSşŞ][iIİı]lat)[\\s\\S]{0,120}?(?:ba[sSşŞ]ar[iIİı][sSşŞ][iIİı]z|[gGğĞ]er[cCçÇ]ekle[sSşŞ]t[iIİı]r[iIİı]lemed[iIİı]|al[iIİı]namad[iIİı]|redded[iIİı]ld[iIİı])"
       },
       "action": {
@@ -134,8 +134,8 @@
       "name": "Gecikmiş borç / kesme riski",
       "priority": 501,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:vade[sSşŞ][iIİı]\\s+(?:[gGğĞ]e[cCçÇ]m[iIİı][sSşŞ]|[gGğĞ]e[cCçÇ][iIİı]km[iIİı][sSşŞ])|kalan\\s+b[oOöÖ]r[cCçÇ]\\s+t[uUüÜ]tar[iIİı]|b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z\\s+kalm[iIİı][sSşŞ]t[iIİı]r|[oOöÖ]denmem[iIİı][sSşŞ]\\s+(?:\\d+\\s+adet\\s+)?(?:elektr[iIİı]k\\s+)?(?:fat[uUüÜ]ra|b[oOöÖ]r[cCçÇ])|(?:b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z|b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z[uUüÜ]|fat[uUüÜ]ran[iIİı]z[iIİı]|b[oOöÖ]r[cCçÇ][uUüÜ]n)[\\s\\S]{0,75}?(?:[oOöÖ]dememen[iIİı]z\\s+hal[iIİı]nde|[oOöÖ]deme\\s+yap[iIİı]lmama[sSşŞ][iIİı]\\s+hal[iIİı]nde)|(?:elektr[iIİı]k|enerj[iIİı]n[iIİı]z|enerj[iIİı])[\\s\\S]{0,50}?ke[sSşŞ][iIİı]le[cCçÇ]ekt[iIİı]r|b[oOöÖ]r[cCçÇ]\\s+b[uUüÜ]l[uUüÜ]nmaktad[iIİı]r|b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z\\s+b[uUüÜ]l[uUüÜ]nmaktad[iIİı]r)"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:vade[sSşŞ][iIİı]\\s{1,12}(?:[gGğĞ]e[cCçÇ]m[iIİı][sSşŞ]|[gGğĞ]e[cCçÇ][iIİı]km[iIİı][sSşŞ])|kalan\\s{1,12}b[oOöÖ]r[cCçÇ]\\s{1,12}t[uUüÜ]tar[iIİı]|b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z\\s{1,12}kalm[iIİı][sSşŞ]t[iIİı]r|[oOöÖ]denmem[iIİı][sSşŞ]\\s{1,12}(?:\\d+\\s{1,12}adet\\s{1,12})?(?:elektr[iIİı]k\\s{1,12})?(?:fat[uUüÜ]ra|b[oOöÖ]r[cCçÇ])|(?:b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z|b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z[uUüÜ]|fat[uUüÜ]ran[iIİı]z[iIİı]|b[oOöÖ]r[cCçÇ][uUüÜ]n)[\\s\\S]{0,75}?(?:[oOöÖ]dememen[iIİı]z\\s{1,12}hal[iIİı]nde|[oOöÖ]deme\\s{1,12}yap[iIİı]lmama[sSşŞ][iIİı]\\s{1,12}hal[iIİı]nde)|(?:elektr[iIİı]k|enerj[iIİı]n[iIİı]z|enerj[iIİı])[\\s\\S]{0,50}?ke[sSşŞ][iIİı]le[cCçÇ]ekt[iIİı]r|b[oOöÖ]r[cCçÇ]\\s{1,12}b[uUüÜ]l[uUüÜ]nmaktad[iIİı]r|b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z\\s{1,12}b[uUüÜ]l[uUüÜ]nmaktad[iIİı]r)"
       },
       "action": {
         "category": "important",
@@ -152,8 +152,8 @@
       "name": "Yasal takip",
       "priority": 515,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:ya[sSşŞ]al\\s+tak[iIİı]p|[iIİı][cCçÇ]ra\\s+tak[iIİı]b|[iIİı]htarname)"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:ya[sSşŞ]al\\s{1,12}tak[iIİı]p|[iIİı][cCçÇ]ra\\s{1,12}tak[iIİı]b|[iIİı]htarname)"
       },
       "action": {
         "category": "important",
@@ -170,8 +170,8 @@
       "name": "Devlet desteği sonrası gerçek fatura",
       "priority": 505,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(\\d{1,2}\\s*[./-]\\s*\\d{1,2}\\s*[./-]\\s*\\d{4})[\\s\\S]{0,240}?[oOöÖ]denme[sSşŞ][iIİı]\\s+[gGğĞ]ereken\\s+fat[uUüÜ]ra\\s+t[uUüÜ]tar[iIİı]\\s*[: ]*(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s*-?\\s*(?:tl\\b|try\\b|₺)",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{4})[\\s\\S]{0,240}?[oOöÖ]denme[sSşŞ][iIİı]\\s{1,12}[gGğĞ]ereken\\s{1,12}fat[uUüÜ]ra\\s{1,12}t[uUüÜ]tar[iIİı]\\s{0,12}[: ]*(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)",
         "body_must_not_contain": [
           "enerjiniz kesilecektir",
           "vadesi gecmis",
@@ -197,8 +197,8 @@
       "name": "Tarih önce yazılan fatura",
       "priority": 504,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(\\d{1,2}\\s*[./-]\\s*\\d{1,2}\\s*[./-]\\s*\\d{4})\\s*(?:[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme\\s+tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s+[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme|vade\\s+tar[iIİı]h[iIİı])[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s*-?\\s*(?:tl\\b|try\\b|₺)",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{4})\\s{0,12}(?:[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme\\s{1,12}tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme|vade\\s{1,12}tar[iIİı]h[iIİı])[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)",
         "body_must_not_contain": [
           "enerjiniz kesilecektir",
           "vadesi gecmis",
@@ -224,8 +224,8 @@
       "name": "Son ödeme tarihi ve tutar",
       "priority": 503,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme\\s+tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s+[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme|vade\\s+tar[iIİı]h[iIİı])\\s*[: ]*(\\d{1,2}\\s*[./-]\\s*\\d{1,2}\\s*[./-]\\s*\\d{4})[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s*-?\\s*(?:tl\\b|try\\b|₺)",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme\\s{1,12}tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme|vade\\s{1,12}tar[iIİı]h[iIİı])\\s{0,12}[: ]*(\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{4})[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)",
         "body_must_not_contain": [
           "enerjiniz kesilecektir",
           "vadesi gecmis",
@@ -251,8 +251,8 @@
       "name": "Tutar önce yazılan fatura",
       "priority": 502,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s*-?\\s*(?:tl\\b|try\\b|₺)[\\s\\S]{0,120}?(?:[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme\\s+tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s+[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme|vade\\s+tar[iIİı]h[iIİı])\\s*[: ]*(\\d{1,2}\\s*[./-]\\s*\\d{1,2}\\s*[./-]\\s*\\d{4})",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)[\\s\\S]{0,120}?(?:[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme\\s{1,12}tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme|vade\\s{1,12}tar[iIİı]h[iIİı])\\s{0,12}[: ]*(\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{4})",
         "body_must_not_contain": [
           "enerjiniz kesilecektir",
           "vadesi gecmis",
@@ -278,8 +278,8 @@
       "name": "Para birimi yazılmayan fatura",
       "priority": 501,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s+t[uUüÜ]tarl[iIİı]\\s*(\\d{1,2}\\s*[./-]\\s*\\d{1,2}\\s*[./-]\\s*\\d{4})\\s+[sSşŞ][oOöÖ]n\\s+[oOöÖ]demel[iIİı]\\s+fat[uUüÜ]ra",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{1,12}t[uUüÜ]tarl[iIİı]\\s{0,12}(\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{4})\\s{1,12}[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]demel[iIİı]\\s{1,12}fat[uUüÜ]ra",
         "body_must_not_contain": [
           "enerjiniz kesilecektir",
           "vadesi gecmis",
@@ -305,8 +305,8 @@
       "name": "Bugün veya yarın son ödeme",
       "priority": 500,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme\\s+tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s+[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme|vade\\s+tar[iIİı]h[iIİı])[\\s\\S]{0,120}?(b[uUüÜ][gGğĞ][uUüÜ]n|yar[iIİı]n)",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme\\s{1,12}tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme|vade\\s{1,12}tar[iIİı]h[iIİı])[\\s\\S]{0,120}?(b[uUüÜ][gGğĞ][uUüÜ]n|yar[iIİı]n)",
         "body_must_not_contain": [
           "enerjiniz kesilecektir",
           "vadesi gecmis",
@@ -331,8 +331,8 @@
       "name": "Son ödeme tarihi",
       "priority": 499,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme\\s+tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s+[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s+[oOöÖ]deme|vade\\s+tar[iIİı]h[iIİı])\\s*[: ]*(\\d{1,2}\\s*[./-]\\s*\\d{1,2}\\s*[./-]\\s*\\d{4})",
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme\\s{1,12}tar[iIİı]h(?:[iIİı]|l[iIİı]|[iIİı]n[iIİı]n)?|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]demel[iIİı]|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme|vade\\s{1,12}tar[iIİı]h[iIİı])\\s{0,12}[: ]*(\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{1,2}\\s{0,12}[./-]\\s{0,12}\\d{4})",
         "body_must_not_contain": [
           "enerjiniz kesilecektir",
           "vadesi gecmis",
@@ -357,8 +357,8 @@
       "name": "Fatura tutarı",
       "priority": 483,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:fat[uUüÜ]ran[iIİı]z|fat[uUüÜ]ra\\s+t[uUüÜ]tar[iIİı]|fat[uUüÜ]ra\\s+b[oOöÖ]r[cCçÇ][uUüÜ])[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s*-?\\s*(?:tl\\b|try\\b|₺)"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:fat[uUüÜ]ran[iIİı]z|fat[uUüÜ]ra\\s{1,12}t[uUüÜ]tar[iIİı]|fat[uUüÜ]ra\\s{1,12}b[oOöÖ]r[cCçÇ][uUüÜ])[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)"
       },
       "action": {
         "category": "important",
@@ -375,8 +375,8 @@
       "name": "Güvence bedeli",
       "priority": 480,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)[gGğĞ][uUüÜ]ven[cCçÇ]e\\s+bedel"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)[gGğĞ][uUüÜ]ven[cCçÇ]e\\s{1,12}bedel"
       },
       "action": {
         "category": "important",
@@ -393,8 +393,8 @@
       "name": "Kesinti sona erdi",
       "priority": 479,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:ke[sSşŞ][iIİı]nt[iIİı]\\s+[sSşŞ][oOöÖ]na\\s+erm[iIİı][sSşŞ]|enerj[iIİı]\\s+(?:ver[iIİı]lm[iIİı][sSşŞ]t[iIİı]r|[sSşŞ]a[gGğĞ]lanm[iIİı][sSşŞ]t[iIİı]r)|[cCçÇ]al[iIİı][sSşŞ]ma\\s+tamamlanm[iIİı][sSşŞ])"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:ke[sSşŞ][iIİı]nt[iIİı]\\s{1,12}[sSşŞ][oOöÖ]na\\s{1,12}erm[iIİı][sSşŞ]|enerj[iIİı]\\s{1,12}(?:ver[iIİı]lm[iIİı][sSşŞ]t[iIİı]r|[sSşŞ]a[gGğĞ]lanm[iIİı][sSşŞ]t[iIİı]r)|[cCçÇ]al[iIİı][sSşŞ]ma\\s{1,12}tamamlanm[iIİı][sSşŞ])"
       },
       "action": {
         "category": "important",
@@ -411,8 +411,8 @@
       "name": "Kesinti / arıza",
       "priority": 478,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:ke[sSşŞ][iIİı]nt[iIİı]|ar[iIİı]za|enerj[iIİı]\\s+(?:ver[iIİı]lme[sSşŞ][iIİı]|ver[iIİı]lemeye[cCçÇ]ekt[iIİı]r)|planl[iIİı]\\s+[cCçÇ]al[iIİı][sSşŞ]ma)"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:ke[sSşŞ][iIİı]nt[iIİı]|ar[iIİı]za|enerj[iIİı]\\s{1,12}(?:ver[iIİı]lme[sSşŞ][iIİı]|ver[iIİı]lemeye[cCçÇ]ekt[iIİı]r)|planl[iIİı]\\s{1,12}[cCçÇ]al[iIİı][sSşŞ]ma)"
       },
       "action": {
         "category": "important",
@@ -429,8 +429,8 @@
       "name": "Sayaç işlemleri",
       "priority": 477,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)[sSşŞ]aya[cCçÇ](?:\\s+(?:[oOöÖ]k[uUüÜ]ma|endek[sSşŞ]|de[gGğĞ][iIİı][sSşŞ])|[iIİı]n[iIİı]z|[iIİı]n[iIİı]n|a\\s+[uUüÜ]la[sSşŞ][iIİı]l)"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)[sSşŞ]aya[cCçÇ](?:\\s{1,12}(?:[oOöÖ]k[uUüÜ]ma|endek[sSşŞ]|de[gGğĞ][iIİı][sSşŞ])|[iIİı]n[iIİı]z|[iIİı]n[iIİı]n|a\\s{1,12}[uUüÜ]la[sSşŞ][iIİı]l)"
       },
       "action": {
         "category": "important",
@@ -447,8 +447,8 @@
       "name": "Başvuru / talep",
       "priority": 476,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:ba[sSşŞ]v[uUüÜ]r[uUüÜ]|taleb[iIİı]n[iIİı]ze|taleb[iIİı]n[iIİı]z|[cCçÇ]a[gGğĞ]r[iIİı]n[iIİı]z|elektr[iIİı]k\\s+ba[gGğĞ]lama)"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:ba[sSşŞ]v[uUüÜ]r[uUüÜ]|taleb[iIİı]n[iIİı]ze|taleb[iIİı]n[iIİı]z|[cCçÇ]a[gGğĞ]r[iIİı]n[iIİı]z|elektr[iIİı]k\\s{1,12}ba[gGğĞ]lama)"
       },
       "action": {
         "category": "important",
@@ -465,8 +465,8 @@
       "name": "Abonelik bilgisi",
       "priority": 475,
       "match": {
-        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s*a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s*elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s*[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s*ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s*b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s+bld|yk[sSşŞ]k[oOöÖ]va\\s+bld|alanya-bld|ama[sSşŞ]ya\\s+bld)\\.?$",
-        "body_pattern": "(?i)(?:ab[oOöÖ]nel[iIİı]k|te[sSşŞ][iIİı][sSşŞ]at|[sSşŞ][oOöÖ]zle[sSşŞ]me\\s+he[sSşŞ]ap|h[iIİı]zmet\\s+n[oOöÖ]kta[sSşŞ][iIİı])"
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:ab[oOöÖ]nel[iIİı]k|te[sSşŞ][iIİı][sSşŞ]at|[sSşŞ][oOöÖ]zle[sSşŞ]me\\s{1,12}he[sSşŞ]ap|h[iIİı]zmet\\s{1,12}n[oOöÖ]kta[sSşŞ][iIİı])"
       },
       "action": {
         "category": "important",
@@ -483,8 +483,8 @@
       "name": "Kart harcaması",
       "priority": 510,
       "match": {
-        "sender_pattern": "(?i)^(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s*kred[iIİı])$",
-        "body_pattern": "(?i)(\\d{4})\\s+[iIİı]le\\s+b[iIİı]ten[\\s\\S]{0,120}?kart[iIİı]n[iIİı]zla[\\s\\S]{0,120}?[,;]\\s*([^,\\n]{1,80}?)\\s+[iIİı][sSşŞ]\\s+yer[iIİı]nden\\s+(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s*-?\\s*(?:tl\\b|try\\b|₺)\\s+[iIİı][sSşŞ]lem\\s+yap[iIİı]lm[iIİı][sSşŞ]t[iIİı]r"
+        "sender_pattern": "(?i)^(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s{0,12}kred[iIİı])$",
+        "body_pattern": "(?i)(\\d{4})\\s{1,12}[iIİı]le\\s{1,12}b[iIİı]ten[\\s\\S]{0,120}?kart[iIİı]n[iIİı]zla[\\s\\S]{0,120}?[,;]\\s{0,12}([^,\\n]{1,80}?)\\s{1,12}[iIİı][sSşŞ]\\s{1,12}yer[iIİı]nden\\s{1,12}(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}[iIİı][sSşŞ]lem\\s{1,12}yap[iIİı]lm[iIİı][sSşŞ]t[iIİı]r"
       },
       "action": {
         "category": "important",
@@ -506,7 +506,7 @@
       "priority": 510,
       "match": {
         "sender_pattern": "(?i)^akbank$",
-        "body_pattern": "(?i)para\\s+tran[sSşŞ]fer[iIİı]-fa[sSşŞ]t[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s*-?\\s*(?:tl\\b|try\\b|₺)\\s+he[sSşŞ]ab[iIİı]n[iIİı]za\\s+aktar[iIİı]ld[iIİı]"
+        "body_pattern": "(?i)para\\s{1,12}tran[sSşŞ]fer[iIİı]-fa[sSşŞ]t[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}he[sSşŞ]ab[iIİı]n[iIİı]za\\s{1,12}aktar[iIİı]ld[iIİı]"
       },
       "action": {
         "category": "important",
@@ -526,7 +526,7 @@
       "priority": 510,
       "match": {
         "sender_pattern": "(?i)^akbank$",
-        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s*-?\\s*(?:tl\\b|try\\b|₺)\\s+t[uUüÜ]tar[iIİı]ndak[iIİı]\\s+para\\s+tran[sSşŞ]fer[iIİı]-fa[sSşŞ]t\\s+[iIİı][sSşŞ]lem[iIİı]n[iIİı]z[iIİı]\\s+[gGğĞ]er[cCçÇ]ekle[sSşŞ]t[iIİı]rd[iIİı]k"
+        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}t[uUüÜ]tar[iIİı]ndak[iIİı]\\s{1,12}para\\s{1,12}tran[sSşŞ]fer[iIİı]-fa[sSşŞ]t\\s{1,12}[iIİı][sSşŞ]lem[iIİı]n[iIİı]z[iIİı]\\s{1,12}[gGğĞ]er[cCçÇ]ekle[sSşŞ]t[iIİı]rd[iIİı]k"
       },
       "action": {
         "category": "important",
@@ -543,10 +543,10 @@
     {
       "id": "tr-bank-promo",
       "name": "Banka kampanyası",
-      "priority": 220,
+      "priority": 425,
       "match": {
-        "sender_pattern": "(?i)^(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s*kred[iIİı]|[iIİı][sSşŞ]\\s*banka[sSşŞ][iIİı]|[gGğĞ]arant[iIİı]bbva|[gGğĞ]arant[iIİı]\\s*bbva|akbank|z[iIİı]raat(?:bank)?|vak[iIİı]fbank|halkbank|qnb|den[iIİı]zbank)$",
-        "body_pattern": "(?i)(?:kampanya|[iIİı]nd[iIİı]r[iIİı]m|f[iIİı]r[sSşŞ]at|max[iIİı]m[iIİı]l|[iIİı][sSşŞ] pl[uUüÜ][sSşŞ]|p[uUüÜ]an kazan)"
+        "sender_pattern": "(?i)^\\.?(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s{1,12}kred[iIİı]|[iIİı][sSşŞ]\\s{1,12}banka[sSşŞ][iIİı]|[gGğĞ]arant[iIİı]bbva|[gGğĞ]arant[iIİı]\\s{1,12}bbva|akbank|z[iIİı]raatbank|z[iIİı]raat|vak[iIİı]fbank|halkbank|qnb|den[iIİı]zbank|t[oOöÖ]mbank|had[iIİı]|papara|pay[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]nepay|[sSşŞ]\\s{1,12}wallet|d[oOöÖ]a(?:\\s{1,12}f[iIİı]nan[sSşŞ])?|d[gGğĞ]\\s{1,12}para|f[iIİı]ndek[sSşŞ])\\.?$",
+        "body_pattern": "(?i)(?:kampanya|[iIİı]nd[iIİı]r[iIİı]m|f[iIİı]r[sSşŞ]at|k[uUüÜ]p[oOöÖ]n|avantajl[iIİı]\\s{1,12}f[iIİı]yat|pe[sSşŞ][iIİı]n\\s{1,12}f[iIİı]yat[iIİı]na|m[uUüÜ]hte[sSşŞ]em\\s{1,12}ka[sSşŞ][iIİı]m|[sSşŞ]t[oOöÖ]k\\s{0,12}:|hed[iIİı]ye|[sSşŞ]m[sSşŞ]\\s{0,12}(?:ret|[iIİı]ptal)|ret\\s{1,12}[iIİı][cCçÇ][iIİı]n|mer[sSşŞ][iIİı][sSşŞ]|p[uUüÜ]an\\s{1,12}kazan|[sSşŞ]ana\\s{1,12}[oOöÖ]zel|[sSşŞ][iIİı]ze\\s{1,12}[oOöÖ]zel)|(?:max[iIİı]m[iIİı]l|[iIİı][sSşŞ]\\s{1,12}pl[uUüÜ][sSşŞ]|p[uUüÜ]an\\s{1,12}kazan)"
       },
       "action": {
         "category": "promotional",
@@ -560,8 +560,8 @@
       "name": "Banka bilgilendirmesi",
       "priority": 210,
       "match": {
-        "sender_pattern": "(?i)^(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s*kred[iIİı]|[iIİı][sSşŞ]\\s*banka[sSşŞ][iIİı]|[gGğĞ]arant[iIİı]bbva|[gGğĞ]arant[iIİı]\\s*bbva|akbank|z[iIİı]raat(?:bank)?|vak[iIİı]fbank|halkbank|qnb|den[iIİı]zbank)$",
-        "body_pattern": "(?i)(?:[iIİı][sSşŞ]lem\\s+[sSşŞ][iIİı]ze\\s+a[iIİı]t\\s+de[gGğĞ][iIİı]l[sSşŞ]e|[cCçÇ][iIİı]haz|ba[sSşŞ]v[uUüÜ]r[uUüÜ]n[uUüÜ]z|kart[iIİı]n[iIİı]z|he[sSşŞ]ab[iIİı]n[iIİı]z|[gGğĞ][uUüÜ]venl[iIİı][gGğĞ][iIİı]n[iIİı]z|bankam[iIİı]zdan)"
+        "sender_pattern": "(?i)^\\.?(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s{1,12}kred[iIİı]|[iIİı][sSşŞ]\\s{1,12}banka[sSşŞ][iIİı]|[gGğĞ]arant[iIİı]bbva|[gGğĞ]arant[iIİı]\\s{1,12}bbva|akbank|z[iIİı]raatbank|z[iIİı]raat|vak[iIİı]fbank|halkbank|qnb|den[iIİı]zbank|t[oOöÖ]mbank|had[iIİı]|papara|pay[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]nepay|[sSşŞ]\\s{1,12}wallet|d[oOöÖ]a(?:\\s{1,12}f[iIİı]nan[sSşŞ])?|d[gGğĞ]\\s{1,12}para|f[iIİı]ndek[sSşŞ])\\.?$",
+        "body_pattern": "(?i)(?:[iIİı][sSşŞ]lem\\s{1,12}[sSşŞ][iIİı]ze\\s{1,12}a[iIİı]t\\s{1,12}de[gGğĞ][iIİı]l[sSşŞ]e|[cCçÇ][iIİı]haz|ba[sSşŞ]v[uUüÜ]r[uUüÜ]n[uUüÜ]z|kart[iIİı]n[iIİı]z|he[sSşŞ]ab[iIİı]n[iIİı]z|[gGğĞ][uUüÜ]venl[iIİı][gGğĞ][iIİı]n[iIİı]z|bankam[iIİı]zdan)"
       },
       "action": {
         "category": "important",
@@ -608,8 +608,8 @@
       "name": "Belediye tahsilat bildirimi",
       "priority": 510,
       "match": {
-        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,24}(?:bld\\.?|bldy|bel|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da)|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|ayt[oOöÖ](?:\\s+vefat)?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[cCçÇ]kalebldb[sSşŞ]k|[iIİı]bb\\s+y\\.[oOöÖ]nlem)$",
-        "body_pattern": "(?i)(?:banka\\s+[oOöÖ]deme[sSşŞ][iIİı]\\s+[iIİı][cCçÇ][iIİı]n\\s+te[sSşŞ]ekk[uUüÜ]r|[oOöÖ]demen[iIİı]z\\s+al[iIİı]nm[iIİı][sSşŞ]t[iIİı]r|tah[sSşŞ][iIİı]lat\\s+makb[uUüÜ]z)"
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(?:banka\\s{1,12}[oOöÖ]deme[sSşŞ][iIİı]\\s{1,12}[iIİı][cCçÇ][iIİı]n\\s{1,12}te[sSşŞ]ekk[uUüÜ]r|[oOöÖ]demen[iIİı]z\\s{1,12}al[iIİı]nm[iIİı][sSşŞ]t[iIİı]r|tah[sSşŞ][iIİı]lat\\s{1,12}makb[uUüÜ]z)"
       },
       "action": {
         "category": "important",
@@ -626,8 +626,8 @@
       "name": "Belediye başvurusu / ruhsat",
       "priority": 470,
       "match": {
-        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,24}(?:bld\\.?|bldy|bel|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da)|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|ayt[oOöÖ](?:\\s+vefat)?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[cCçÇ]kalebldb[sSşŞ]k|[iIİı]bb\\s+y\\.[oOöÖ]nlem)$",
-        "body_pattern": "(?i)(?:ba[sSşŞ]v[uUüÜ]r[uUüÜ]|r[uUüÜ]h[sSşŞ]at|[oOöÖ]nar[iIİı]m|tad[iIİı]lat|[iIİı]z[iIİı]n\\s+bel[gGğĞ]e[sSşŞ][iIİı]|evrak)"
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(?:ba[sSşŞ]v[uUüÜ]r[uUüÜ]|r[uUüÜ]h[sSşŞ]at|[oOöÖ]nar[iIİı]m|tad[iIİı]lat|[iIİı]z[iIİı]n\\s{1,12}bel[gGğĞ]e[sSşŞ][iIİı]|evrak)"
       },
       "action": {
         "category": "important",
@@ -644,8 +644,8 @@
       "name": "Belediye / oda duyurusu",
       "priority": 150,
       "match": {
-        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,24}(?:bld\\.?|bldy|bel|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da)|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|ayt[oOöÖ](?:\\s+vefat)?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[cCçÇ]kalebldb[sSşŞ]k|[iIİı]bb\\s+y\\.[oOöÖ]nlem)$",
-        "body_pattern": "(?i)(?:vefat\\s+[iIİı]lan[iIİı]|[cCçÇ]enaze\\s+namaz[iIİı]|kand[iIİı]l|k[uUüÜ]tl[uUüÜ]y[oOöÖ]r|d[uUüÜ]y[uUüÜ]r[uUüÜ]|etk[iIİı]nl[iIİı]k)"
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(?:vefat\\s{1,12}[iIİı]lan[iIİı]|[cCçÇ]enaze\\s{1,12}namaz[iIİı]|kand[iIİı]l|k[uUüÜ]tl[uUüÜ]y[oOöÖ]r|d[uUüÜ]y[uUüÜ]r[uUüÜ]|etk[iIİı]nl[iIİı]k)"
       },
       "action": {
         "category": "important",
@@ -653,6 +653,317 @@
         "extract": {
           "label": "Kurum duyurusu"
         }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-otp-colon-prefix",
+      "name": "Türkçe kod önce, noktalama ile",
+      "priority": 530,
+      "match": {
+        "sender_pattern": "(?i)^(?:\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._&-]{1,30}|[0-9]{4,6})$",
+        "body_pattern": "(?i)(?<![\\d./-])(\\d{4,8})(?!\\d|[./-]\\d)\\s{0,12}[:=-]\\s{0,12}(?:[sSşŞ]m[sSşŞ]\\s{1,12}[oOöÖ]nay\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|[oOöÖ]nay\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|[gGğĞ][uUüÜ]venl[iIİı]k\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|tek\\s{1,12}k[uUüÜ]llan[iIİı]ml[iIİı]k\\s{1,12}[sSşŞ][iIİı]fren[iIİı]z|(?:[sSşŞ]m[sSşŞ]\\s{1,12})?d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s{1,12}[sSşŞ][iIİı]fren[iIİı]z|[sSşŞ][iIİı]fren[iIİı]z|[gGğĞ][iIİı]r[iIİı][sSşŞ]\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?)"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-otp-short-suffix",
+      "name": "Türkçe onay ve doğrulama kodu",
+      "priority": 529,
+      "match": {
+        "sender_pattern": "(?i)^(?:\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._&-]{1,30}|[0-9]{4,6})$",
+        "body_pattern": "(?i)(?:[sSşŞ]m[sSşŞ]\\s{1,12}[oOöÖ]nay\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|[oOöÖ]nay\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|[gGğĞ][uUüÜ]venl[iIİı]k\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?|tek\\s{1,12}k[uUüÜ]llan[iIİı]ml[iIİı]k\\s{1,12}[sSşŞ][iIİı]fren[iIİı]z|(?:[sSşŞ]m[sSşŞ]\\s{1,12})?d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s{1,12}[sSşŞ][iIİı]fren[iIİı]z|[sSşŞ][iIİı]fren[iIİı]z|[gGğĞ][iIİı]r[iIİı][sSşŞ]\\s{1,12}k[oOöÖ]d[uUüÜ](?:n[uUüÜ]z)?)\\s{0,12}[:=]?\\s{0,12}(\\d{4,8})(?!\\d|[./-]\\d)"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-otp-sms-prefix",
+      "name": "SMS doğrulama şifresi",
+      "priority": 528,
+      "match": {
+        "sender_pattern": "(?i)^(?:\\.?[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9 ._&-]{1,30}|[0-9]{4,6})$",
+        "body_pattern": "(?i)(?<![\\d./-])(\\d{4,8})(?!\\d|[./-]\\d)\\s{1,12}(?:[sSşŞ]m[sSşŞ]\\s{1,12})?d[oOöÖ][gGğĞ]r[uUüÜ]lama\\s{1,12}[sSşŞ][iIİı]fren[iIİı]z"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-municipal-tax-amount-date",
+      "name": "Belediye vergisi tutar ve vade",
+      "priority": 514,
+      "match": {
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)[\\s\\S]{0,160}?(?:[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme\\s{1,12}(?:tar[iIİı]h(?:[iIİı]|[iIİı]n[iIİı]n|l[iIİı])?|[gGğĞ][uUüÜ]n[uUüÜ])|[sSşŞ][oOöÖ]n\\s{1,12}[gGğĞ][uUüÜ]n|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme)\\s{0,12}[: ]*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4}|\\d{1,2}\\s{1,12}(?:[oOöÖ][cCçÇ]ak|[sSşŞ][uUüÜ]bat|mart|n[iIİı][sSşŞ]an|may[iIİı][sSşŞ]|haz[iIİı]ran|temm[uUüÜ]z|a[gGğĞ][uUüÜ][sSşŞ]t[oOöÖ][sSşŞ]|eyl[uUüÜ]l|ek[iIİı]m|ka[sSşŞ][iIİı]m|aral[iIİı]k)(?:\\s{1,12}\\d{4})?)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill",
+        "extract": {
+          "total_due": "$1",
+          "due_date": "$2",
+          "label": "Belediye vergisi"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-municipal-tax-date-amount",
+      "name": "Belediye vergisi tarih ve tutar",
+      "priority": 514,
+      "match": {
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4}|\\d{1,2}\\s{1,12}(?:[oOöÖ][cCçÇ]ak|[sSşŞ][uUüÜ]bat|mart|n[iIİı][sSşŞ]an|may[iIİı][sSşŞ]|haz[iIİı]ran|temm[uUüÜ]z|a[gGğĞ][uUüÜ][sSşŞ]t[oOöÖ][sSşŞ]|eyl[uUüÜ]l|ek[iIİı]m|ka[sSşŞ][iIİı]m|aral[iIİı]k)(?:\\s{1,12}\\d{4})?)\\s{1,12}tar[iIİı]h[iIİı]ne\\s{1,12}kadar\\s{1,12}[oOöÖ]denme[sSşŞ][iIİı]\\s{1,12}[gGğĞ]ereken\\s{1,12}(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill",
+        "extract": {
+          "due_date": "$1",
+          "total_due": "$2",
+          "label": "Belediye borcu"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-municipal-tax-date",
+      "name": "Belediye son ödeme tarihi",
+      "priority": 513,
+      "match": {
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(?:emlak\\s{1,12}ver[gGğĞ]|[cCçÇ]evre\\s{1,12}tem[iIİı]zl[iIİı]k\\s{1,12}ver[gGğĞ]|[iIİı]lan\\s{1,12}(?:ve\\s{1,12})?reklam\\s{1,12}ver[gGğĞ]|ev[sSşŞ]el\\s{1,12}at[iIİı]k|ver[gGğĞ][iIİı]ler[iIİı]n[iIİı]z|ver[gGğĞ][iIİı]n[iIİı]z|ver[gGğĞ][iIİı]\\s{1,12}b[oOöÖ]r[cCçÇ]|ver[gGğĞ][iIİı]\\s{1,12}[oOöÖ]deme|ver[gGğĞ][iIİı](?:ler[iIİı]n[iIİı]n|ler[iIİı]n[iIİı]n\\s{1,12}2\\.?\\s{0,12}tak[sSşŞ][iIİı]t)|[cCçÇ]tv|m[uUüÜ]kellef|[sSşŞ][iIİı][cCçÇ][iIİı]l[iIİı]n[iIİı]ze)[\\s\\S]{0,160}?(?:[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme\\s{1,12}(?:tar[iIİı]h(?:[iIİı]|[iIİı]n[iIİı]n|l[iIİı])?|[gGğĞ][uUüÜ]n[uUüÜ])|[sSşŞ][oOöÖ]n\\s{1,12}[gGğĞ][uUüÜ]n|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme)\\s{0,12}[: ]*(\\d{1,2}[./-]\\d{1,2}[./-]\\d{4}|\\d{1,2}\\s{1,12}(?:[oOöÖ][cCçÇ]ak|[sSşŞ][uUüÜ]bat|mart|n[iIİı][sSşŞ]an|may[iIİı][sSşŞ]|haz[iIİı]ran|temm[uUüÜ]z|a[gGğĞ][uUüÜ][sSşŞ]t[oOöÖ][sSşŞ]|eyl[uUüÜ]l|ek[iIİı]m|ka[sSşŞ][iIİı]m|aral[iIİı]k)(?:\\s{1,12}\\d{4})?)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government",
+        "extract": {
+          "due_date": "$1",
+          "label": "Vergi ödeme tarihi"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-municipal-tax",
+      "name": "Belediye vergi veya borç uyarısı",
+      "priority": 512,
+      "match": {
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(?:emlak\\s{1,12}ver[gGğĞ]|[cCçÇ]evre\\s{1,12}tem[iIİı]zl[iIİı]k\\s{1,12}ver[gGğĞ]|[iIİı]lan\\s{1,12}(?:ve\\s{1,12})?reklam\\s{1,12}ver[gGğĞ]|ev[sSşŞ]el\\s{1,12}at[iIİı]k|ver[gGğĞ][iIİı]ler[iIİı]n[iIİı]z|ver[gGğĞ][iIİı]n[iIİı]z|ver[gGğĞ][iIİı]\\s{1,12}b[oOöÖ]r[cCçÇ]|ver[gGğĞ][iIİı]\\s{1,12}[oOöÖ]deme|ver[gGğĞ][iIİı](?:ler[iIİı]n[iIİı]n|ler[iIİı]n[iIİı]n\\s{1,12}2\\.?\\s{0,12}tak[sSşŞ][iIİı]t)|[cCçÇ]tv|m[uUüÜ]kellef|[sSşŞ][iIİı][cCçÇ][iIİı]l[iIİı]n[iIİı]ze)|(?:ver[gGğĞ][iIİı]\\s{1,12}tahakk[uUüÜ]k|b[oOöÖ]r[cCçÇ][uUüÜ]n[uUüÜ]z|tak[sSşŞ][iIİı]t\\s{1,12}[oOöÖ]deme|[sSşŞ][oOöÖ]n\\s{1,12}[oOöÖ]deme\\s{1,12}[gGğĞ][uUüÜ]n[uUüÜ])"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government",
+        "extract": {
+          "label": "Vergi / borç bildirimi"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-municipal-culture",
+      "name": "Kurum etkinlik ve kutlama duyuruları",
+      "priority": 460,
+      "match": {
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(?:k[iIİı]tap\\s{1,12}[gGğĞ][uUüÜ]nler[iIİı]|[sSşŞ][oOöÖ]yle[sSşŞ][iIİı]|d[iIİı]nlet[iIİı]|at[oOöÖ]lye|k[oOöÖ]n[sSşŞ]er|k[uUüÜ]lt[uUüÜ]r\\s{1,12}merkez[iIİı]|etk[iIİı]nl[iIİı]k|kand[iIİı]l|bayram|k[uUüÜ]tl[uUüÜ]y[oOöÖ]r|davet[iIİı]|davetl[iIİı][sSşŞ][iIİı]n[iIİı]z|fe[sSşŞ]t[iIİı]val|t[oOöÖ]ren|vefat\\s{1,12}[iIİı]lan[iIİı]|[cCçÇ]enaze\\s{1,12}namaz[iIİı])"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "general",
+        "extract": {
+          "label": "Kurum duyurusu"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-municipal-service",
+      "name": "Kurum başvuru ve işlem bildirimleri",
+      "priority": 465,
+      "match": {
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$",
+        "body_pattern": "(?i)(?:randev[uUüÜ]|te[sSşŞ][cCçÇ][iIİı]l|m[uUüÜ]ra[cCçÇ]aat|denet[iIİı]m|tetk[iIİı]k|rap[oOöÖ]r|tahakk[uUüÜ]k|[oOöÖ]deme|ke[sSşŞ][iIİı]nt[iIİı]|ar[iIİı]za|ba[sSşŞ]v[uUüÜ]r[uUüÜ]|r[uUüÜ]h[sSşŞ]at|bel[gGğĞ]e|evrak)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-municipal-fallback",
+      "name": "Tanınan kamu kurumu bildirimi",
+      "priority": 130,
+      "match": {
+        "sender_pattern": "(?i)^(?:[A-Za-zÇĞİÖŞÜçğıöşü ._-]{1,30}(?:bld\\.?|bldy|bel\\.?|b[sSşŞ]b|t[sSşŞ][oOöÖ]|t[iIİı][cCçÇ]\\.[oOöÖ]da|belb[sSşŞ]k|bldb[sSşŞ]k)|[A-Za-zÇĞİÖŞÜçğıöşü.]{2,25}bl|at[sSşŞ][oOöÖ]|kt[oOöÖ]|[iIİı]t[oOöÖ]|[iIİı]zt[oOöÖ]|ayt[oOöÖ](?:\\s{1,12}(?:vefat|d[uUüÜ]y[uUüÜ]r[uUüÜ]|e[gGğĞ][iIİı]t[iIİı]m))?|[cCçÇ]kaleba[sSşŞ]v[uUüÜ]r|[iIİı]bb\\s{1,12}(?:y\\.[oOöÖ]nlem|r[uUüÜ]h[sSşŞ]at|anket)|[iIİı]bb(?:day[sSşŞ][iIİı][sSşŞ]|[cCçÇ][oOöÖ]z[uUüÜ]m)|e-beled[iIİı]ye|bah\\.bld\\.[sSşŞ]fr|k[oOöÖ]nbyk[sSşŞ]hrb\\.?|bal[iIİı]ke[sSşŞ][iIİı]rbb|trb\\.b\\.[sSşŞ]eh[iIİı]r|bld[sSşŞ]ar[iIİı]yer|afad|[gGğĞ][iIİı]b|[iIİı][sSşŞ]t\\.tar[iIİı]m|ayd[iIİı]n\\s{1,12}tar[iIİı]m|efelertrm|n[oOöÖ]ter\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|e-devlet|b[sSşŞ]k[sSşŞ]hr-d[iIİı][gGğĞ][iIİı])$"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-retail-promo",
+      "name": "Türkiye mağaza ve kampanya bildirimleri",
+      "priority": 420,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:trendy[oOöÖ]l\\s{1,12}[gGğĞ][oOöÖ]|tekn[oOöÖ][sSşŞ]a(?:nket)?|m[oOöÖ]ney|t[iIİı]kla[gGğĞ]el[sSşŞ][iIİı]n|d&r|t[uUüÜ]d[oOöÖ]r[sSşŞ]|[cCçÇ]arref[oOöÖ][uUüÜ]r[sSşŞ]a|fl[oOöÖ]|ata[sSşŞ][uUüÜ]n[oOöÖ]pt[iIİı]k|ma[gGğĞ]n[uUüÜ]m|[cCçÇ][iIİı][cCçÇ]ek[sSşŞ]epet[iIİı]|[cCçÇ][oOöÖ]l[iIİı]n[sSşŞ]|k[oOöÖ][cCçÇ]ta[sSşŞ]|zenp[iIİı]rlanta|hatem[oOöÖ][gGğĞ]l[uUüÜ]|[oOöÖ]pet|[sSşŞ]am[sSşŞ][uUüÜ]n[gGğĞ]\\s{1,12}tr|ma[cCçÇ]r[oOöÖ][cCçÇ]enter|[cCçÇ]h[iIİı]pp[iIİı]n|[sSşŞ]tarb[uUüÜ][cCçÇ]k[sSşŞ]|zen|hep[sSşŞ][iIİı]b[uUüÜ]rada|[cCçÇ]epte\\s{1,12}[sSşŞ][oOöÖ]k|t[cCçÇ]ell[cCçÇ]l[uUüÜ]b|t[cCçÇ]ell\\s{1,12}pa[sSşŞ]aj|w[oOöÖ]rld|b[oOöÖ]n[uUüÜ][sSşŞ]|[sSşŞ][iIİı][gGğĞ][oOöÖ]rtamnet|[sSşŞ][gGğĞ]rtmnet|yen[iIİı]b[iIİı]r[iIİı][sSşŞ]|m[iIİı]le[sSşŞ][sSşŞ]m[iIİı]le[sSşŞ]|let[gGğĞ][oOöÖ]|[iIİı]d[oOöÖ]m[iIİı]l|[iIİı]d[oOöÖ]|kavlak|mart[iIİı]|f[uUüÜ]ar\\s{1,12}var|t[uUüÜ]rna\\.[cCçÇ][oOöÖ]m)\\.?$",
+        "body_pattern": "(?i)(?:kampanya|[iIİı]nd[iIİı]r[iIİı]m|f[iIİı]r[sSşŞ]at|k[uUüÜ]p[oOöÖ]n|avantajl[iIİı]\\s{1,12}f[iIİı]yat|pe[sSşŞ][iIİı]n\\s{1,12}f[iIİı]yat[iIİı]na|m[uUüÜ]hte[sSşŞ]em\\s{1,12}ka[sSşŞ][iIİı]m|[sSşŞ]t[oOöÖ]k\\s{0,12}:|hed[iIİı]ye|[sSşŞ]m[sSşŞ]\\s{0,12}(?:ret|[iIİı]ptal)|ret\\s{1,12}[iIİı][cCçÇ][iIİı]n|mer[sSşŞ][iIİı][sSşŞ]|p[uUüÜ]an\\s{1,12}kazan|[sSşŞ]ana\\s{1,12}[oOöÖ]zel|[sSşŞ][iIİı]ze\\s{1,12}[oOöÖ]zel)"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-retail-order",
+      "name": "Sipariş ve teslimat bilgisi",
+      "priority": 475,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:trendy[oOöÖ]l\\s{1,12}[gGğĞ][oOöÖ]|tekn[oOöÖ][sSşŞ]a(?:nket)?|m[oOöÖ]ney|t[iIİı]kla[gGğĞ]el[sSşŞ][iIİı]n|d&r|t[uUüÜ]d[oOöÖ]r[sSşŞ]|[cCçÇ]arref[oOöÖ][uUüÜ]r[sSşŞ]a|fl[oOöÖ]|ata[sSşŞ][uUüÜ]n[oOöÖ]pt[iIİı]k|ma[gGğĞ]n[uUüÜ]m|[cCçÇ][iIİı][cCçÇ]ek[sSşŞ]epet[iIİı]|[cCçÇ][oOöÖ]l[iIİı]n[sSşŞ]|k[oOöÖ][cCçÇ]ta[sSşŞ]|zenp[iIİı]rlanta|hatem[oOöÖ][gGğĞ]l[uUüÜ]|[oOöÖ]pet|[sSşŞ]am[sSşŞ][uUüÜ]n[gGğĞ]\\s{1,12}tr|ma[cCçÇ]r[oOöÖ][cCçÇ]enter|[cCçÇ]h[iIİı]pp[iIİı]n|[sSşŞ]tarb[uUüÜ][cCçÇ]k[sSşŞ]|zen|hep[sSşŞ][iIİı]b[uUüÜ]rada|[cCçÇ]epte\\s{1,12}[sSşŞ][oOöÖ]k|t[cCçÇ]ell[cCçÇ]l[uUüÜ]b|t[cCçÇ]ell\\s{1,12}pa[sSşŞ]aj|w[oOöÖ]rld|b[oOöÖ]n[uUüÜ][sSşŞ]|[sSşŞ][iIİı][gGğĞ][oOöÖ]rtamnet|[sSşŞ][gGğĞ]rtmnet|yen[iIİı]b[iIİı]r[iIİı][sSşŞ]|m[iIİı]le[sSşŞ][sSşŞ]m[iIİı]le[sSşŞ]|let[gGğĞ][oOöÖ]|[iIİı]d[oOöÖ]m[iIİı]l|[iIİı]d[oOöÖ]|kavlak|mart[iIİı]|f[uUüÜ]ar\\s{1,12}var|t[uUüÜ]rna\\.[cCçÇ][oOöÖ]m)\\.?$",
+        "body_pattern": "(?i)(?:[sSşŞ][iIİı]par[iIİı][sSşŞ][iIİı]n[iIİı]z|kar[gGğĞ][oOöÖ]n[uUüÜ]z|te[sSşŞ]l[iIİı]m\\s{1,12}ed[iIİı]ld[iIİı]|te[sSşŞ]l[iIİı]mata\\s{1,12}[cCçÇ][iIİı]kar[iIİı]ld[iIİı]|[iIİı]aden[iIİı]z|[sSşŞ][iIİı]par[iIİı][sSşŞ]\\s{1,12}n[uUüÜ]maran[iIİı]z|[sSşŞ][iIİı]par[iIİı][sSşŞ][iIİı]n[iIİı]z\\s{1,12}haz[iIİı]r)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-retail-fallback",
+      "name": "Tanınan ticari marka bilgisi",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:trendy[oOöÖ]l\\s{1,12}[gGğĞ][oOöÖ]|tekn[oOöÖ][sSşŞ]a(?:nket)?|m[oOöÖ]ney|t[iIİı]kla[gGğĞ]el[sSşŞ][iIİı]n|d&r|t[uUüÜ]d[oOöÖ]r[sSşŞ]|[cCçÇ]arref[oOöÖ][uUüÜ]r[sSşŞ]a|fl[oOöÖ]|ata[sSşŞ][uUüÜ]n[oOöÖ]pt[iIİı]k|ma[gGğĞ]n[uUüÜ]m|[cCçÇ][iIİı][cCçÇ]ek[sSşŞ]epet[iIİı]|[cCçÇ][oOöÖ]l[iIİı]n[sSşŞ]|k[oOöÖ][cCçÇ]ta[sSşŞ]|zenp[iIİı]rlanta|hatem[oOöÖ][gGğĞ]l[uUüÜ]|[oOöÖ]pet|[sSşŞ]am[sSşŞ][uUüÜ]n[gGğĞ]\\s{1,12}tr|ma[cCçÇ]r[oOöÖ][cCçÇ]enter|[cCçÇ]h[iIİı]pp[iIİı]n|[sSşŞ]tarb[uUüÜ][cCçÇ]k[sSşŞ]|zen|hep[sSşŞ][iIİı]b[uUüÜ]rada|[cCçÇ]epte\\s{1,12}[sSşŞ][oOöÖ]k|t[cCçÇ]ell[cCçÇ]l[uUüÜ]b|t[cCçÇ]ell\\s{1,12}pa[sSşŞ]aj|w[oOöÖ]rld|b[oOöÖ]n[uUüÜ][sSşŞ]|[sSşŞ][iIİı][gGğĞ][oOöÖ]rtamnet|[sSşŞ][gGğĞ]rtmnet|yen[iIİı]b[iIİı]r[iIİı][sSşŞ]|m[iIİı]le[sSşŞ][sSşŞ]m[iIİı]le[sSşŞ]|let[gGğĞ][oOöÖ]|[iIİı]d[oOöÖ]m[iIİı]l|[iIİı]d[oOöÖ]|kavlak|mart[iIİı]|f[uUüÜ]ar\\s{1,12}var|t[uUüÜ]rna\\.[cCçÇ][oOöÖ]m)\\.?$"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "general"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-fallback",
+      "name": "Tanınan altyapı kurumu bildirimi",
+      "priority": 135,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{1,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{1,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{1,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{1,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{1,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ](?:\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d)?|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-bank-fallback",
+      "name": "Tanınan banka ve finans kurumu bildirimi",
+      "priority": 135,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s{1,12}kred[iIİı]|[iIİı][sSşŞ]\\s{1,12}banka[sSşŞ][iIİı]|[gGğĞ]arant[iIİı]bbva|[gGğĞ]arant[iIİı]\\s{1,12}bbva|akbank|z[iIİı]raatbank|z[iIİı]raat|vak[iIİı]fbank|halkbank|qnb|den[iIİı]zbank|t[oOöÖ]mbank|had[iIİı]|papara|pay[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]nepay|[sSşŞ]\\s{1,12}wallet|d[oOöÖ]a(?:\\s{1,12}f[iIİı]nan[sSşŞ])?|d[gGğĞ]\\s{1,12}para|f[iIİı]ndek[sSşŞ])\\.?$"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-service-promo",
+      "name": "Hizmet kampanyası",
+      "priority": 415,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:b[uUüÜ]d[gGğĞ]et|av[iIİı][sSşŞ]|[iIİı]d[oOöÖ]|[iIİı]d[oOöÖ]m[iIİı]l|mapfre|med[iIİı][cCçÇ]alpark|f[iIİı]ndek[sSşŞ]|ptt|pe[gGğĞ]a[sSşŞ][uUüÜ][sSşŞ]|t[uUüÜ]r\\s{1,12}a[sSşŞ][sSşŞ][iIİı][sSşŞ]t|[oOöÖ]t[oOöÖ]k[oOöÖ][cCçÇ]|anad[oOöÖ]l[uUüÜ]\\s{1,12}[uUüÜ]n[iIİı]|m[iIİı][cCçÇ]r[oOöÖ][sSşŞ][oOöÖ]ft|ad[oOöÖ]be|[sSşŞ]ah[iIİı]b[iIİı]nden|l[iIİı]nked[iIİı]n|yandex|tele[gGğĞ]ram|b[iIİı]p|h[oOöÖ]mer|[sSşŞ]am[sSşŞ][uUüÜ]n[gGğĞ]\\s{1,12}tr|ne [gGğĞ]mar|ne[gGğĞ]mar|ben[cCçÇ]em[gGğĞ]r[sSşŞ])\\.?$",
+        "body_pattern": "(?i)(?:kampanya|[iIİı]nd[iIİı]r[iIİı]m|f[iIİı]r[sSşŞ]at|k[uUüÜ]p[oOöÖ]n|avantajl[iIİı]\\s{1,12}f[iIİı]yat|pe[sSşŞ][iIİı]n\\s{1,12}f[iIİı]yat[iIİı]na|m[uUüÜ]hte[sSşŞ]em\\s{1,12}ka[sSşŞ][iIİı]m|[sSşŞ]t[oOöÖ]k\\s{0,12}:|hed[iIİı]ye|[sSşŞ]m[sSşŞ]\\s{0,12}(?:ret|[iIİı]ptal)|ret\\s{1,12}[iIİı][cCçÇ][iIİı]n|mer[sSşŞ][iIİı][sSşŞ]|p[uUüÜ]an\\s{1,12}kazan|[sSşŞ]ana\\s{1,12}[oOöÖ]zel|[sSşŞ][iIİı]ze\\s{1,12}[oOöÖ]zel)"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-service-fallback",
+      "name": "Tanınan hizmet sağlayıcısı bildirimi",
+      "priority": 125,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:b[uUüÜ]d[gGğĞ]et|av[iIİı][sSşŞ]|[iIİı]d[oOöÖ]|[iIİı]d[oOöÖ]m[iIİı]l|mapfre|med[iIİı][cCçÇ]alpark|f[iIİı]ndek[sSşŞ]|ptt|pe[gGğĞ]a[sSşŞ][uUüÜ][sSşŞ]|t[uUüÜ]r\\s{1,12}a[sSşŞ][sSşŞ][iIİı][sSşŞ]t|[oOöÖ]t[oOöÖ]k[oOöÖ][cCçÇ]|anad[oOöÖ]l[uUüÜ]\\s{1,12}[uUüÜ]n[iIİı]|m[iIİı][cCçÇ]r[oOöÖ][sSşŞ][oOöÖ]ft|ad[oOöÖ]be|[sSşŞ]ah[iIİı]b[iIİı]nden|l[iIİı]nked[iIİı]n|yandex|tele[gGğĞ]ram|b[iIİı]p|h[oOöÖ]mer|[sSşŞ]am[sSşŞ][uUüÜ]n[gGğĞ]\\s{1,12}tr|ne [gGğĞ]mar|ne[gGğĞ]mar|ben[cCçÇ]em[gGğĞ]r[sSşŞ])\\.?$"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-telecom-fallback",
+      "name": "Tanınan operatör bildirimi",
+      "priority": 125,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|t[uUüÜ]rktelek[oOöÖ]m|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|t[cCçÇ]ell\\s{1,12}w[iIİı]f[iIİı]|h[iIİı]zl[iIİı][gGğĞ][iIİı]r[iIİı][sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-telecom-campaign",
+      "name": "Operatör kampanya ve hediye duyurusu",
+      "priority": 430,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|t[uUüÜ]rktelek[oOöÖ]m|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|t[cCçÇ]ell\\s{1,12}w[iIİı]f[iIİı]|h[iIİı]zl[iIİı][gGğĞ][iIİı]r[iIİı][sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)(?:hed[iIİı]ye|kampanya|[sSşŞ]alla\\s{1,12}kazan|f[iIİı]r[sSşŞ]at|[iIİı]nd[iIİı]r[iIİı]m|[sSşŞ]m[sSşŞ]\\s{0,12}(?:ret|[iIİı]ptal))"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
       },
       "contributed_by": "numandegirmenci",
       "created_at": "2026-12-01T00:00:00Z"
