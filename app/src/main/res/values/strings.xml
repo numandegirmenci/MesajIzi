@@ -884,4 +884,6 @@
     <string name="extract_key_tracking_id">Tracking ID</string>
     <string name="transaction_type_debit">Debit</string>
     <string name="transaction_type_credit">Credit</string>
+    <string name="rules_show_all">Uluslararası kuralları da göster</string>
+    <string name="rules_show_turkish">Yalnızca Türkiye kurallarını göster</string>
 </resources>

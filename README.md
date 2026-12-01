@@ -194,15 +194,15 @@ Mesaj İzi'nin öncelikli dili Türkçedir. Türkçe çeviri geliştirme aşamas
 <!-- scripts/translation_status.py ile otomatik oluşturulur; elle düzenlemeyin. -->
 | Dil | Kod | Çevrilen | Kapsam |
 | --- | --- | ---: | ---: |
-| Hintçe (Latin yazısı) | `b+hi+Latn` | 823 / 823 | 100% |
-| Almanca | `de` | 823 / 823 | 100% |
-| İspanyolca | `es` | 823 / 823 | 100% |
-| Hintçe | `hi` | 823 / 823 | 100% |
-| Lehçe | `pl` | 823 / 823 | 100% |
-| Rusça | `ru` | 823 / 823 | 100% |
-| Türkçe | `tr` | 387 / 823 | 47% |
+| Hintçe (Latin yazısı) | `b+hi+Latn` | 823 / 825 | 99% |
+| Almanca | `de` | 823 / 825 | 99% |
+| İspanyolca | `es` | 823 / 825 | 99% |
+| Hintçe | `hi` | 823 / 825 | 99% |
+| Lehçe | `pl` | 823 / 825 | 99% |
+| Rusça | `ru` | 823 / 825 | 99% |
+| Türkçe | `tr` | 582 / 825 | 70% |
 
-Kapsam, İngilizce kaynaklardaki 823 çevrilebilir öğeden kaçının çevirisinin bulunduğunu gösterir (çoğullar bir kez sayılır); çeviri kalitesini ölçmez. Güncellemek için `python3 scripts/translation_status.py` çalıştırın.
+Kapsam, İngilizce kaynaklardaki 825 çevrilebilir öğeden kaçının çevirisinin bulunduğunu gösterir (çoğullar bir kez sayılır); çeviri kalitesini ölçmez. Güncellemek için `python3 scripts/translation_status.py` çalıştırın.
 <!-- translation-status:end -->
 
 [Çeviri katkı rehberi](docs/translating.md)
