@@ -19,6 +19,7 @@ import app.clearsms.domain.model.TimeFormat
 import app.clearsms.ui.alerts.AlertFilter
 import app.clearsms.ui.conversation.MessageSelectionAction
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 /** User settings backed by Preferences DataStore. */
 interface SettingsRepository {
@@ -197,6 +198,11 @@ interface SettingsRepository {
      * applies to messages sorted AFTER it changes; "Sort messages again"
      * re-derives the rest. Never rewrites a stored amount by itself.
      */
+    /** Recurring finance period start day; 1 is the calendar month. */
+    val financeCycleDay: Flow<Int> get() = flowOf(1)
+
+    suspend fun setFinanceCycleDay(value: Int) = Unit
+
     val financeCurrency: Flow<String?>
 
     suspend fun setFinanceCurrency(value: String?)

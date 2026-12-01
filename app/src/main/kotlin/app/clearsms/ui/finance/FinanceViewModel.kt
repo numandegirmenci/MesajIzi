@@ -19,13 +19,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.Instant
-import java.time.YearMonth
+import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
 
@@ -36,6 +35,9 @@ data class CreditCardItem(
 )
 
 data class FinanceUiState(
+    val period: FinancePeriod = FinancePeriod.ALL,
+    val cycleDay: Int = 1,
+    val hasAnyTransactions: Boolean = false,
     val monthNet: Double = 0.0,
     val monthDebits: Double = 0.0,
     val monthCredits: Double = 0.0,
@@ -125,6 +127,20 @@ class FinanceViewModel
         /** Growing LIMIT for the latest-transactions page. */
         private val txLimit = MutableStateFlow(TransactionPaging.PAGE_SIZE)
         private val loadingMore = MutableStateFlow(false)
+        private val periodOverride = MutableStateFlow<FinancePeriod?>(null)
+
+        fun selectPeriod(period: FinancePeriod?) {
+            txLimit.value = TransactionPaging.PAGE_SIZE
+            periodOverride.value = period
+        }
+
+        fun setCycleDay(day: Int) {
+            if (day !in 1..31) return
+            viewModelScope.launch {
+                settingsRepository.setFinanceCycleDay(day)
+                selectPeriod(null)
+            }
+        }
 
         /**
          * Whether the month-summary banner shows its inline breakdown.
@@ -161,16 +177,15 @@ class FinanceViewModel
 
         val uiState: StateFlow<FinanceUiState> =
             combine(
-                txLimit
-                    .flatMapLatest { limit ->
-                        combine(
-                            financeRepository.observeTransactions(),
-                            financeRepository.observeAccounts(),
-                            financeRepository.observeLatestTransactions(limit),
-                        ) { transactions, accounts, page ->
-                            buildState(transactions, accounts, page)
-                        }
-                    }.onEach { state ->
+                combine(
+                    financeRepository.observeTransactions(),
+                    financeRepository.observeAccounts(),
+                    txLimit,
+                    settingsRepository.financeCycleDay,
+                    periodOverride,
+                ) { transactions, accounts, limit, day, override ->
+                    buildState(transactions, accounts, limit, day, override)
+                }.onEach { state ->
                         // The requested page arrived (or the list is exhausted) - clear the pending flag.
                         val satisfied = state.latestTransactions.size >= txLimit.value || !state.hasMoreTransactions
                         if (satisfied) loadingMore.value = false
@@ -196,14 +211,14 @@ class FinanceViewModel
         private fun buildState(
             transactions: List<TransactionEntity>,
             accounts: List<AccountEntity>,
-            page: List<TransactionEntity>,
+            limit: Int,
+            cycleDay: Int,
+            override: FinancePeriod?,
         ): FinanceUiState {
             val zone = ZoneId.systemDefault()
-            val currentMonth = YearMonth.now(zone)
-            val monthTxs =
-                transactions.filter {
-                    YearMonth.from(Instant.ofEpochMilli(it.timestamp).atZone(zone)) == currentMonth
-                }
+            val period = override ?: FinancePeriod.current(LocalDate.now(zone), cycleDay)
+            val monthTxs = transactions.filter { period.contains(it.timestamp, zone) }
+            val page = monthTxs.sortedByDescending { it.timestamp }.take(limit)
             val cards =
                 accounts
                     .filter { it.type == AccountType.CREDIT_CARD }
@@ -218,7 +233,7 @@ class FinanceViewModel
                                 ),
                         )
                     }
-            val total = transactions.size
+            val total = monthTxs.size
             // Headline totals go through MonthSummary so self-transfers and
             // card-bill payments are not double counted (see its kdoc).
             val monthTotals = MonthSummary.compute(monthTxs, MonthSummary.cardIdentity(accounts))
@@ -230,6 +245,9 @@ class FinanceViewModel
                 ) { it.lastUpdated }
             val cardSplit = StaleAccounts.partition(items = cards, nowMs = nowMs) { it.account.lastUpdated }
             return FinanceUiState(
+                period = period,
+                cycleDay = cycleDay,
+                hasAnyTransactions = transactions.isNotEmpty(),
                 monthNet = monthTotals.net,
                 monthDebits = monthTotals.debits,
                 monthCredits = monthTotals.credits,
@@ -247,12 +265,12 @@ class FinanceViewModel
                 cardsAboveSafeLimit = Utilization.countAboveSafeLimit(cards.map { it.figures.utilization }),
                 latestTransactions = page,
                 rechargeTransactions =
-                    transactions
+                    monthTxs
                         .filter(RechargeTransactions::isRecharge)
                         .sortedByDescending { it.timestamp },
                 hasMoreTransactions = TransactionPaging.hasMore(shown = page.size, total = total),
                 isLoadingMore = false,
-                pillCounts = FinancePills.counts(accounts, transactions, currentMonth, zone),
+                pillCounts = FinancePills.periodCounts(accounts, monthTxs),
                 loaded = true,
             )
         }

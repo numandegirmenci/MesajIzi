@@ -112,6 +112,22 @@ fun FinanceScreen(
     // Hoisted so the title's tap-to-top (ScrollToTopTitle) can drive the list.
     val listState = rememberLazyListState()
     var accountsCollapsed by rememberSaveable { mutableStateOf(false) }
+    var showPeriodPicker by rememberSaveable { mutableStateOf(false) }
+    if (showPeriodPicker) {
+        FinancePeriodDialog(
+            period = state.period,
+            cycleDay = state.cycleDay,
+            onSelect = {
+                viewModel.selectPeriod(it)
+                showPeriodPicker = false
+            },
+            onCycleDay = {
+                viewModel.setCycleDay(it)
+                showPeriodPicker = false
+            },
+            onDismiss = { showPeriodPicker = false },
+        )
+    }
     // Single-expansion contract shared with the account detail screen: at
     // most one transaction row (across the Transactions and Recharges
     // pills) shows its inline details at a time.
@@ -170,7 +186,7 @@ fun FinanceScreen(
                 state.staleBankAccounts.isNotEmpty() ||
                 state.creditCards.isNotEmpty() ||
                 state.staleCreditCards.isNotEmpty()
-        if (state.loaded && state.latestTransactions.isEmpty() && !hasAccounts) {
+        if (state.loaded && !state.hasAnyTransactions && !hasAccounts) {
             EmptyState(
                 icon = Icons.Outlined.Wallet,
                 title = stringResource(R.string.finance_empty_title),
@@ -185,8 +201,14 @@ fun FinanceScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item(key = "finance_period") {
+                OutlinedButton(onClick = { showPeriodPicker = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(financePeriodLabel(state.period))
+                }
+            }
             item(key = "summary") {
                 MonthSummaryCard(
+                    periodLabel = financePeriodLabel(state.period),
                     net = state.monthNet,
                     debits = state.monthDebits,
                     credits = state.monthCredits,
@@ -761,6 +783,7 @@ private fun SectionHeader(
  */
 @Composable
 private fun MonthSummaryCard(
+    periodLabel: String,
     net: Double,
     debits: Double,
     credits: Double,
@@ -817,7 +840,7 @@ private fun MonthSummaryCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = stringResource(R.string.finance_this_month),
+                    text = periodLabel,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.weight(1f),

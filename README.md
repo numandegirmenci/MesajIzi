@@ -194,18 +194,22 @@ Mesaj İzi'nin öncelikli dili Türkçedir. Türkçe çeviri geliştirme aşamas
 <!-- scripts/translation_status.py ile otomatik oluşturulur; elle düzenlemeyin. -->
 | Dil | Kod | Çevrilen | Kapsam |
 | --- | --- | ---: | ---: |
-| Hintçe (Latin yazısı) | `b+hi+Latn` | 823 / 825 | 99% |
-| Almanca | `de` | 823 / 825 | 99% |
-| İspanyolca | `es` | 823 / 825 | 99% |
-| Hintçe | `hi` | 823 / 825 | 99% |
-| Lehçe | `pl` | 823 / 825 | 99% |
-| Rusça | `ru` | 823 / 825 | 99% |
-| Türkçe | `tr` | 825 / 825 | 100% |
+| Hintçe (Latin yazısı) | `b+hi+Latn` | 823 / 835 | 98% |
+| Almanca | `de` | 823 / 835 | 98% |
+| İspanyolca | `es` | 823 / 835 | 98% |
+| Hintçe | `hi` | 823 / 835 | 98% |
+| Lehçe | `pl` | 823 / 835 | 98% |
+| Rusça | `ru` | 823 / 835 | 98% |
+| Türkçe | `tr` | 835 / 835 | 100% |
 
-Kapsam, İngilizce kaynaklardaki 825 çevrilebilir öğeden kaçının çevirisinin bulunduğunu gösterir (çoğullar bir kez sayılır); çeviri kalitesini ölçmez. Güncellemek için `python3 scripts/translation_status.py` çalıştırın.
+Kapsam, İngilizce kaynaklardaki 835 çevrilebilir öğeden kaçının çevirisinin bulunduğunu gösterir (çoğullar bir kez sayılır); çeviri kalitesini ölçmez. Güncellemek için `python3 scripts/translation_status.py` çalıştırın.
 <!-- translation-status:end -->
 
 [Çeviri katkı rehberi](docs/translating.md)
+
+## Finans dönemi
+
+Finans ekranında aylık başlangıç günü (1–31), önceki dönem, tüm geçmiş veya özel tarih aralığı seçilebilir. Özet ve işlem listesi aynı dönemi kullanır. Kısa aylarda başlangıç günü ayın son gününe çekilir.
 
 ## Geliştirme öncelikleri
 

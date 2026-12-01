@@ -175,10 +175,10 @@
     <string name="finance_collapse_section">Collapse section</string>
     <string name="finance_summary_show_breakdown">Show monthly breakdown</string>
     <string name="finance_summary_hide_breakdown">Hide monthly breakdown</string>
-    <string name="finance_summary_value_desc">This month: net %1$s, %2$s received, %3$s spent, %4$d transactions</string>
+    <string name="finance_summary_value_desc">Period: net %1$s, %2$s received, %3$s spent, %4$d transactions</string>
     <string name="finance_breakdown_received">Money received (%1$d)</string>
     <string name="finance_breakdown_spent">Money spent (%1$d)</string>
-    <string name="finance_summary_tx_count">%1$d transactions this month</string>
+    <string name="finance_summary_tx_count">%1$d transactions in period</string>
     <plurals name="finance_summary_other_currency">
         <item quantity="one">+ %1$d transaction in another currency (not added up)</item>
         <item quantity="other">+ %1$d transactions in other currencies (not added up)</item>
@@ -886,4 +886,14 @@
     <string name="transaction_type_credit">Credit</string>
     <string name="rules_show_all">Uluslararası kuralları da göster</string>
     <string name="rules_show_turkish">Yalnızca Türkiye kurallarını göster</string>
+    <string name="finance_period_choose">Finance period</string>
+    <string name="finance_period_all">All history</string>
+    <string name="finance_period_range">%1$s – %2$s</string>
+    <string name="finance_period_current">Current period</string>
+    <string name="finance_period_previous">Previous period</string>
+    <string name="finance_period_cycle_day">Monthly start day (1–31)</string>
+    <string name="finance_period_save_cycle">Save monthly start day</string>
+    <string name="finance_period_start">Start date</string>
+    <string name="finance_period_end">End date (inclusive)</string>
+    <string name="finance_period_apply">Apply custom dates</string>
 </resources>

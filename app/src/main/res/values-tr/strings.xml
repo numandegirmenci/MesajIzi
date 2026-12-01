@@ -103,7 +103,7 @@
     <string name="finance_summary_hide_breakdown">Aylık dökümü gizle</string>
     <string name="finance_breakdown_received">Gelen para (%1$d)</string>
     <string name="finance_breakdown_spent">Harcanan para (%1$d)</string>
-    <string name="finance_summary_tx_count">Bu ay %1$d işlem</string>
+    <string name="finance_summary_tx_count">Bu dönemde %1$d işlem</string>
     <string name="account_monthly_chart">Aylık hareketler (son 6 ay)</string>
     <string name="account_filter_all">Tümü</string>
     <string name="account_filter_debited">Giden</string>
@@ -643,7 +643,7 @@
     <string name="conversation_service_sender">Bu bir hizmet göndericisi. Aranabilecek veya kaydedilebilecek telefon numarası yok.</string>
     <string name="finance_masked_account">xx%1$s</string>
     <string name="finance_high_usage_alert">Yüksek kredi kullanımı: %1$d kartın kullanım oranı 30%% sınırını aşıyor</string>
-    <string name="finance_summary_value_desc">Bu ay: net %1$s, gelen %2$s, harcanan %3$s, %4$d işlem</string>
+    <string name="finance_summary_value_desc">Dönem: net %1$s, %2$s gelen, %3$s giden, %4$d işlem</string>
     <string name="archived_empty_subtitle">Arşivlediğiniz konuşmalar burada görünür.</string>
     <string name="finance_show_older">Eskileri göster (%1$d)</string>
     <string name="finance_hide_older">Eskileri gizle</string>
@@ -849,4 +849,14 @@
         <item quantity="one">%d yeni mesaj</item>
         <item quantity="other">%d yeni mesaj</item>
     </plurals>
+    <string name="finance_period_choose">Finans dönemi seç</string>
+    <string name="finance_period_all">Tüm geçmiş</string>
+    <string name="finance_period_range">%1$s – %2$s</string>
+    <string name="finance_period_current">Güncel dönem</string>
+    <string name="finance_period_previous">Önceki dönem</string>
+    <string name="finance_period_cycle_day">Aylık başlangıç günü (1–31)</string>
+    <string name="finance_period_save_cycle">Aylık başlangıç gününü kaydet</string>
+    <string name="finance_period_start">Başlangıç tarihi</string>
+    <string name="finance_period_end">Bitiş tarihi (dahil)</string>
+    <string name="finance_period_apply">Tarih aralığını uygula</string>
 </resources>

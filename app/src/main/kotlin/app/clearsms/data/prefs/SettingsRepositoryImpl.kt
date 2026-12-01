@@ -238,6 +238,14 @@ class SettingsRepositoryImpl(
         dataStore.edit { it[KEY_DEFAULT_FINANCE_FILTER] = value.name }
     }
 
+    override val financeCycleDay: Flow<Int> =
+        dataStore.data.map { (it[KEY_FINANCE_CYCLE_DAY] ?: 1).coerceIn(1, 31) }
+
+    override suspend fun setFinanceCycleDay(value: Int) {
+        require(value in 1..31)
+        dataStore.edit { it[KEY_FINANCE_CYCLE_DAY] = value }
+    }
+
     override val financeCurrency: Flow<String?> =
         dataStore.data.map { prefs ->
             // Stored as the ISO code, or AUTO_CURRENCY for automatic detection.
@@ -456,6 +464,7 @@ class SettingsRepositoryImpl(
         val KEY_ALERTS_SECTION_ENABLED = booleanPreferencesKey("alerts_section_enabled")
         val KEY_DEFAULT_INBOX_FILTER = stringPreferencesKey("default_inbox_filter")
         val KEY_DEFAULT_FINANCE_FILTER = stringPreferencesKey("default_finance_filter")
+        val KEY_FINANCE_CYCLE_DAY = intPreferencesKey("finance_cycle_day")
         val KEY_FINANCE_CURRENCY = stringPreferencesKey("finance_currency")
 
         /** Stored value of [KEY_FINANCE_CURRENCY] meaning "detect automatically". */
