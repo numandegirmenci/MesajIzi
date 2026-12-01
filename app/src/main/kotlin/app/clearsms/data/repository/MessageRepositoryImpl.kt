@@ -1428,7 +1428,14 @@ class MessageRepositoryImpl(
         // the full text.
         val evalBody = body.take(MessageCategorizer.MAX_EVAL_BODY_LENGTH)
         val result = categorizer.categorize(sender, body, userRules, builtinRules, messageDate)
-        val extracts = result.extracted
+        val isTurkishUtility = result.matchedRuleId?.startsWith("tr-utility-") == true
+        val subscription = if (isTurkishUtility) TurkishSubscription.number(evalBody) else null
+        val extracts =
+            if (subscription != null) {
+                result.extracted + ("subscription_number" to subscription)
+            } else {
+                result.extracted
+            }
 
         val otpCode =
             extracts["otp_code"]
@@ -1501,7 +1508,12 @@ class MessageRepositoryImpl(
                 null
             }
 
-        val parsedReminder = if (delivery == null) reminderParser.parse(sender, evalBody, messageDate) else null
+        val parsedReminder =
+            if (delivery == null && (!isTurkishUtility || result.subCategory == SubCategory.BILL)) {
+                reminderParser.parse(sender, evalBody, messageDate)
+            } else {
+                null
+            }
         val reminder =
             when {
                 parsedReminder != null -> mergeReminder(parsedReminder, result.typed, extracts)
@@ -1523,6 +1535,12 @@ class MessageRepositoryImpl(
                 // obligation (see ReminderParser.isGeneratedBillNotice).
             }?.takeIf {
                 it.dueDate != null || (it.totalDue != null && reminderParser.isGeneratedBillNotice(evalBody))
+            }?.let { rem ->
+                if (isTurkishUtility && subscription != null) {
+                    rem.copy(bankName = sender, label = "Abonelik $subscription")
+                } else {
+                    rem
+                }
             }
 
         // A balance statement reports STATE, not movement: derived only when

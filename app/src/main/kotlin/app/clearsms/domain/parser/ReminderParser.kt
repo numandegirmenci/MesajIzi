@@ -157,6 +157,10 @@ class ReminderParser(
         // they PARSE the English month abbreviations banks and couriers put
         // in their SMS ("12-Mar-2026", "11Dec"). This is input matching, not
         // display - the app language must never change which messages parse.
+        when (text.trim().lowercase(Locale.forLanguageTag("tr"))) {
+            "bugün", "bugun" -> return anchor
+            "yarın", "yarin" -> return anchor.plusDays(1)
+        }
         NUMERIC_DATE_REGEX.find(text)?.let { match ->
             val (day, month, year) = match.destructured
             return buildDate(day.toInt(), month.toInt(), year.toInt())
@@ -440,7 +444,7 @@ class ReminderParser(
         val GENERATED_BILL_REGEX = Regex("(?i)\\bbill\\b[^\\n]{0,80}?\\b(?:is|has\\s+been|was)\\s+generated\\b")
 
         /** DD-MM-YY or DD/MM/YYYY style dates. */
-        val NUMERIC_DATE_REGEX = Regex("(?<!\\d)(\\d{1,2})[-/](\\d{1,2})[-/](\\d{2}(?:\\d{2})?)(?!\\d)")
+        val NUMERIC_DATE_REGEX = Regex("(?<!\\d)(\\d{1,2})\\s*[-/.]\\s*(\\d{1,2})\\s*[-/.]\\s*(\\d{2}(?:\\d{2})?)(?!\\d)")
 
         /** DD-MMM-YY / DD MMM YYYY style dates ("05-Aug-26", "5 Aug 2026"). */
         val MONTH_NAME_DATE_REGEX =

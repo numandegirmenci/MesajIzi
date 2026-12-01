@@ -7,7 +7,7 @@
      lacks the flag, or if a url_* string lands in any other file. -->
 <resources>
     <!-- "Clear SMS" is the product name; it is the same in every language. -->
-    <string name="app_name" translatable="false">Clear SMS</string>
+    <string name="app_name" translatable="false">Mesaj İzi</string>
 
     <!-- Links opened from Settings → About / Support. -->
     <string name="url_source_code" translatable="false">https://github.com/itsluminous/ClearSMS</string>

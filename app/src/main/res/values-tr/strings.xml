@@ -356,5 +356,15 @@
     <string name="extract_key_min_due">Asgari ödeme</string>
     <string name="transaction_type_debit">Giden</string>
     <string name="transaction_type_credit">Gelen</string>
-    <string name="app_name">Mesaj İzi</string>
+    <string name="extract_key_amount">Tutar</string>
+    <string name="extract_key_account_last4">Hesap (son 4 hane)</string>
+    <string name="extract_key_bank">Banka</string>
+    <string name="extract_key_merchant">İş yeri</string>
+    <string name="extract_key_balance">Bakiye</string>
+    <string name="extract_key_due_date">Son ödeme tarihi</string>
+    <string name="extract_key_otp_code">Doğrulama kodu</string>
+    <string name="extract_key_label">Açıklama</string>
+    <string name="shortcut_compose_short">Yeni mesaj</string>
+    <string name="shortcut_compose_long">Yeni mesaj oluştur</string>
+    <string name="shortcut_compose_disabled">Mesaj oluşturulamıyor</string>
 </resources>

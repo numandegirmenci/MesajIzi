@@ -35,13 +35,13 @@ jobs:
           set -euo pipefail
           APK=$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)
           test -n "$APK"
-          cp "$APK" MesajIzi-v0.1-preview.apk
+          cp "$APK" MesajIzi-v0.2-preview.apk
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
-          "$APKSIGNER" verify --print-certs MesajIzi-v0.1-preview.apk
+          "$APKSIGNER" verify --print-certs MesajIzi-v0.2-preview.apk
       - name: Publish test APK as prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG="v0.1-preview-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$TAG" MesajIzi-v0.1-preview.apk --target "$GITHUB_SHA" --prerelease --title "Mesaj İzi v0.1 – Türkçe önizleme" --notes "Kısmi Türkçe arayüz ve 13 abonelik kuralı. Debug imzalı test APK'sı; kararlı sürüm değildir. Android işlevleri ve gerçek SMS ayrıştırma henüz doğrulanmadı. Debug anahtarı değişirse güncelleme yerine yeniden kurulum gerekebilir."
+          TAG="v0.2-preview-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$TAG" MesajIzi-v0.2-preview.apk --target "$GITHUB_SHA" --prerelease --title "Mesaj İzi v0.2 – Türkçe önizleme" --notes "Türkçe SMS analizi, abonelik ayrımı, tarih ve TL tutar düzeltmeleri; banka ve kurum kuralları. Debug imzalı test APK'sı; kararlı sürüm değildir. Android işlevleri ve gerçek SMS ayrıştırma henüz doğrulanmadı. Debug anahtarı değişirse güncelleme yerine yeniden kurulum gerekebilir."

@@ -80,6 +80,8 @@ object AmountParser {
                         tailDigits == 3 && currency.minorUnits < 3 -> null
 
                         // 5. The currency's own convention.
+                        currency.code == "TRY" && tailDigits in 1..2 -> separator
+
                         separator == currency.decimalSeparator -> separator
 
                         else -> null

@@ -64,6 +64,9 @@ object ReminderDeduplication {
                     ?: return "row-${reminder.id}-${reminder.rawSmsId}"
             return Triple("delivery-$merchant", reminder.type, reminder.dueDate?.let { dueDay(it, zone) })
         }
+        if (reminder.label?.startsWith("Abonelik ") == true) {
+            return Triple("${reminder.bankName.orEmpty()}|${reminder.label}", reminder.type, reminder.dueDate?.let { dueDay(it, zone) })
+        }
         val account =
             reminder.accountLast4?.takeIf { it.isNotBlank() }
                 ?: reminder.bankName?.takeIf { it.isNotBlank() }?.uppercase()

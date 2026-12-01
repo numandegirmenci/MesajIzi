@@ -62,6 +62,7 @@ object CurrencyDetector {
             Regex("\\u00a3") to "GBP",
             Regex("\\u20a9") to "KRW",
             Regex("\\u20ba") to "TRY",
+            Regex("(?i)(?<=\\d)\\s*-?\\s*TL(?![A-Za-z])|(?<![A-Za-z])TL\\s*(?=\\d)") to "TRY",
             Regex("\\u20bd") to "RUB",
             Regex("\\u20a6") to "NGN",
             Regex("\\u20b1") to "PHP",
