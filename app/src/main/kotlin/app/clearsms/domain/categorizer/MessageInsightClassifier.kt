@@ -126,27 +126,37 @@ object MessageInsightClassifier {
         Regex(alternatives.joinToString(separator = "|", prefix = """\b(?:""", postfix = ")"))
 
     private fun normalized(body: String): String =
-        Normalizer.normalize(
-            body.take(MessageCategorizer.MAX_EVAL_BODY_LENGTH).lowercase(Locale.ROOT).replace('ı', 'i'),
-            Normalizer.Form.NFD,
-        ).replace(marks, "").replace(spaces, " ")
+        Normalizer
+            .normalize(
+                body.take(MessageCategorizer.MAX_EVAL_BODY_LENGTH).lowercase(Locale.ROOT).replace('ı', 'i'),
+                Normalizer.Form.NFD,
+            ).replace(marks, "")
+            .replace(spaces, " ")
 
     /** High-confidence Turkish intent signals, never sender-name alone. */
     fun turkishIntent(body: String): MessageInsight? {
         val text = normalized(body)
-        return when {
-            rejected.containsMatchIn(text) || action.containsMatchIn(text) ->
-                MessageInsight(InsightKind.ACTION_REQUIRED, InsightPriority.HIGH)
-
-            securityHigh.containsMatchIn(text) -> MessageInsight(InsightKind.SECURITY, InsightPriority.HIGH)
-            due.containsMatchIn(text) -> MessageInsight(InsightKind.PAYMENT, InsightPriority.NORMAL)
-            securityNotice.containsMatchIn(text) -> MessageInsight(InsightKind.SECURITY, InsightPriority.NORMAL)
-            restored.containsMatchIn(text) -> MessageInsight(InsightKind.INFORMATION, InsightPriority.LOW)
-            outage.containsMatchIn(text) -> MessageInsight(InsightKind.OUTAGE, InsightPriority.NORMAL)
-            survey.containsMatchIn(text) -> MessageInsight(InsightKind.SURVEY, InsightPriority.LOW)
-            information.containsMatchIn(text) -> MessageInsight(InsightKind.INFORMATION, InsightPriority.NORMAL)
-            else -> null
-        }
+        val kind =
+            when {
+                rejected.containsMatchIn(text) || action.containsMatchIn(text) -> InsightKind.ACTION_REQUIRED
+                securityHigh.containsMatchIn(text) -> InsightKind.SECURITY
+                due.containsMatchIn(text) -> InsightKind.PAYMENT
+                securityNotice.containsMatchIn(text) -> InsightKind.SECURITY
+                restored.containsMatchIn(text) -> InsightKind.INFORMATION
+                outage.containsMatchIn(text) -> InsightKind.OUTAGE
+                survey.containsMatchIn(text) -> InsightKind.SURVEY
+                information.containsMatchIn(text) -> InsightKind.INFORMATION
+                else -> return null
+            }
+        val priority =
+            when {
+                kind == InsightKind.ACTION_REQUIRED -> InsightPriority.HIGH
+                kind == InsightKind.SECURITY && securityHigh.containsMatchIn(text) -> InsightPriority.HIGH
+                kind == InsightKind.SURVEY -> InsightPriority.LOW
+                kind == InsightKind.INFORMATION && restored.containsMatchIn(text) -> InsightPriority.LOW
+                else -> InsightPriority.NORMAL
+            }
+        return MessageInsight(kind, priority)
     }
 
     /** Preserve OTP, actual transactions, and scam flags ahead of advisory phrases. */
@@ -154,25 +164,21 @@ object MessageInsightClassifier {
         category: Category,
         subCategory: SubCategory?,
         body: String,
-    ): MessageInsight? =
-        when {
-            subCategory == SubCategory.SCAM -> MessageInsight(InsightKind.SECURITY, InsightPriority.HIGH)
-            category == Category.OTP || subCategory == SubCategory.OTP ->
-                MessageInsight(InsightKind.VERIFICATION, InsightPriority.HIGH)
-
-            subCategory == SubCategory.TRANSACTION -> MessageInsight(InsightKind.FINANCE, InsightPriority.NORMAL)
-            category == Category.PERSONAL || category == Category.SPAM -> null
-            else ->
-                turkishIntent(body)
-                    ?: when (subCategory) {
-                        SubCategory.BILL -> MessageInsight(InsightKind.PAYMENT, InsightPriority.NORMAL)
-                        SubCategory.RECHARGE, SubCategory.INVESTMENT, SubCategory.MUTUAL_FUND ->
-                            MessageInsight(InsightKind.FINANCE, InsightPriority.NORMAL)
-
-                        SubCategory.DELIVERY, SubCategory.TRAVEL, SubCategory.APPOINTMENT ->
-                            MessageInsight(InsightKind.INFORMATION, InsightPriority.NORMAL)
-
-                        else -> null
-                    }
+    ): MessageInsight? {
+        if (subCategory == SubCategory.SCAM) return MessageInsight(InsightKind.SECURITY, InsightPriority.HIGH)
+        if (category == Category.OTP || subCategory == SubCategory.OTP) {
+            return MessageInsight(InsightKind.VERIFICATION, InsightPriority.HIGH)
         }
+        if (subCategory == SubCategory.TRANSACTION) return MessageInsight(InsightKind.FINANCE, InsightPriority.NORMAL)
+        if (category == Category.PERSONAL || category == Category.SPAM) return null
+        turkishIntent(body)?.let { return it }
+        val kind =
+            when (subCategory) {
+                SubCategory.BILL -> InsightKind.PAYMENT
+                SubCategory.RECHARGE, SubCategory.INVESTMENT, SubCategory.MUTUAL_FUND -> InsightKind.FINANCE
+                SubCategory.DELIVERY, SubCategory.TRAVEL, SubCategory.APPOINTMENT -> InsightKind.INFORMATION
+                else -> return null
+            }
+        return MessageInsight(kind, InsightPriority.NORMAL)
+    }
 }

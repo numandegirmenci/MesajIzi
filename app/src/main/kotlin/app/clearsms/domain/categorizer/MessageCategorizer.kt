@@ -65,10 +65,11 @@ class MessageCategorizer(
         return result.copy(
             category = if (promote) Category.IMPORTANT else result.category,
             extracted =
-                result.extracted + mapOf(
-                    MessageInsightClassifier.KIND_KEY to insight.kind.name,
-                    MessageInsightClassifier.PRIORITY_KEY to insight.priority.name,
-                ),
+                result.extracted +
+                    mapOf(
+                        MessageInsightClassifier.KIND_KEY to insight.kind.name,
+                        MessageInsightClassifier.PRIORITY_KEY to insight.priority.name,
+                    ),
         )
     }
 

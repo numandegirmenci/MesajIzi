@@ -31,26 +31,29 @@ fun MessageInsightBadge(insight: MessageInsight) {
         }
     val (priority, container, content) =
         when (insight.priority) {
-            InsightPriority.HIGH ->
+            InsightPriority.HIGH -> {
                 Triple(
                     R.string.insight_high,
                     MaterialTheme.colorScheme.errorContainer,
                     MaterialTheme.colorScheme.onErrorContainer,
                 )
+            }
 
-            InsightPriority.NORMAL ->
+            InsightPriority.NORMAL -> {
                 Triple(
                     R.string.insight_normal,
                     MaterialTheme.colorScheme.primaryContainer,
                     MaterialTheme.colorScheme.onPrimaryContainer,
                 )
+            }
 
-            InsightPriority.LOW ->
+            InsightPriority.LOW -> {
                 Triple(
                     R.string.insight_low,
                     MaterialTheme.colorScheme.secondaryContainer,
                     MaterialTheme.colorScheme.onSecondaryContainer,
                 )
+            }
         }
     Text(
         text = stringResource(R.string.insight_label, stringResource(kind), stringResource(priority)),
