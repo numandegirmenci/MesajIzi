@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="insight_action">Action required</string>
+    <string name="insight_payment">Payment</string>
+    <string name="insight_finance">Finance</string>
+    <string name="insight_security">Security</string>
+    <string name="insight_outage">Service outage</string>
+    <string name="insight_survey">Survey</string>
+    <string name="insight_information">Information</string>
+    <string name="insight_verification">Verification</string>
+    <string name="insight_high">High</string>
+    <string name="insight_normal">Normal</string>
+    <string name="insight_low">Low</string>
+    <string name="insight_label">%1$s · %2$s</string>
+</resources>

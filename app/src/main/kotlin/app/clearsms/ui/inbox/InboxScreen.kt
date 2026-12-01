@@ -98,6 +98,7 @@ import app.clearsms.ui.common.DeleteConfirmationText
 import app.clearsms.ui.common.UndoUiEvent
 import app.clearsms.ui.components.AvatarDefaults
 import app.clearsms.ui.components.CategoryBadge
+import app.clearsms.ui.components.MessageInsightBadge
 import app.clearsms.ui.components.DeleteConfirmationDialog
 import app.clearsms.ui.components.EmptyState
 import app.clearsms.ui.components.MessageTextDirection
@@ -995,9 +996,25 @@ private fun InboxRow(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (showCategoryTag) {
+                val insight =
+                    remember(message.category, message.subCategory, message.body, message.isOutgoing) {
+                        if (message.isOutgoing) {
+                            null
+                        } else {
+                            app.clearsms.domain.categorizer.MessageInsightClassifier.classify(
+                                message.category,
+                                message.subCategory,
+                                message.body,
+                            )
+                        }
+                    }
+                if (insight != null || showCategoryTag) {
                     Spacer(Modifier.height(4.dp))
-                    CategoryBadge(category = message.category)
+                    if (insight != null) {
+                        MessageInsightBadge(insight)
+                    } else {
+                        CategoryBadge(category = message.category)
+                    }
                 }
             }
         },

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="insight_action">İşlem gerekli</string>
+    <string name="insight_payment">Ödeme</string>
+    <string name="insight_finance">Finans</string>
+    <string name="insight_security">Güvenlik</string>
+    <string name="insight_outage">Kesinti / arıza</string>
+    <string name="insight_survey">Anket</string>
+    <string name="insight_information">Bilgilendirme</string>
+    <string name="insight_verification">Doğrulama</string>
+    <string name="insight_high">Yüksek</string>
+    <string name="insight_normal">Normal</string>
+    <string name="insight_low">Düşük</string>
+    <string name="insight_label">%1$s · %2$s</string>
+</resources>

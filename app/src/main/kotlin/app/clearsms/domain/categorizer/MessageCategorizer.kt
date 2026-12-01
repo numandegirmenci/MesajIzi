@@ -49,23 +49,28 @@ class MessageCategorizer(
         // which turns even mildly backtracking patterns into a denial of
         // service. The full body is still stored and displayed unchanged.
         val evalBody = body.take(MAX_EVAL_BODY_LENGTH)
-        return normalizeInformational(
-            enforceInvariants(sender, evalBody, anchor, rawCategorize(sender, evalBody, userRules, builtinRules, anchor)),
+        val result =
+            enforceInvariants(sender, evalBody, anchor, rawCategorize(sender, evalBody, userRules, builtinRules, anchor))
+        val intent = MessageInsightClassifier.turkishIntent(evalBody)
+        val insight = MessageInsightClassifier.classify(result.category, result.subCategory, evalBody)
+        if (insight == null || (intent == null && result.matchedRuleId?.startsWith("tr-") != true)) return result
+
+        // User sorting rules stay authoritative. A previously unknown sender
+        // with actionable content should not hide in Unknown just because its
+        // institution is missing from the sender directory.
+        val userMatched = userRules.any { it.id == result.matchedRuleId }
+        val promote =
+            !userMatched && result.category == Category.UNKNOWN &&
+                insight.kind in setOf(InsightKind.ACTION_REQUIRED, InsightKind.SECURITY, InsightKind.PAYMENT)
+        return result.copy(
+            category = if (promote) Category.IMPORTANT else result.category,
+            extracted =
+                result.extracted + mapOf(
+                    MessageInsightClassifier.KIND_KEY to insight.kind.name,
+                    MessageInsightClassifier.PRIORITY_KEY to insight.priority.name,
+                ),
         )
     }
-
-    /**
-     * Final post-condition: no result ever leaves the categorizer as
-     * [Category.IMPORTANT] with their sub-category preserved - there is no
-     * notices (travel/PNR, appointment tokens, credit-score checks,
-     * broker/exchange statements, UPI-mandate lifecycle) are IMPORTANT now,
-     * keeping their sub-category so downstream meaning is unchanged. This also
-     * normalizes bundled or user rules whose action still says
-     * `category: informational` without touching the rule documents, and it
-     * runs LAST so the mandate carve-out in [enforceInvariants] keeps blocking
-     * the transaction promotion before the fold happens.
-     */
-    private fun normalizeInformational(result: CategorizationResult): CategorizationResult = result
 
     private fun rawCategorize(
         sender: String,
