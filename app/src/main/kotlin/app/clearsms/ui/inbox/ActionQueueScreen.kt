@@ -125,16 +125,20 @@ fun ActionQueueScreen(
             title = { Text(stringResource(R.string.action_queue_remind)) },
             text = {
                 Column {
-                    TextButton(onClick = {
-                        viewModel.remindLater(message, 1)
-                        reminder = null
-                    }) {
+                    TextButton(
+                        onClick = {
+                            viewModel.remindLater(message, 1)
+                            reminder = null
+                        },
+                    ) {
                         Text(stringResource(R.string.action_queue_hour))
                     }
-                    TextButton(onClick = {
-                        viewModel.remindLater(message, 24)
-                        reminder = null
-                    }) {
+                    TextButton(
+                        onClick = {
+                            viewModel.remindLater(message, 24)
+                            reminder = null
+                        },
+                    ) {
                         Text(stringResource(R.string.action_queue_day))
                     }
                 }
