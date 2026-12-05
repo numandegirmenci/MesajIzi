@@ -139,11 +139,13 @@ fun ClearSmsApp(
             ThemeMode.LIGHT -> false
             ThemeMode.DARK -> true
         }
+    val quickTheme =
+        QuickTheme(dark) {
+            appViewModel.setTheme(if (dark) ThemeMode.LIGHT else ThemeMode.DARK)
+        }
     ClearSmsTheme(themeMode = state.themeMode, dynamicColor = state.dynamicColor) {
         CompositionLocalProvider(
-            LocalQuickTheme provides QuickTheme(dark) {
-                appViewModel.setTheme(if (dark) ThemeMode.LIGHT else ThemeMode.DARK)
-            },
+            LocalQuickTheme provides quickTheme,
             LocalLogoBackground provides state.logoBackground,
             // One resolver for every clock the app writes (#158)...
             LocalTimeFormat provides state.timeFormat,

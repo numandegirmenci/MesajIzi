@@ -168,13 +168,13 @@ object MessageInsightClassifier {
                 information.containsMatchIn(text) -> InsightKind.INFORMATION
                 else -> return null
             }
+        val routineNotice = restored.containsMatchIn(text) || routine.containsMatchIn(text)
         val priority =
             when {
                 kind == InsightKind.ACTION_REQUIRED -> InsightPriority.HIGH
                 kind == InsightKind.SECURITY && securityHigh.containsMatchIn(text) -> InsightPriority.HIGH
                 kind == InsightKind.SURVEY -> InsightPriority.LOW
-                kind == InsightKind.INFORMATION &&
-                    (restored.containsMatchIn(text) || routine.containsMatchIn(text)) -> InsightPriority.LOW
+                kind == InsightKind.INFORMATION && routineNotice -> InsightPriority.LOW
                 else -> InsightPriority.NORMAL
             }
         return MessageInsight(kind, priority)

@@ -68,9 +68,7 @@ class MessageCategorizer(
         val demote =
             !userMatched && result.category == Category.IMPORTANT &&
                 insight.priority == InsightPriority.LOW &&
-                (result.subCategory == null ||
-                    result.subCategory == SubCategory.GENERAL ||
-                    result.subCategory == SubCategory.GOVERNMENT)
+                result.subCategory in setOf(null, SubCategory.GENERAL, SubCategory.GOVERNMENT)
         return result.copy(
             category =
                 when {
