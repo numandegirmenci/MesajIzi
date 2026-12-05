@@ -16,8 +16,8 @@ class ActionQueueTest {
         assertThat(queue.pending).containsExactly(third)
         assertThat(queue.deferred).containsExactly(newer)
         assertThat(queue.completed).containsExactly(older)
-        assertThat(buildActionQueue(listOf(third, newer, older), states, 2_000).pending)
-            .containsExactly(third, newer).inOrder()
+        val afterReminder = buildActionQueue(listOf(third, newer, older), states, 2_000)
+        assertThat(afterReminder.pending).containsExactly(third, newer).inOrder()
     }
 
     private fun message(id: Long): MessageEntity =
