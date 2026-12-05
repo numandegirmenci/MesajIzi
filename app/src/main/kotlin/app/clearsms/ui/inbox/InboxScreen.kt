@@ -468,7 +468,7 @@ fun InboxScreen(
                         }
                     }
                     // Every pill hidden = no row at all (see InboxPillConfig).
-                    if (state.pills.showsRow || actionQueue.pending.isNotEmpty()) {
+                    if (state.pills.showsRow) {
                         item(key = "filters") {
                             FilterChipRow(
                                 filter = state.filter,
@@ -478,6 +478,12 @@ fun InboxScreen(
                                 actionCount = actionQueue.pending.size,
                                 onOpenActionQueue = onOpenActionQueue,
                             )
+                        }
+                    } else {
+                        item(key = "action_queue_shortcut") {
+                            TextButton(onClick = onOpenActionQueue) {
+                                Text(stringResource(R.string.action_queue_title) + " (" + actionQueue.pending.size + ")")
+                            }
                         }
                     }
                     if (emptyLoaded) {
