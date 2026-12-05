@@ -65,16 +65,15 @@ class ActionQueueViewModel
             combine(messageDao.observeActionRequired(), store.states, clock, ::buildActionQueue)
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ActionQueue())
 
+        private fun startOfToday(): Long {
+            val start = LocalDate.now().atStartOfDay(ZoneId.systemDefault())
+            return start.toInstant().toEpochMilli()
+        }
+
+        private val dayCutoff = clock.map { startOfToday() }.distinctUntilChanged()
+
         val summary =
-            clock
-                .map {
-                    LocalDate
-                        .now()
-                        .atStartOfDay(ZoneId.systemDefault())
-                        .toInstant()
-                        .toEpochMilli()
-                }
-                .distinctUntilChanged()
+            dayCutoff
                 .flatMapLatest { cutoff ->
                     combine(
                         messageDao.countRecentInsight(cutoff, "%\"insight_kind\":\"PAYMENT\"%"),
