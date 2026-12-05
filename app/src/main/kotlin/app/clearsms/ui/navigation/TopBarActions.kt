@@ -1,15 +1,25 @@
 package app.clearsms.ui.navigation
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.res.stringResource
 import app.clearsms.R
 import app.clearsms.ui.components.TooltipIconButton
 
+internal data class QuickTheme(
+    val dark: Boolean,
+    val toggle: () -> Unit,
+)
+
+internal val LocalQuickTheme = staticCompositionLocalOf<QuickTheme?> { null }
+
 /**
- * The ONE search + settings action pair shared by every top-level tab's app
+ * The shared search, theme and settings actions shared by every top-level tab's app
  * bar (Inbox, Finance, Alerts), so the three screens cannot drift apart:
  * search always opens the same message search, settings always opens the same
  * Settings screen, with identical icons and content descriptions.
@@ -27,6 +37,13 @@ fun SearchSettingsActions(
         onClick = onSearch,
         icon = Icons.Outlined.Search,
     )
+    LocalQuickTheme.current?.let { theme ->
+        TooltipIconButton(
+            label = stringResource(if (theme.dark) R.string.theme_light else R.string.theme_dark),
+            onClick = theme.toggle,
+            icon = if (theme.dark) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+        )
+    }
     TooltipIconButton(
         label = stringResource(R.string.action_settings),
         onClick = onSettings,

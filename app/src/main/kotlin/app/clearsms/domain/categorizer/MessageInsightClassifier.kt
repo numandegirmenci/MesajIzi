@@ -43,6 +43,12 @@ object MessageInsightClassifier {
             """guc asim""",
             """anlasma guc.{0,100}(?:astig|asil|uzerinde)""",
             """gecikmis borc""",
+            """vadesi (?:gecmis|gecikmis)""",
+            """odenmemis (?:elektrik |su )?(?:fatura|borc)""",
+            """(?:elektrik|enerji|su).{0,50}borc.{0,80}kesilece""",
+            """odeme yapilmamasi halinde.{0,80}kesilece""",
+            """basvurunuza not eklen""",
+            """basvurunuz.{0,80}(?:duzeltme|iade edil|eksik belge)""",
             """yasal takip""",
             """icra takibi""",
             """odeme basarisiz""",
@@ -89,6 +95,10 @@ object MessageInsightClassifier {
             """ariza giderilmistir""",
             """kesinti sona ermistir""",
             """planlanan calisma tamamlanmis""",
+            """kesinti sona ermis""",
+            """kesinti.{0,60}giderilmis""",
+            """enerji (?:yeniden )?verilmistir""",
+            """su (?:yeniden )?verilmistir""",
         )
     private val outage =
         intentPattern(
@@ -111,6 +121,15 @@ object MessageInsightClassifier {
             """hizmet standartlarimizi gelistirmek""",
             """goruslerinizi onemsiyoruz""",
             """memnuniyetinizi olcmek""",
+        )
+    private val routine =
+        intentPattern(
+            """vefat ilani""",
+            """cenaze namazi""",
+            """kandiliniz(?:i)? (?:mubarek|kutla)""",
+            """(?:mevlid|mevlit|regaip|mira[cç]|berat) kandili.{0,80}kutla""",
+            """bayraminiz(?:i)? (?:kutla|mubarek)""",
+            """cumhuriyet bayraminiz(?:i)? kutla""",
         )
     private val information =
         intentPattern(
@@ -145,6 +164,7 @@ object MessageInsightClassifier {
                 restored.containsMatchIn(text) -> InsightKind.INFORMATION
                 outage.containsMatchIn(text) -> InsightKind.OUTAGE
                 survey.containsMatchIn(text) -> InsightKind.SURVEY
+                routine.containsMatchIn(text) -> InsightKind.INFORMATION
                 information.containsMatchIn(text) -> InsightKind.INFORMATION
                 else -> return null
             }
@@ -153,7 +173,8 @@ object MessageInsightClassifier {
                 kind == InsightKind.ACTION_REQUIRED -> InsightPriority.HIGH
                 kind == InsightKind.SECURITY && securityHigh.containsMatchIn(text) -> InsightPriority.HIGH
                 kind == InsightKind.SURVEY -> InsightPriority.LOW
-                kind == InsightKind.INFORMATION && restored.containsMatchIn(text) -> InsightPriority.LOW
+                kind == InsightKind.INFORMATION &&
+                    (restored.containsMatchIn(text) || routine.containsMatchIn(text)) -> InsightPriority.LOW
                 else -> InsightPriority.NORMAL
             }
         return MessageInsight(kind, priority)

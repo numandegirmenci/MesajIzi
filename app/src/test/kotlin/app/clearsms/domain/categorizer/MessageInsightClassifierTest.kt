@@ -56,6 +56,16 @@ class MessageInsightClassifierTest {
     }
 
     @Test
+    fun `routine notices and actionable application updates differ`() {
+        assertThat(MessageInsightClassifier.turkishIntent("Kesinti sona ermiş olup enerji verilmiştir."))
+            .isEqualTo(MessageInsight(InsightKind.INFORMATION, InsightPriority.LOW))
+        assertThat(MessageInsightClassifier.turkishIntent("VEFAT İLANI"))
+            .isEqualTo(MessageInsight(InsightKind.INFORMATION, InsightPriority.LOW))
+        assertThat(MessageInsightClassifier.turkishIntent("Başvurunuza not eklendi."))
+            .isEqualTo(MessageInsight(InsightKind.ACTION_REQUIRED, InsightPriority.HIGH))
+    }
+
+    @Test
     fun `ordinary personal messages stay personal`() {
         assertThat(MessageInsightClassifier.classify(Category.PERSONAL, null, "Ankete katıl")).isNull()
     }

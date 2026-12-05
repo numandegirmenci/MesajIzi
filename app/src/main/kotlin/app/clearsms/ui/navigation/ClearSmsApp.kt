@@ -9,6 +9,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -59,6 +60,7 @@ import androidx.navigation.navArgument
 import app.clearsms.R
 import app.clearsms.domain.model.EnabledSections
 import app.clearsms.domain.model.StartDestination
+import app.clearsms.domain.model.ThemeMode
 import app.clearsms.ui.alerts.AlertsScreen
 import app.clearsms.ui.common.LocalTimeFormat
 import app.clearsms.ui.components.LocalLogoBackground
@@ -131,8 +133,17 @@ fun ClearSmsApp(
     appViewModel: AppViewModel = hiltViewModel(),
 ) {
     val state by appViewModel.uiState.collectAsStateWithLifecycle()
+    val dark =
+        when (state.themeMode) {
+            ThemeMode.SYSTEM -> isSystemInDarkTheme()
+            ThemeMode.LIGHT -> false
+            ThemeMode.DARK -> true
+        }
     ClearSmsTheme(themeMode = state.themeMode, dynamicColor = state.dynamicColor) {
         CompositionLocalProvider(
+            LocalQuickTheme provides QuickTheme(dark) {
+                appViewModel.setTheme(if (dark) ThemeMode.LIGHT else ThemeMode.DARK)
+            },
             LocalLogoBackground provides state.logoBackground,
             // One resolver for every clock the app writes (#158)...
             LocalTimeFormat provides state.timeFormat,
