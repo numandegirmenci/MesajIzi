@@ -67,7 +67,13 @@ class ActionQueueViewModel
 
         val summary =
             clock
-                .map { LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() }
+                .map {
+                    LocalDate
+                        .now()
+                        .atStartOfDay(ZoneId.systemDefault())
+                        .toInstant()
+                        .toEpochMilli()
+                }
                 .distinctUntilChanged()
                 .flatMapLatest { cutoff ->
                     combine(
