@@ -70,6 +70,7 @@ import app.clearsms.ui.conversation.ConversationScreen
 import app.clearsms.ui.diagnostics.DiagnosticsScreen
 import app.clearsms.ui.finance.AccountDetailScreen
 import app.clearsms.ui.finance.FinanceScreen
+import app.clearsms.ui.inbox.ActionQueueScreen
 import app.clearsms.ui.inbox.ArchivedScreen
 import app.clearsms.ui.inbox.BinScreen
 import app.clearsms.ui.inbox.InboxScreen
@@ -477,8 +478,17 @@ private fun MainScaffold(
                         onSearch = { navController.navigate(Routes.SEARCH) },
                         onSettings = { navController.navigate(Routes.SETTINGS) },
                         onCreateRule = { sender, body -> navController.navigate(Routes.ruleWizard(sender, body)) },
+                        onOpenActionQueue = { navController.navigate(Routes.ACTION_QUEUE) },
                     )
                 }
+            }
+            composable(Routes.ACTION_QUEUE) {
+                ActionQueueScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenMessage = { threadId, messageId ->
+                        navController.navigate(Routes.conversation(threadId, messageId))
+                    },
+                )
             }
             composable(Routes.ARCHIVED) {
                 ArchivedScreen(

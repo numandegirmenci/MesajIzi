@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_queue_title">Action required</string>
+    <string name="action_queue_pending">Pending</string>
+    <string name="action_queue_deferred">Deferred</string>
+    <string name="action_queue_completed">Completed</string>
+    <string name="action_queue_back">Back</string>
+    <string name="action_queue_empty">No messages in this list.</string>
+    <string name="action_queue_done">Done</string>
+    <string name="action_queue_remind">Remind me</string>
+    <string name="action_queue_reopen">Reopen</string>
+    <string name="action_queue_hour">In 1 hour</string>
+    <string name="action_queue_day">In 24 hours</string>
+    <string name="action_queue_cancel">Cancel</string>
+    <string name="action_queue_notification">A message you deferred needs your attention.</string>
+</resources>

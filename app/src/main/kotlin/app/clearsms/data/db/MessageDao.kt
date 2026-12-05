@@ -23,6 +23,18 @@ data class CategoryUnreadCount(
 
 @Dao
 interface MessageDao {
+    /** Individual actionable SMS, not the latest message of each thread. */
+    @Query(
+        """
+        SELECT * FROM messages
+        WHERE deletedAt IS NULL AND isOutgoing = 0 AND isBlockedSender = 0
+          AND category NOT IN ('OTP', 'SPAM')
+          AND extractedDataJson LIKE '%"insight_kind":"ACTION_REQUIRED"%'
+        ORDER BY timestamp DESC, id DESC
+        """,
+    )
+    fun observeActionRequired(): Flow<List<MessageEntity>>
+
     /**
      * Latest message per thread for the inbox list, newest first.
      * Optional [category] filter and [unreadOnly] flag; archived threads are excluded.
