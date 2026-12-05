@@ -41,6 +41,8 @@ interface MessageDao {
         WHERE deletedAt IS NULL AND isOutgoing = 0 AND isBlockedSender = 0
           AND category NOT IN ('OTP', 'SPAM')
           AND extractedDataJson LIKE :pattern
+          AND (:electricOnly = 0 OR body LIKE '%elektrik%' OR body LIKE '%ELEKTRİK%'
+               OR body LIKE '%enerji%' OR body LIKE '%ENERJİ%')
           AND (:category IS NULL OR category = :category)
           AND (:cutoffMs IS NULL OR timestamp >= :cutoffMs)
         ORDER BY timestamp DESC, id DESC
@@ -50,6 +52,7 @@ interface MessageDao {
         pattern: String,
         category: Category?,
         cutoffMs: Long?,
+        electricOnly: Boolean,
     ): PagingSource<Int, MessageEntity>
 
     @Query(

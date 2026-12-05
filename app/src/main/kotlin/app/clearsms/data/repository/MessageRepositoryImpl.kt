@@ -250,7 +250,7 @@ class MessageRepositoryImpl(
     ): PagingSource<Int, MessageEntity> {
         SmartInsightQuery.parse(query)?.let { smart ->
             val cutoff = smart.cutoff(System.currentTimeMillis(), cutoffMs)
-            return messageDao.pagingInsightSearch(smart.pattern, category, cutoff)
+            return messageDao.pagingInsightSearch(smart.pattern, category, cutoff, smart.electricOnly)
         }
         if (senderAddresses.isEmpty()) return pagedSearch(query, category, cutoffMs)
         return when (val match = SearchQueryFormat.toFtsMatch(query)) {

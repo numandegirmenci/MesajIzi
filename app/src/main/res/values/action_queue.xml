@@ -15,4 +15,8 @@
     <string name="action_queue_notification">A message you deferred needs your attention.</string>
     <string name="action_queue_today">Today’s summary</string>
     <string name="action_queue_summary">Payment: %1$d · Outage: %2$d · Security: %3$d</string>
+    <string name="action_queue_csv">Excel (CSV)</string>
+    <string name="action_queue_pdf">PDF</string>
+    <string name="action_queue_export_ok">Report saved.</string>
+    <string name="action_queue_export_error">Could not save the report.</string>
 </resources>

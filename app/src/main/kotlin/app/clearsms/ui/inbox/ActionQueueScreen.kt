@@ -1,5 +1,8 @@
 package app.clearsms.ui.inbox
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,9 +30,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -39,6 +44,10 @@ import app.clearsms.data.db.MessageEntity
 import app.clearsms.ui.common.RelativeTime
 import app.clearsms.ui.common.rememberRelativeTimeStrings
 import app.clearsms.ui.components.TooltipIconButton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,6 +61,53 @@ fun ActionQueueScreen(
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var reminder by remember { mutableStateOf<MessageEntity?>(null) }
     val dates = rememberRelativeTimeStrings()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val reportRows = actionReportRows(queue)
+    val export =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+            if (uri != null) {
+                scope.launch {
+                    val success =
+                        withContext(Dispatchers.IO) {
+                            try {
+                                context.contentResolver.openOutputStream(uri)?.use { output ->
+                                    ActionReport.writeCsv(output, reportRows)
+                                    true
+                                } ?: false
+                            } catch (_: IOException) {
+                                false
+                            } catch (_: SecurityException) {
+                                false
+                            }
+                        }
+                    val result = if (success) R.string.action_queue_export_ok else R.string.action_queue_export_error
+                    Toast.makeText(context, result, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    val exportPdf =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+            if (uri != null) {
+                scope.launch {
+                    val success =
+                        withContext(Dispatchers.IO) {
+                            try {
+                                context.contentResolver.openOutputStream(uri)?.use { output ->
+                                    ActionReport.writePdf(output, reportRows)
+                                    true
+                                } ?: false
+                            } catch (_: IOException) {
+                                false
+                            } catch (_: SecurityException) {
+                                false
+                            }
+                        }
+                    val result = if (success) R.string.action_queue_export_ok else R.string.action_queue_export_error
+                    Toast.makeText(context, result, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     val groups = listOf(queue.pending, queue.deferred, queue.completed)
     val labels = listOf(R.string.action_queue_pending, R.string.action_queue_deferred, R.string.action_queue_completed)
     Scaffold(
@@ -73,6 +129,14 @@ fun ActionQueueScreen(
                 Column(Modifier.padding(12.dp)) {
                     Text(stringResource(R.string.action_queue_today), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.action_queue_summary, summary.payment, summary.outage, summary.security))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(onClick = { export.launch("MesajIzi-rapor.csv") }) {
+                            Text(stringResource(R.string.action_queue_csv))
+                        }
+                        TextButton(onClick = { exportPdf.launch("MesajIzi-rapor.pdf") }) {
+                            Text(stringResource(R.string.action_queue_pdf))
+                        }
+                    }
                 }
             }
             LazyRow(

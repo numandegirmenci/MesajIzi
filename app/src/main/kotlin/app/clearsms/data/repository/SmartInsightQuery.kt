@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit
 internal data class SmartInsightQuery(
     val kind: InsightKind,
     val days: Long? = null,
+    val electricOnly: Boolean = false,
 ) {
     val pattern: String get() = "%\"insight_kind\":\"${kind.name}\"%"
 
@@ -39,7 +40,11 @@ internal data class SmartInsightQuery(
                     "guvenlik uyarilari", "security alerts" -> InsightKind.SECURITY
                     else -> return null
                 }
-            return SmartInsightQuery(kind, if (text.startsWith("son bir aydaki")) 30 else null)
+            return SmartInsightQuery(
+                kind = kind,
+                days = if (text.startsWith("son bir aydaki")) 30 else null,
+                electricOnly = text.contains("elektrik"),
+            )
         }
     }
 }
