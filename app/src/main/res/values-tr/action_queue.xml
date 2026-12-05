@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_queue_title">İşlem Gerekli</string>
+    <string name="action_queue_pending">Bekleyen</string>
+    <string name="action_queue_deferred">Ertelenen</string>
+    <string name="action_queue_completed">Tamamlanan</string>
+    <string name="action_queue_back">Geri</string>
+    <string name="action_queue_empty">Bu listede mesaj yok.</string>
+    <string name="action_queue_done">Tamamlandı</string>
+    <string name="action_queue_remind">Hatırlat</string>
+    <string name="action_queue_reopen">Bekleyene al</string>
+    <string name="action_queue_hour">1 saat sonra</string>
+    <string name="action_queue_day">24 saat sonra</string>
+    <string name="action_queue_cancel">Vazgeç</string>
+    <string name="action_queue_notification">Ertelediğiniz bir mesaj işlem bekliyor.</string>
+    <string name="action_queue_today">Bugünün özeti</string>
+    <string name="action_queue_summary">Ödeme: %1$d · Kesinti: %2$d · Güvenlik: %3$d</string>
+    <string name="action_queue_csv">Excel (CSV)</string>
+    <string name="action_queue_pdf">PDF</string>
+    <string name="action_queue_export_ok">Rapor kaydedildi.</string>
+    <string name="action_queue_export_error">Rapor kaydedilemedi.</string>
+</resources>

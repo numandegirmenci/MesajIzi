@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="ic_launcher_background">#FF0B1D32</color>
     <!-- Dark variants of the fixed semantic amount colors (see
          values/colors.xml). Lightened tones that keep WCAG AA contrast on
          the app's dark surfaces.

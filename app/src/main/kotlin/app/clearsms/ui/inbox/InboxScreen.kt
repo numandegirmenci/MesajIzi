@@ -133,9 +133,12 @@ fun InboxScreen(
     onSearch: () -> Unit,
     onSettings: () -> Unit,
     onCreateRule: (sender: String, body: String) -> Unit,
+    onOpenActionQueue: () -> Unit,
     viewModel: InboxViewModel = hiltViewModel(),
+    actionViewModel: ActionQueueViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val actionQueue by actionViewModel.queue.collectAsStateWithLifecycle()
     val items = viewModel.pagedItems.collectAsLazyPagingItems()
     val selection by viewModel.selection.collectAsStateWithLifecycle()
     val allSelectedPinned by viewModel.allSelectedPinned.collectAsStateWithLifecycle()
@@ -472,7 +475,15 @@ fun InboxScreen(
                                 unreadCounts = state.unreadCounts,
                                 pills = state.pills,
                                 onSelectPill = viewModel::selectPill,
+                                actionCount = actionQueue.pending.size,
+                                onOpenActionQueue = onOpenActionQueue,
                             )
+                        }
+                    } else {
+                        item(key = "action_queue_shortcut") {
+                            TextButton(onClick = onOpenActionQueue) {
+                                Text(stringResource(R.string.action_queue_title) + " (" + actionQueue.pending.size + ")")
+                            }
                         }
                     }
                     if (emptyLoaded) {
@@ -894,11 +905,21 @@ private fun FilterChipRow(
     unreadCounts: Map<Category, Int>,
     pills: InboxPillConfig,
     onSelectPill: (InboxPill) -> Unit,
+    actionCount: Int,
+    onOpenActionQueue: () -> Unit,
 ) {
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        item(key = "action_required") {
+            FilterChip(
+                selected = false,
+                onClick = onOpenActionQueue,
+                label = { Text(stringResource(R.string.action_queue_title)) },
+                trailingIcon = { Badge { Text(actionCount.toString()) } },
+            )
+        }
         items(pills.visible, key = { it.name }) { pill ->
             val count = pill.category?.let { unreadCounts[it] } ?: 0
             FilterChip(

@@ -8,6 +8,7 @@ import app.clearsms.ui.settings.SettingsSection
 object Routes {
     const val ONBOARDING = "onboarding"
     const val INBOX = "inbox"
+    const val ACTION_QUEUE = "inbox/action_queue"
     const val ARCHIVED = "inbox/archived"
     const val RECYCLE_BIN = "inbox/bin"
     const val FINANCE = "finance"
