@@ -47,7 +47,7 @@ object MessageInsightClassifier {
             """odenmemis (?:elektrik |su )?(?:fatura|borc)""",
             """(?:elektrik|enerji|su).{0,50}borc.{0,80}kesilece""",
             """odeme yapilmamasi halinde.{0,80}kesilece""",
-            """basvurunuza not eklen""",
+            """basvuru(?:nuza|suna) not eklen""",
             """basvurunuz.{0,80}(?:duzeltme|iade edil|eksik belge)""",
             """yasal takip""",
             """icra takibi""",
