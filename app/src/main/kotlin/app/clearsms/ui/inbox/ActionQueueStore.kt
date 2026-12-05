@@ -23,10 +23,12 @@ class ActionQueueStore
     ) {
         val states =
             dataStore.data.map { prefs ->
-                prefs[KEY].orEmpty().mapNotNull { entry ->
-                    val value = entry.substringAfterLast(':').toLongOrNull() ?: return@mapNotNull null
-                    entry.substringBeforeLast(':') to value
-                }.toMap()
+                prefs[KEY]
+                    .orEmpty()
+                    .mapNotNull { entry ->
+                        val value = entry.substringAfterLast(':').toLongOrNull() ?: return@mapNotNull null
+                        entry.substringBeforeLast(':') to value
+                    }.toMap()
             }
 
         suspend fun set(

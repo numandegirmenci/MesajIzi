@@ -7,12 +7,18 @@ import app.clearsms.data.db.MessageDao
 import app.clearsms.data.db.MessageEntity
 import app.clearsms.work.ActionReminderWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.ZoneId
 import javax.inject.Inject
 
 data class ActionQueue(
@@ -32,6 +38,13 @@ internal fun buildActionQueue(
     return ActionQueue(pending, deferred, completed)
 }
 
+data class DailyInsightSummary(
+    val payment: Int = 0,
+    val outage: Int = 0,
+    val security: Int = 0,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class ActionQueueViewModel
     @Inject
@@ -51,6 +64,19 @@ class ActionQueueViewModel
         val queue =
             combine(messageDao.observeActionRequired(), store.states, clock, ::buildActionQueue)
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ActionQueue())
+
+        val summary =
+            clock
+                .map { LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() }
+                .distinctUntilChanged()
+                .flatMapLatest { cutoff ->
+                    combine(
+                        messageDao.countRecentInsight(cutoff, "%\"insight_kind\":\"PAYMENT\"%"),
+                        messageDao.countRecentInsight(cutoff, "%\"insight_kind\":\"OUTAGE\"%"),
+                        messageDao.countRecentInsight(cutoff, "%\"insight_kind\":\"SECURITY\"%"),
+                        ::DailyInsightSummary,
+                    )
+                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DailyInsightSummary())
 
         fun complete(message: MessageEntity) {
             viewModelScope.launch {

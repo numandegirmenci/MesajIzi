@@ -56,6 +56,10 @@ object MessageInsightClassifier {
             """borc.{0,100}(?:kesilece|kesilmis|kesme ihbar)""",
             """eksik evrak""",
             """isleminizi tamamlamaniz gerekmektedir""",
+            """(?:ruhsat|abonelik|basvuru).{0,80}(?:eksik|reddedil|iptal edilecektir)""",
+            """(?:belge|evrak).{0,70}(?:tamamlamaniz|ibraz etmeniz|iletmeniz)""",
+            """(?:odeme|borc).{0,70}(?:gecikme|gecikmistir)""",
+            """(?:faaliyet|hizmet).{0,80}(?:durdurulacaktir|aski(?:ya)? alinacaktir)""",
         )
     private val securityHigh =
         intentPattern(
@@ -93,6 +97,8 @@ object MessageInsightClassifier {
             """enerji saglanmistir""",
             """enerji verilmistir""",
             """ariza giderilmistir""",
+            """ariza (?:basariyla )?giderilmis""",
+            """kesinti.{0,50}sona erdi""",
             """kesinti sona ermistir""",
             """planlanan calisma tamamlanmis""",
             """kesinti sona ermis""",
@@ -105,6 +111,7 @@ object MessageInsightClassifier {
             """elektrik kesinti""",
             """su kesinti""",
             """planli kesinti""",
+            """planli (?:elektrik|su) kesinti""",
             """planli calisma""",
             """planlanan calisma""",
             """enerji verilmesi""",

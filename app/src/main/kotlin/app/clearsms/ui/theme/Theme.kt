@@ -54,9 +54,9 @@ private val DarkScheme =
         onTertiary = Color(0xFF0A390F),
         tertiaryContainer = Color(0xFF235024),
         onTertiaryContainer = Color(0xFFBCF0B4),
-        background = Color(0xFF0E1513),
+        background = Color.Black,
         onBackground = Color(0xFFDDE4E1),
-        surface = Color(0xFF0E1513),
+        surface = Color.Black,
         onSurface = Color(0xFFDDE4E1),
         surfaceVariant = Color(0xFF3F4946),
         onSurfaceVariant = Color(0xFFBEC9C5),
@@ -80,7 +80,11 @@ fun ClearSmsTheme(
         when {
             dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                 val context = LocalContext.current
-                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+                if (darkTheme) {
+                    dynamicDarkColorScheme(context).copy(background = Color.Black, surface = Color.Black)
+                } else {
+                    dynamicLightColorScheme(context)
+                }
             }
 
             darkTheme -> {

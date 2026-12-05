@@ -13,4 +13,6 @@
     <string name="action_queue_day">24 saat sonra</string>
     <string name="action_queue_cancel">Vazgeç</string>
     <string name="action_queue_notification">Ertelediğiniz bir mesaj işlem bekliyor.</string>
+    <string name="action_queue_today">Bugünün özeti</string>
+    <string name="action_queue_summary">Ödeme: %1$d · Kesinti: %2$d · Güvenlik: %3$d</string>
 </resources>

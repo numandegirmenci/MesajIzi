@@ -48,6 +48,7 @@ fun ActionQueueScreen(
     viewModel: ActionQueueViewModel = hiltViewModel(),
 ) {
     val queue by viewModel.queue.collectAsStateWithLifecycle()
+    val summary by viewModel.summary.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var reminder by remember { mutableStateOf<MessageEntity?>(null) }
     val dates = rememberRelativeTimeStrings()
@@ -68,6 +69,12 @@ fun ActionQueueScreen(
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
+            ElevatedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Column(Modifier.padding(12.dp)) {
+                    Text(stringResource(R.string.action_queue_today), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.action_queue_summary, summary.payment, summary.outage, summary.security))
+                }
+            }
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

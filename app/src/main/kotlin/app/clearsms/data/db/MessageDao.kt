@@ -35,6 +35,36 @@ interface MessageDao {
     )
     fun observeActionRequired(): Flow<List<MessageEntity>>
 
+    @Query(
+        """
+        SELECT * FROM messages
+        WHERE deletedAt IS NULL AND isOutgoing = 0 AND isBlockedSender = 0
+          AND category NOT IN ('OTP', 'SPAM')
+          AND extractedDataJson LIKE :pattern
+          AND (:category IS NULL OR category = :category)
+          AND (:cutoffMs IS NULL OR timestamp >= :cutoffMs)
+        ORDER BY timestamp DESC, id DESC
+        """,
+    )
+    fun pagingInsightSearch(
+        pattern: String,
+        category: Category?,
+        cutoffMs: Long?,
+    ): PagingSource<Int, MessageEntity>
+
+    @Query(
+        """
+        SELECT COUNT(*) FROM messages
+        WHERE deletedAt IS NULL AND isOutgoing = 0 AND isBlockedSender = 0
+          AND timestamp >= :cutoffMs AND extractedDataJson LIKE :pattern
+          AND category NOT IN ('OTP', 'SPAM')
+        """,
+    )
+    fun countRecentInsight(
+        cutoffMs: Long,
+        pattern: String,
+    ): Flow<Int>
+
     /**
      * Latest message per thread for the inbox list, newest first.
      * Optional [category] filter and [unreadOnly] flag; archived threads are excluded.
