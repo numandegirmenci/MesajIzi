@@ -2,6 +2,7 @@ package app.clearsms.domain.categorizer
 
 import app.clearsms.data.rules.RuleEngine
 import app.clearsms.domain.model.Category
+import app.clearsms.domain.model.SenderInfo
 import app.clearsms.domain.model.SubCategory
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -53,6 +54,34 @@ class MessageInsightClassifierTest {
         assertThat(result.category).isEqualTo(Category.IMPORTANT)
         assertThat(result.extracted[MessageInsightClassifier.KIND_KEY]).isEqualTo("ACTION_REQUIRED")
         assertThat(result.extracted[MessageInsightClassifier.PRIORITY_KEY]).isEqualTo("HIGH")
+    }
+
+    @Test
+    fun `routine notices and actionable application updates differ`() {
+        assertThat(MessageInsightClassifier.turkishIntent("Kesinti sona ermiş olup enerji verilmiştir."))
+            .isEqualTo(MessageInsight(InsightKind.INFORMATION, InsightPriority.LOW))
+        assertThat(MessageInsightClassifier.turkishIntent("VEFAT İLANI"))
+            .isEqualTo(MessageInsight(InsightKind.INFORMATION, InsightPriority.LOW))
+        assertThat(MessageInsightClassifier.turkishIntent("Başvurunuza not eklendi."))
+            .isEqualTo(MessageInsight(InsightKind.ACTION_REQUIRED, InsightPriority.HIGH))
+        assertThat(MessageInsightClassifier.turkishIntent("Onarım başvurusuna not eklendi."))
+            .isEqualTo(MessageInsight(InsightKind.ACTION_REQUIRED, InsightPriority.HIGH))
+    }
+
+    @Test
+    fun `routine institutional notices leave important folder but actionable ones remain`() {
+        val categorizer =
+            MessageCategorizer(
+                RuleEngine(),
+                SenderIdLookup { SenderInfo("Institution", Category.IMPORTANT, null) },
+                ContactLookup { false },
+            )
+        val routine = categorizer.categorize("TESTKURUM", "VEFAT İLANI", emptyList(), emptyList())
+        assertThat(routine.category).isEqualTo(Category.UNKNOWN)
+        assertThat(routine.extracted[MessageInsightClassifier.PRIORITY_KEY]).isEqualTo("LOW")
+        val action = categorizer.categorize("TESTKURUM", "Başvurunuza not eklendi.", emptyList(), emptyList())
+        assertThat(action.category).isEqualTo(Category.IMPORTANT)
+        assertThat(action.extracted[MessageInsightClassifier.PRIORITY_KEY]).isEqualTo("HIGH")
     }
 
     @Test

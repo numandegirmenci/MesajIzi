@@ -62,8 +62,20 @@ class MessageCategorizer(
         val promote =
             !userMatched && result.category == Category.UNKNOWN &&
                 insight.kind in setOf(InsightKind.ACTION_REQUIRED, InsightKind.SECURITY, InsightKind.PAYMENT)
+        // Routine notices must not crowd the Important inbox. Unknown is the
+        // existing neutral folder; the full message remains in All messages.
+        // Preserve explicit user rules and protected financial/OTP categories.
+        val demote =
+            !userMatched && result.category == Category.IMPORTANT &&
+                insight.priority == InsightPriority.LOW &&
+                result.subCategory in setOf(null, SubCategory.GENERAL, SubCategory.GOVERNMENT)
         return result.copy(
-            category = if (promote) Category.IMPORTANT else result.category,
+            category =
+                when {
+                    promote -> Category.IMPORTANT
+                    demote -> Category.UNKNOWN
+                    else -> result.category
+                },
             extracted =
                 result.extracted +
                     mapOf(

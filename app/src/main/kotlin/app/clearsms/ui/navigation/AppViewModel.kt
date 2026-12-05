@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** App-level chrome state: theme, onboarding gate and startup destination. */
@@ -47,7 +48,7 @@ private data class DisplayPrefs(
 class AppViewModel
     @Inject
     constructor(
-        settings: SettingsRepository,
+        private val settings: SettingsRepository,
         uiPrefs: UiPrefs,
     ) : ViewModel() {
         val uiState: StateFlow<AppUiState> =
@@ -73,4 +74,8 @@ class AppViewModel
             }.combine(combine(settings.timeFormat, settings.messageTextSize, ::DisplayPrefs)) { state, display ->
                 state.copy(timeFormat = display.timeFormat, messageTextSize = display.messageTextSize)
             }.stateIn(viewModelScope, SharingStarted.Eagerly, AppUiState())
+
+        fun setTheme(mode: ThemeMode) {
+            viewModelScope.launch { settings.setTheme(mode) }
+        }
     }
