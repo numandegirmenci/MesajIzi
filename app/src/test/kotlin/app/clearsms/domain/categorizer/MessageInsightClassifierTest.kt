@@ -63,6 +63,8 @@ class MessageInsightClassifierTest {
             .isEqualTo(MessageInsight(InsightKind.INFORMATION, InsightPriority.LOW))
         assertThat(MessageInsightClassifier.turkishIntent("Başvurunuza not eklendi."))
             .isEqualTo(MessageInsight(InsightKind.ACTION_REQUIRED, InsightPriority.HIGH))
+        assertThat(MessageInsightClassifier.turkishIntent("Onarım başvurusuna not eklendi."))
+            .isEqualTo(MessageInsight(InsightKind.ACTION_REQUIRED, InsightPriority.HIGH))
     }
 
     @Test
