@@ -1,9 +1,6 @@
 package app.clearsms.work
 
-import android.app.PendingIntent
 import android.content.Context
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -11,13 +8,10 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import app.clearsms.ConversationDeepLink
-import app.clearsms.R
 import app.clearsms.data.db.MessageDao
 import app.clearsms.data.db.MessageEntity
 import app.clearsms.domain.model.Category
-import app.clearsms.notification.Channels
-import app.clearsms.notification.NotificationIntents
+import app.clearsms.notification.ActionReminderNotifier
 import app.clearsms.ui.inbox.ActionQueueStore
 import app.clearsms.ui.inbox.actionKey
 import dagger.assisted.Assisted
@@ -34,6 +28,7 @@ class ActionReminderWorker
         @Assisted params: WorkerParameters,
         private val messageDao: MessageDao,
         private val store: ActionQueueStore,
+        private val notifier: ActionReminderNotifier,
     ) : CoroutineWorker(context, params) {
         override suspend fun doWork(): Result {
             val message = messageDao.getById(inputData.getLong("id", -1)) ?: return Result.success()
@@ -45,30 +40,7 @@ class ActionReminderWorker
             if (message.extractedDataJson?.contains("\"insight_kind\":\"ACTION_REQUIRED\"") != true) return Result.success()
             if (System.currentTimeMillis() < until) return Result.retry()
 
-            Channels.ensureCreated(applicationContext)
-            val intent =
-                PendingIntent.getActivity(
-                    applicationContext,
-                    0,
-                    ConversationDeepLink.intent(applicationContext, message.threadId, message.id),
-                    NotificationIntents.flags(),
-                )
-            val notification =
-                NotificationCompat
-                    .Builder(applicationContext, Channels.SUMMARY)
-                    .setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle(applicationContext.getString(R.string.action_queue_title))
-                    .setContentText(applicationContext.getString(R.string.action_queue_notification))
-                    .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-                    .setCategory(NotificationCompat.CATEGORY_REMINDER)
-                    .setContentIntent(intent)
-                    .setAutoCancel(true)
-                    .build()
-            try {
-                NotificationManagerCompat.from(applicationContext).notify(workName(message), 0, notification)
-            } catch (_: SecurityException) {
-                // Notification permission denied; message still returns to the pending list.
-            }
+            notifier.notifyReminder(message)
             return Result.success()
         }
 

@@ -72,7 +72,7 @@ fun ActionQueueScreen(
                         withContext(Dispatchers.IO) {
                             try {
                                 context.contentResolver.openOutputStream(uri)?.use { output ->
-                                    ActionReport.writeCsv(output, reportRows)
+                                    ActionReport.writeCsv(output, reportRows, dates.is24Hour, dates.locale)
                                     true
                                 } ?: false
                             } catch (_: IOException) {
@@ -94,7 +94,7 @@ fun ActionQueueScreen(
                         withContext(Dispatchers.IO) {
                             try {
                                 context.contentResolver.openOutputStream(uri)?.use { output ->
-                                    ActionReport.writePdf(output, reportRows)
+                                    ActionReport.writePdf(output, reportRows, dates.is24Hour, dates.locale)
                                     true
                                 } ?: false
                             } catch (_: IOException) {
