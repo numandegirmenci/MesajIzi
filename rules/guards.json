@@ -15,7 +15,9 @@
       "description": "Bill-due notices ('Payment of INR X ... is due on <date>') and reminder advisories ('Kindly ignore if paid') - a FUTURE obligation, never a completed debit. Rejects the transaction outright; the reminder pipeline handles the message instead. The 'ignore if paid' advisory only ever appears on reminders (a completed debit alert never asks you to ignore it), and its 'paid' verb otherwise satisfies the debit heuristics.",
       "patterns": [
         "(?i)\\b(?:payment|bill)\\s+of\\s+(?:INR|Rs\\.?|\\u20b9)\\s*[\\d,]+(?:\\.\\d{1,2})?[^\\n]{0,100}?\\bis\\s+due\\b",
-        "(?i)\\bignore\\s+if\\s+(?:already\\s+)?paid\\b"
+        "(?i)\\bignore\\s+if\\s+(?:already\\s+)?paid\\b",
+        "(?i)[oOöÖ]deme\\s{1,12}yapt[iIİı]ysan[iIİı]z\\s{1,12}(?:bu\\s{1,12})?mesaj[iIİı]\\s{1,12}d[iIİı]kkate\\s{1,12}almay[iIİı]n",
+        "(?i)fat[uUüÜ]ran[iIİı]z\\s{1,12}d[uUüÜ]zenlenm[iIİı][sSşŞ]t[iIİı]r"
       ]
     },
     {
@@ -26,7 +28,8 @@
         "(?i)\\b(?:payment|transaction|txn|transfer|recharge)\\s+(?:has\\s+|was\\s+)?failed\\b",
         "(?i)\\bcould\\s+not\\s+be\\s+(?:processed|completed)\\b",
         "(?i)\\b(?:was\\s+)?declined\\b",
-        "(?i)\\bunsuccessful\\b"
+        "(?i)\\bunsuccessful\\b",
+        "(?i)(?:[iIİı][sSşŞ]lem(?:[iIİı]n[iIİı]z)?|[oOöÖ]deme(?:n[iIİı]z)?|harcama)[^\\n]{0,80}?(?:ba[sSşŞ]ar[iIİı][sSşŞ][iIİı]z|ger[cCçÇ]ekle[sSşŞ]t[iIİı]r[iIİı]lemed[iIİı]|onaylanmad[iIİı]|redded[iIİı]ld[iIİı])"
       ]
     },
     {
@@ -46,7 +49,9 @@
         "(?i)\\bsettled\\b",
         "(?i)\\bclaim\\s+(?:of|amount|no\\.?|number|id)\\b",
         "(?i)(?<!will be )(?<!shall be )(?<!would be )\\bdebited\\b",
-        "(?i)\\bcredited\\b"
+        "(?i)\\bcredited\\b",
+        "(?i)[oOöÖ]demen[iIİı]z\\s{1,12}(?:al[iIİı]nm[iIİı][sSşŞ]t[iIİı]r|ger[cCçÇ]ekle[sSşŞ]m[iIİı][sSşŞ]t[iIİı]r)",
+        "(?i)banka\\s{1,12}[oOöÖ]deme[sSşŞ][iIİı]\\s{1,12}[iIİı][cCçÇ][iIİı]n\\s{1,12}te[sSşŞ]ekk[uUüÜ]r"
       ]
     },
     {
@@ -167,7 +172,8 @@
       "description": "Refund / payout lifecycle notices where money is COMING but has not landed. 'Refund' is itself a credit keyword, so without this veto the notice would fabricate a credit that the receiving bank's own SMS later records again (double count). Two deliberately narrow shapes: (1) 'refund ... initiated' - nothing has been processed yet, never a credit; (2) a card CREDIT-BALANCE refund initiated/processed - the quoted tail is the CARD's, but the money lands in a different (bank) account, so a credit derived here is both a double count and a misattribution. A merchant refund 'processed to your account ... will be credited by <date>' deliberately stays OUT of this guard: the repo's precedent records that refund at the merchant's confirmation (see the Flipkart refund fixtures).",
       "patterns": [
         "(?i)\\brefund\\b[^\\n]{0,100}?\\binitiated\\b",
-        "(?i)\\brefund\\b[^\\n]{0,60}?\\bcredit\\s+balance\\b[^\\n]{0,120}?\\b(?:initiated|processed)\\b"
+        "(?i)\\brefund\\b[^\\n]{0,60}?\\bcredit\\s+balance\\b[^\\n]{0,120}?\\b(?:initiated|processed)\\b",
+        "(?i)g[uUüÜ]vence\\s{1,12}bedel[iIİı]n[iIİı][^\\n]{0,150}?talep\\s{1,12}edeb[iIİı]l[iIİı]rs[iIİı]n[iIİı]z"
       ]
     },
     {
