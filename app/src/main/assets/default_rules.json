@@ -10389,7 +10389,13 @@
       "priority": 510,
       "match": {
         "sender_pattern": "(?i)^(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s{0,12}kred[iIİı])$",
-        "body_pattern": "(?i)(\\d{4})\\s{1,12}[iIİı]le\\s{1,12}b[iIİı]ten[\\s\\S]{0,120}?kart[iIİı]n[iIİı]zla[\\s\\S]{0,120}?[,;]\\s{0,12}([^,\\n]{1,80}?)\\s{1,12}[iIİı][sSşŞ]\\s{1,12}yer[iIİı]nden\\s{1,12}(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}[iIİı][sSşŞ]lem\\s{1,12}yap[iIİı]lm[iIİı][sSşŞ]t[iIİı]r"
+        "body_pattern": "(?i)(\\d{4})\\s{1,12}[iIİı]le\\s{1,12}b[iIİı]ten[\\s\\S]{0,120}?kart[iIİı]n[iIİı]zla[\\s\\S]{0,120}?[,;]\\s{0,12}([^,\\n]{1,80}?)\\s{1,12}[iIİı][sSşŞ]\\s{1,12}yer[iIİı]nden\\s{1,12}(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}[iIİı][sSşŞ]lem\\s{1,12}yap[iIİı]lm[iIİı][sSşŞ]t[iIİı]r",
+        "guards_none": [
+          "otp_mention",
+          "failed_payment",
+          "bill_due_notice",
+          "payout_in_flight"
+        ]
       },
       "action": {
         "category": "important",
@@ -10411,7 +10417,13 @@
       "priority": 510,
       "match": {
         "sender_pattern": "(?i)^akbank$",
-        "body_pattern": "(?i)para\\s{1,12}tran[sSşŞ]fer[iIİı]-fa[sSşŞ]t[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}he[sSşŞ]ab[iIİı]n[iIİı]za\\s{1,12}aktar[iIİı]ld[iIİı]"
+        "body_pattern": "(?i)para\\s{1,12}tran[sSşŞ]fer[iIİı]-fa[sSşŞ]t[\\s\\S]{0,120}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}he[sSşŞ]ab[iIİı]n[iIİı]za\\s{1,12}aktar[iIİı]ld[iIİı]",
+        "guards_none": [
+          "otp_mention",
+          "failed_payment",
+          "bill_due_notice",
+          "payout_in_flight"
+        ]
       },
       "action": {
         "category": "important",
@@ -10431,7 +10443,13 @@
       "priority": 510,
       "match": {
         "sender_pattern": "(?i)^akbank$",
-        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}t[uUüÜ]tar[iIİı]ndak[iIİı]\\s{1,12}para\\s{1,12}tran[sSşŞ]fer[iIİı]-fa[sSşŞ]t\\s{1,12}[iIİı][sSşŞ]lem[iIİı]n[iIİı]z[iIİı]\\s{1,12}[gGğĞ]er[cCçÇ]ekle[sSşŞ]t[iIİı]rd[iIİı]k"
+        "body_pattern": "(?i)(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}-?\\s{0,12}(?:tl\\b|try\\b|₺)\\s{1,12}t[uUüÜ]tar[iIİı]ndak[iIİı]\\s{1,12}para\\s{1,12}tran[sSşŞ]fer[iIİı]-fa[sSşŞ]t\\s{1,12}[iIİı][sSşŞ]lem[iIİı]n[iIİı]z[iIİı]\\s{1,12}[gGğĞ]er[cCçÇ]ekle[sSşŞ]t[iIİı]rd[iIİı]k",
+        "guards_none": [
+          "otp_mention",
+          "failed_payment",
+          "bill_due_notice",
+          "payout_in_flight"
+        ]
       },
       "action": {
         "category": "important",
@@ -10902,6 +10920,106 @@
       },
       "contributed_by": "numandegirmenci",
       "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "tr-bank-card-firm",
+      "name": "Yapı Kredi firma bazlı kart işlemi",
+      "priority": 511,
+      "match": {
+        "sender_pattern": "(?i)^(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s{0,12}kred[iIİı])$",
+        "body_pattern": "(?i)(\\d{4})\\s{1,12}[iIİı]le\\s{1,12}b[iIİı]ten[^\\n]{0,90}?kart[iIİı]n[iIİı]zla\\s{1,12}([^,\\n]{1,80}?)\\s{1,12}f[iIİı]rmas[iIİı]nda[^\\n]{0,100}?(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{3}){1,5}(?:[.,]\\d{1,2})?|\\d{1,12}(?:[.,]\\d{1,2})?)(?![\\d.,])\\s{0,12}(?:TL\\b|TRY\\b|₺)\\s{1,12}[iIİı][sSşŞ]lem\\s{1,12}yap[iIİı]lm[iIİı][sSşŞ]t[iIİı]r",
+        "guards_none": [
+          "otp_mention",
+          "failed_payment",
+          "bill_due_notice",
+          "payout_in_flight"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "account_last4": "$1",
+          "merchant": "$2",
+          "amount": "$3",
+          "type": "debit",
+          "bank": "Yapı Kredi"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tr-bank-failed-payment",
+      "name": "Türkçe başarısız banka işlemi",
+      "priority": 516,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(?:yap[iIİı]kred[iIİı]|yap[iIİı]\\s{1,12}kred[iIİı]|[iIİı][sSşŞ]\\s{1,12}banka[sSşŞ][iIİı]|[gGğĞ]arant[iIİı]bbva|[gGğĞ]arant[iIİı]\\s{1,12}bbva|akbank|z[iIİı]raatbank|z[iIİı]raat|vak[iIİı]fbank|halkbank|qnb|den[iIİı]zbank|t[oOöÖ]mbank|had[iIİı]|papara|pay[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]nepay|[sSşŞ]\\s{1,12}wallet|d[oOöÖ]a(?:\\s{1,12}f[iIİı]nan[sSşŞ])?|d[gGğĞ]\\s{1,12}para|f[iIİı]ndek[sSşŞ])\\.?$",
+        "body_pattern": "(?i)(?:[iIİı][sSşŞ]lem(?:[iIİı]n[iIİı]z)?|[oOöÖ]deme(?:n[iIİı]z)?|harcama)[^\\n]{0,80}?(?:ba[sSşŞ]ar[iIİı][sSşŞ][iIİı]z|ger[cCçÇ]ekle[sSşŞ]t[iIİı]r[iIİı]lemed[iIİı]|onaylanmad[iIİı]|redded[iIİı]ld[iIİı])"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert",
+        "extract": {
+          "label": "Ödeme başarısız"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-illegal-use",
+      "name": "Kaçak enerji kullanımı ve tespit bildirimi",
+      "priority": 516,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)ka[cCçÇ]ak\\s{1,12}(?:enerj[iIİı]|elektr[iIİı]k)\\s{1,12}k[uUüÜ]llan[iIİı]m[iIİı][^\\n]{0,100}?tesp[iIİı]t\\s{1,12}ed[iIİı]lm[iIİı][sSşŞ]t[iIİı]r"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Yasal takip"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-refund-request",
+      "name": "Talep edilebilir güvence bedeli",
+      "priority": 506,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)g[uUüÜ]vence\\s{1,12}bedel[iIİı]n[iIİı][^\\n]{0,150}?talep\\s{1,12}edeb[iIİı]l[iIİı]rs[iIİı]n[iIİı]z"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Güvence bedeli"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "tr-utility-tariff-change",
+      "name": "Son kaynak tedarik tarifesi",
+      "priority": 485,
+      "match": {
+        "sender_pattern": "(?i)^\\.?(beda[sSşŞ]|a[sSşŞ]at|ba[sSşŞ]k[iIİı]|k[oOöÖ][sSşŞ]k[iIİı]|ma[sSşŞ]k[iIİı]|[sSşŞ]a[sSşŞ]k[iIİı]|deda[sSşŞ]|[gGğĞ]dzelektr[iIİı]k|m[uUüÜ][sSşŞ]k[iIİı]|akden[iIİı]zeda[sSşŞ]|yeda[sSşŞ]|[cCçÇ]eda[sSşŞ]|[cCçÇ]kb[oOöÖ][gGğĞ]az[iIİı][cCçÇ][iIİı]|mepa[sSşŞ]|ayd[iIİı]n\\s{0,12}a[sSşŞ]k[iIİı]|[iIİı]z[sSşŞ][uUüÜ]|enerj[iIİı][sSşŞ]a|[sSşŞ]eda[sSşŞ]|admelektr[iIİı]k|[uUüÜ]l[uUüÜ]da[gGğĞ]\\s{0,12}elk|[oOöÖ]eda[sSşŞ]|d[iIİı][cCçÇ]leelktrk|[gGğĞ]ed[iIİı]z|[uUüÜ]eda[sSşŞ]|[cCçÇ]k\\s{0,12}[cCçÇ]aml[iIİı]bel|yepa[sSşŞ]|d[iIİı][sSşŞ]k[iIİı]|[cCçÇ]kakden[iIİı]z|z[oOöÖ]rl[uUüÜ]enerj[iIİı]|ba[sSşŞ]kenteda[sSşŞ]|k[cCçÇ]eta[sSşŞ]|meda[sSşŞ]|t[oOöÖ]r[oOöÖ][sSşŞ]lar|d[iIİı][cCçÇ]le\\s{0,12}ep[sSşŞ]a[sSşŞ]|fat[uUüÜ]rab[iIİı]l[gGğĞ][iIİı]|[sSşŞ]epa[sSşŞ]enerj[iIİı]|aydem|ka[sSşŞ]k[iIİı]\\s{0,12}b[iIİı]l[gGğĞ][iIİı]|[iIİı][sSşŞ]k[iIİı]|[iIİı][sSşŞ][uUüÜ]|te[sSşŞ]k[iIİı]|e[sSşŞ]k[iIİı]|b[uUüÜ][sSşŞ]k[iIİı]|me[sSşŞ]k[iIİı]|a[sSşŞ]k[iIİı]|[iIİı][gGğĞ]da[sSşŞ]|[iIİı]z[gGğĞ]az|pal[gGğĞ]az|dep[sSşŞ]a[sSşŞ]|[sSşŞ]epa[sSşŞ]|t[uUüÜ]rktelek[oOöÖ]m|t[uUüÜ]rk[cCçÇ]ell|v[oOöÖ]daf[oOöÖ]ne|ttnet|[sSşŞ][uUüÜ]per[oOöÖ]nl[iIİı]ne|t[uUüÜ]rknet|yan[iIİı]mda|akeda[sSşŞ]|ayeda[sSşŞ]|trepa[sSşŞ]|ara[sSşŞ]|[cCçÇ][oOöÖ]r[uUüÜ]h|f[iIİı]rat|van[gGğĞ][oOöÖ]l[uUüÜ]|afy[oOöÖ]nbld|[iIİı]peky[oOöÖ]l[uUüÜ]bld|b\\.evler\\s{1,12}bld|yk[sSşŞ]k[oOöÖ]va\\s{1,12}bld|alanya-bld|ama[sSşŞ]ya\\s{1,12}bld|[iIİı][sSşŞ][uUüÜ]\\s{1,12}[gGğĞ]en\\s{1,12}m[uUüÜ]d|[oOöÖ]ep[sSşŞ]a[sSşŞ]|tt\\s{1,12}fat[uUüÜ]ra)\\.?$",
+        "body_pattern": "(?i)son\\s{1,12}kaynak\\s{1,12}tedar[iIİı]k\\s{1,12}tar[iIİı]fes[iIİı][^\\n]{0,180}?y[uUüÜ]ksek\\s{1,12}t[uUüÜ]ket[iIİı]ml[iIİı]"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general",
+        "extract": {
+          "label": "Tarife değişikliği"
+        }
+      },
+      "contributed_by": "numandegirmenci",
+      "created_at": "2026-12-13T00:00:00Z"
     }
   ]
 }
